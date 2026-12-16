@@ -44,4 +44,6 @@ export const CLOUD_PLUS_CHECKOUT_URL = paidCheckoutUrl("plus");
 export const GITHUB = "https://github.com/heuwels/lector";
 export const DISCORD = "https://discord.gg/XBEnx2ZWd5";
 export const SUPPORT_EMAIL = "support@lector.dev";
-// Support is handled on-site via Paddle (/support), not GitHub Sponsors.
+// The /support page links here. Paddle does not allow donations or tips, so
+// support does not go through Paddle.
+export const KOFI = "https://ko-fi.com/lukeboyle";
