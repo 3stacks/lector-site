@@ -7,6 +7,7 @@ import DocsPage from "../../layouts/DocsPage.astro";
   heading="Configuration"
 >
   <p>Lector is configured entirely through environment variables &mdash; nothing is baked into the image. Variables are read at container start, so changing one is: edit, <code>docker compose up -d</code>.</p>
+  <p>Put each variable in the <code>.env</code> file next to <code>docker-compose.yml</code>. The <a href="/docs/installation/">Compose file in the <code>deploy/</code> folder</a> sends every key in <code>.env</code> to the container. <a href="https://github.com/heuwels/lector/blob/master/deploy/.env.example"><code>deploy/.env.example</code></a> lists the common variables with comments.</p>
 
   <h2 id="environment-variables">Core</h2>
   <table class="env-table">
@@ -26,7 +27,27 @@ import DocsPage from "../../layouts/DocsPage.astro";
       <tr>
         <td><code>API_URL</code></td>
         <td><code>http://localhost:3457</code></td>
-        <td>Origin the <strong>browser</strong> uses to reach the API (the UI calls it directly). Set to your access host on port 3457, e.g. <code>http://your-server:3457</code>, or your reverse-proxy origin <code>https://lector.home.yourdomain.com</code>. The default only works when browsing from the server itself.</td>
+        <td>Origin the <strong>browser</strong> uses to reach the API (the UI calls it directly). Set it to the server address on port 3457, for example <code>http://192.168.1.10:3457</code>, or to your reverse-proxy origin, for example <code>https://lector.home.yourdomain.com</code>. The default works only when you open Lector on the server itself. See <a href="/docs/installation/#ports">Ports and API_URL</a>.</td>
+      </tr>
+      <tr>
+        <td><code>WEB_PORT</code></td>
+        <td><code>3400</code></td>
+        <td>Host port of the web interface. The API always uses host port 3457.</td>
+      </tr>
+      <tr>
+        <td><code>LECTOR_VERSION</code></td>
+        <td><code>latest</code></td>
+        <td>Image tag. Write a release with no <code>v</code>, for example <code>3.18.0</code>. Use <code>full</code> for the image with every dictionary.</td>
+      </tr>
+      <tr>
+        <td><code>DATA_PATH</code></td>
+        <td><code>./data</code></td>
+        <td>Host folder for the SQLite database and the uploads.</td>
+      </tr>
+      <tr>
+        <td><code>COMPOSE_PROFILES</code></td>
+        <td>&mdash;</td>
+        <td>Set to <code>ollama</code> to start the optional Ollama service. See <a href="/docs/installation/#ollama">Local models with Ollama</a>.</td>
       </tr>
       <tr>
         <td><code>GOOGLE_CLOUD_API_KEY</code></td>
@@ -57,18 +78,18 @@ import DocsPage from "../../layouts/DocsPage.astro";
         <td>Claude API key (only needed when <code>LLM_PROVIDER=anthropic</code>)</td>
       </tr>
       <tr>
-        <td><code>CLAUDE_CODE_OAUTH_TOKEN</code></td>
+        <td><code>CLAUDE_OAUTH_TOKEN</code></td>
         <td>&mdash;</td>
-        <td>OAuth token for Pro/Team plan credits (alternative to API key, slower startup)</td>
+        <td>OAuth token for Claude plan credits, from <code>claude setup-token</code> (alternative to an API key, slower startup). <code>CLAUDE_CODE_OAUTH_TOKEN</code> also works.</td>
       </tr>
       <tr>
         <td><code>OPENAI_COMPAT_URL</code></td>
-        <td>&mdash;</td>
+        <td><code>http://ollama:11434</code></td>
         <td>Base URL of your OpenAI-compatible server, e.g. <code>http://localhost:1234</code> (LM Studio) or <code>http://localhost:11434</code> (Ollama). Used when <code>LLM_PROVIDER=openai</code>.</td>
       </tr>
       <tr>
         <td><code>OPENAI_COMPAT_MODEL</code></td>
-        <td>&mdash;</td>
+        <td><code>llama3.1:8b</code></td>
         <td>Model id to request from that server</td>
       </tr>
       <tr>
@@ -148,24 +169,64 @@ import DocsPage from "../../layouts/DocsPage.astro";
     </tbody>
   </table>
 
-  <h2 id="full-compose">Full Docker Compose example</h2>
-  <p>A complete single-user example with the common options. For the <code>$&#123;VAR&#125;</code> / <code>.env</code> pattern, see <a href="/docs/compose-env-vars/">Compose + env vars</a>.</p>
-  <pre><code>services:
-  lector:
-    image: ghcr.io/heuwels/lector:$&#123;LECTOR_VERSION:-latest&#125;
-    container_name: lector
-    restart: unless-stopped
-    ports:
-      - "3400:3000"
-      - "3457:3457"
-    volumes:
-      - ./data:/app/data
-    environment:
-      - NODE_ENV=production
-      - API_URL=http://your-server:3457
-      - LLM_PROVIDER=$&#123;LLM_PROVIDER:-anthropic&#125;
-      - ANTHROPIC_API_KEY=$&#123;ANTHROPIC_API_KEY&#125;
-      - OPENAI_COMPAT_URL=$&#123;OPENAI_COMPAT_URL&#125;
-      - OPENAI_COMPAT_MODEL=$&#123;OPENAI_COMPAT_MODEL&#125;
-      - GOOGLE_CLOUD_API_KEY=$&#123;GOOGLE_CLOUD_API_KEY&#125;</code></pre>
+  <h2 id="dictionaries-env">Dictionaries</h2>
+  <table class="env-table">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>DICT_LANGS</code></td>
+        <td>&mdash;</td>
+        <td>Dictionaries to download at start, for example <code>es,fr</code>. Use <code>all</code> for every language. Unset downloads a dictionary when you add its language in the app.</td>
+      </tr>
+      <tr>
+        <td><code>DICT_FETCH</code></td>
+        <td>&mdash;</td>
+        <td>Set to <code>0</code> to never download a dictionary. Use it with <code>LECTOR_VERSION=full</code>.</td>
+      </tr>
+      <tr>
+        <td><code>DICT_DIR</code></td>
+        <td><code>/app/dict</code></td>
+        <td>Dictionary folder in the container. The default is the <code>lector-dict</code> volume.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="other-env">Speech, workers, and errors</h2>
+  <table class="env-table">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>TTS_URL</code></td>
+        <td>&mdash;</td>
+        <td>Your own OpenAI-compatible speech server. <code>TTS_API_KEY</code>, <code>TTS_MODEL</code>, <code>TTS_VOICE</code>, <code>TTS_FORMAT</code>, and <code>TTS_SEND_LANGUAGE</code> tune it. See the <a href="https://github.com/heuwels/lector/blob/master/deploy/README.md#text-to-speech-server">deploy notes</a>.</td>
+      </tr>
+      <tr>
+        <td><code>CLASSIFY_WORKER</code></td>
+        <td><code>1</code></td>
+        <td>Fills the fluency radar with an AI model. Set to <code>0</code> to stop it.</td>
+      </tr>
+      <tr>
+        <td><code>TRANSCRIBE_WORKER</code></td>
+        <td>&mdash;</td>
+        <td>Set to <code>1</code> to transcribe podcast uploads. Needs a Whisper endpoint in <code>ASR_URL</code>. See the <a href="https://github.com/heuwels/lector/blob/master/deploy/README.md#audio-import-and-transcription">deploy notes</a>.</td>
+      </tr>
+      <tr>
+        <td><code>SENTRY_DSN</code></td>
+        <td>&mdash;</td>
+        <td>Optional error reports to your own Sentry or GlitchTip project. Unset sends nothing.</td>
+      </tr>
+    </tbody>
+  </table>
 </DocsPage>

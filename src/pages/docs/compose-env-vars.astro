@@ -8,12 +8,14 @@ import DocsPage from "../../layouts/DocsPage.astro";
 >
   <p>A <code>docker-compose.yml</code> tends to end up in a git repo &mdash; which is exactly where API keys shouldn't be. The pattern this guide describes is the one we run our own homeserver on: the compose file is committed and holds <em>structure</em>; a git-ignored <code>.env</code> file next to it holds <em>values</em>.</p>
 
+  <p>The <a href="/docs/installation/">Compose file in the <code>deploy/</code> folder</a> already uses this pattern. This page explains how it works. The example below is a short version of that file.</p>
+
   <h2 id="the-pattern">The pattern</h2>
   <p>Compose automatically reads a file named <code>.env</code> in the project directory and substitutes <code>$&#123;VAR&#125;</code> references before starting anything:</p>
   <pre><code><span class="comment"># docker-compose.yml — committed</span>
 services:
   lector:
-    image: ghcr.io/heuwels/lector:$&#123;LECTOR_VERSION:-latest&#125;
+    image: registry.lector.dev/lector:$&#123;LECTOR_VERSION:-latest&#125;
     ports:
       - "3400:3000"
       - "3457:3457"
@@ -21,21 +23,23 @@ services:
       - ./data:/app/data
     environment:
       - NODE_ENV=production
-      - API_URL=https://lector.home.yourdomain.com
+      - API_URL=$&#123;API_URL:-&#125;
       - ANTHROPIC_API_KEY=$&#123;ANTHROPIC_API_KEY&#125;
       - GOOGLE_CLOUD_API_KEY=$&#123;GOOGLE_CLOUD_API_KEY&#125;</code></pre>
 
   <pre><code><span class="comment"># .env — git-ignored, chmod 600</span>
-LECTOR_VERSION=3.2.0
+LECTOR_VERSION=3.18.0
+API_URL=https://lector.home.yourdomain.com
 ANTHROPIC_API_KEY=sk-ant-...
 GOOGLE_CLOUD_API_KEY=AIza...</code></pre>
 
   <p>Add <code>.env</code> to <code>.gitignore</code> before the first commit. Values are plain <code>KEY=value</code> lines &mdash; no quotes needed unless the value contains spaces or <code>#</code>.</p>
 
   <h2 id="version-pinning">Pin the version</h2>
-  <p><code>image: ghcr.io/heuwels/lector:$&#123;LECTOR_VERSION:-latest&#125;</code> gives you deliberate upgrades: <code>docker compose pull</code> can never surprise you with a new major. Upgrading becomes an audit trail in one line:</p>
+  <p><code>image: registry.lector.dev/lector:$&#123;LECTOR_VERSION:-latest&#125;</code> gives you deliberate upgrades: <code>docker compose pull</code> can never surprise you with a new major. Upgrading becomes an audit trail in one line:</p>
   <pre><code><span class="comment"># .env</span>
-LECTOR_VERSION=3.2.0   <span class="comment"># was 3.1.0 — upgraded for OIDC login</span></code></pre>
+LECTOR_VERSION=3.18.0   <span class="comment"># was 3.17.0 — upgraded for the Spanish interface</span></code></pre>
+  <p>Write the version with no <code>v</code>. The Git tag is <code>v3.18.0</code>, but the image tag is <code>3.18.0</code>. The value <code>v3.18.0</code> does not resolve.</p>
   <p>then</p>
   <pre><code>docker compose pull lector &amp;&amp; docker compose up -d lector</code></pre>
   <p>The <code>:-latest</code> part is a <strong>default</strong>: if the variable is unset, compose falls back to <code>latest</code>. Handy for optional settings; for the version pin you may prefer omitting the default so a missing <code>.env</code> fails loudly instead of floating.</p>
@@ -50,6 +54,7 @@ LECTOR_VERSION=3.2.0   <span class="comment"># was 3.1.0 — upgraded for OIDC l
   lector:
     env_file:
       - ./lector.env   <span class="comment"># every key in the file lands in the container</span></code></pre>
+  <p>The <code>deploy/</code> Compose file uses both. It lists the common variables under <code>environment:</code>. It also reads <code>.env</code> with <code>env_file:</code>, so a variable that the list does not name still reaches the container.</p>
   <p>Both are fine. We use interpolation for our homeserver (explicit, greppable) and <code>env_file</code> where secrets come and go (a key that's deleted from the file disappears from the container on the next <code>up</code>, rather than lingering as an empty string).</p>
 
   <h2 id="verify">Verify what the container will get</h2>

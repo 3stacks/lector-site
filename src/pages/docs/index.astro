@@ -11,7 +11,12 @@ const sections: {
       {
         href: "/docs/installation/",
         title: "Installation",
-        blurb: "Run Lector with Docker Compose in two minutes — ports, volumes, updating.",
+        blurb: "Run Lector with Docker Compose: ports, API_URL, image addresses, version pins, and updates.",
+      },
+      {
+        href: "/docs/agent-setup/",
+        title: "Set up with an AI agent",
+        blurb: "Let an AI coding agent interview you, write the files, and start Lector.",
       },
       {
         href: "/docs/configuration/",
@@ -88,7 +93,7 @@ const sections: {
 
 <div class="container">
   <main class="docs-body docs-index">
-    <p class="docs-intro">Everything here assumes the Docker image &mdash; a single container, a bind-mounted data directory, and configuration by environment variable. New here? Start with <a href="/docs/installation/">Installation</a>.</p>
+    <p class="docs-intro">Everything here assumes the Docker image: one container, a data folder, and configuration by environment variable. New here? Start with <a href="/docs/installation/">Installation</a>.</p>
 
     {
       sections.map((section) => (
@@ -115,7 +120,7 @@ const sections: {
         <li><strong>Styling:</strong> Tailwind CSS v4</li>
         <li><strong>AI:</strong> Anthropic Claude, or any OpenAI-compatible server &mdash; Ollama, LM Studio, vLLM (all optional)</li>
         <li><strong>TTS:</strong> Google Cloud Text-to-Speech (optional)</li>
-        <li><strong>Container:</strong> Docker (single image, bind mount for data)</li>
+        <li><strong>Container:</strong> Docker (one image, a data folder, and a volume for dictionaries)</li>
       </ul>
     </section>
   </main>

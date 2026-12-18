@@ -492,14 +492,9 @@ const lcpImage = await getImage({
     <Container class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
       <div class="flex flex-col gap-6">
         <Eyebrow>Get started</Eyebrow>
-        <Subheading>Ready in about a minute.</Subheading>
+        <Subheading>Ready in a few minutes.</Subheading>
         <Text class="text-pretty">
-          Lector needs one Docker container and one volume. Copy this into a{" "}
-          <code
-            class="rounded bg-olive-950/10 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/10"
-            >docker-compose.yml</code
-          >{" "}
-          file. Then start the container.
+          Lector runs in one Docker container. Download the Compose file and the settings file. Then start the container. An AI agent can also do the install for you. Read <a href="/docs/agent-setup/" class="font-medium underline underline-offset-4">Set up with an AI agent</a>.
         </Text>
         <div class="flex flex-wrap gap-3">
           <Button href="/docs/installation/" size="lg">Read the docs</Button>
@@ -514,23 +509,14 @@ const lcpImage = await getImage({
         <pre><code><span class="text-olive-400"># Create a directory for Lector</span>
 mkdir lector && cd lector
 
-<span class="text-olive-400"># Create a docker-compose.yml</span>
-cat &lt;&lt;EOF &gt; docker-compose.yml
-services:
-  lector:
-    image: ghcr.io/heuwels/lector:latest
-    container_name: lector
-    restart: unless-stopped
-    ports:
-      - "3400:3000"
-    environment:
-      - NODE_ENV=production
-    volumes:
-      - ./data:/app/data
-EOF
+<span class="text-olive-400"># Download the Compose file and the settings</span>
+curl -fsSLO https://raw.githubusercontent.com/heuwels/lector/master/deploy/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/heuwels/lector/master/deploy/.env.example
 
-<span class="text-olive-400"># Start it up</span>
-docker compose up -d</code></pre>
+<span class="text-olive-400"># Start it</span>
+docker compose up -d
+
+<span class="text-olive-400"># Open http://localhost:3400</span></code></pre>
       </div>
     </Container>
   </section>

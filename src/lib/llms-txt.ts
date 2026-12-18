@@ -118,7 +118,12 @@ export function buildLlmsTxt(): string {
     bullet(
       "/docs/installation/",
       "Installation",
-      "Run Lector with Docker Compose in about a minute.",
+      "Run Lector with Docker Compose: ports, API_URL, image addresses, version pins, and updates.",
+    ),
+    bullet(
+      "/docs/agent-setup/",
+      "Set up with an AI agent",
+      "A prompt that lets an AI coding agent interview you and install Lector. Agent instructions: https://raw.githubusercontent.com/heuwels/lector/master/deploy/AGENT-SETUP.md",
     ),
     bullet(
       "/docs/features/",
