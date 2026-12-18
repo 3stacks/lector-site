@@ -9,7 +9,7 @@
 // Each `name` is the name of the study language only. The English name has
 // the form `<language> → English`, because it names the on-device dictionary.
 // A Spanish reader can select Spanish for the meanings, and an AI model then
-// gives them. Thus `→ inglés` is wrong for that reader, and `→ español` claims
+// gives them. So `→ inglés` is wrong for that reader, and `→ español` claims
 // a Spanish dictionary that does not exist for most languages.
 //
 // The home page shows the entries with the status "complete" and the status
