@@ -29,5 +29,11 @@ jobs:
       - name: Test analytics proxy
         run: node --experimental-strip-types --test tests/analytics-forward.test.ts
 
+      - name: Test locale routing
+        run: node --experimental-strip-types --test tests/i18n.test.ts
+
       - name: Build site
         run: pnpm build
+
+      - name: Check locale output
+        run: node --experimental-strip-types --test tests/i18n-build.test.ts

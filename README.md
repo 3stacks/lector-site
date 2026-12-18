@@ -51,6 +51,71 @@ The document holds only the endpoints that a personal access token can reach.
 `src/lib/openapi.ts` groups them by tag and flattens each schema into a field
 list. The page needs no JavaScript.
 
+## Locales
+
+The site has two locales. English is the default locale, and its URLs have no
+prefix. Spanish lives under `/es/`.
+
+| Part | Location |
+| --- | --- |
+| Locale list and route list | `src/i18n/routes.ts` |
+| Header, footer and navigation strings | `src/i18n/catalogue/` |
+| Overlays for the data files | `src/data/locales/<locale>/` |
+| Translated `learn` articles | `src/content/learn/<locale>/` |
+| Pages of a locale | `src/pages/<locale>/` |
+| Locale switch | `src/components/LocaleSwitch.astro` |
+
+### Routes
+
+`LOCALISED_ROUTES` in `src/i18n/routes.ts` lists the routes that Spanish serves.
+All other routes have an English URL only. The blog, the comparison pages and
+the docs serve a reader of English, so they have no Spanish route.
+
+Each Spanish page in `src/pages/es/` renders the English page. `Base.astro`
+then adds a notice, and it sets the canonical URL to the English page. This
+page is a fallback page.
+
+Each page emits one `hreflang` tag for each locale that serves its route. The
+sitemap lists the pages of each locale.
+
+### Translate a route
+
+1. Replace the file in `src/pages/es/` with the Spanish page.
+2. Add `"es"` to the route in `LOCALISED_ROUTES`.
+
+The notice then goes away, and the page names its own URL as the canonical URL.
+
+For a `learn` article, add `src/content/learn/es/<slug>.md` in place of step 1.
+Keep the slug of the English article.
+
+For a data file, add the translated fields to its overlay in
+`src/data/locales/es/`. Read the data with the locale function, for example
+`getLanguages(locale)`. A field that the overlay does not hold shows the English
+text.
+
+### Shared strings
+
+`src/i18n/catalogue/en.ts` holds the strings of the header, the footer and the
+navigation. Each other catalogue uses the same keys. A key that a catalogue
+does not hold shows the English string.
+
+The Spanish catalogue is a machine translation. No native speaker reviewed it.
+
+### Locale switch
+
+The locale switch is in the footer. The header has no space for it. When `listed`
+is `true` in `LOCALES`, the switch shows that locale. Spanish has `listed: false`,
+so no English page shows a link to `/es/`. Set it to `true` after the review of
+the Spanish copy.
+
+### Checks
+
+```bash
+pnpm test           # Unit tests. They include the locale helpers.
+pnpm build
+pnpm check:i18n     # Reads dist/. Checks the routes, the tags and the sitemap.
+```
+
 ## Language interest list
 
 A reader asks for a language on `/reference-data/` or `/roadmap/`. The site

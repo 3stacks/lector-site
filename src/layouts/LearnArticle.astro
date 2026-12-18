@@ -4,7 +4,8 @@
 // FAQPage + Breadcrumb schema and an auto "keep reading" cross-link block.
 import Base from "./Base.astro";
 import Faqs from "../components/Faqs.astro";
-import { getCollection } from "astro:content";
+import { getLearnArticles } from "../i18n/content";
+import { localisePath, resolveLocale } from "../i18n";
 import { articleSchema, faqPageSchema, breadcrumbSchema } from "../lib/schema";
 
 interface Faq {
@@ -20,17 +21,16 @@ interface Props {
   faqs?: Faq[];
 }
 const { title, description, oneLiner, slug, keywords, faqs } = Astro.props;
-const url = `/learn/${slug}/`;
-const related = (await getCollection("learn"))
-  .filter((a) => a.id !== slug)
-  .sort((a, b) => a.data.order - b.data.order);
+const locale = resolveLocale(Astro.currentLocale);
+const url = localisePath(`/learn/${slug}/`, locale);
+const related = (await getLearnArticles(locale)).filter((a) => a.slug !== slug);
 
 const schema = [
   articleSchema({ headline: title, description, url, keywords }),
   ...(faqs && faqs.length ? [faqPageSchema(faqs)] : []),
   breadcrumbSchema([
-    { name: "Lector", url: "/" },
-    { name: "Learn", url: "/learn/" },
+    { name: "Lector", url: localisePath("/", locale) },
+    { name: "Learn", url: localisePath("/learn/", locale) },
     { name: title, url },
   ]),
 ];
@@ -40,7 +40,7 @@ const schema = [
   <header class="docs-header">
     <div class="container">
       <p class="breadcrumb">
-        <a href="/">lector</a> / <a href="/learn/">learn</a>
+        <a href={localisePath("/", locale)}>lector</a> / <a href={localisePath("/learn/", locale)}>learn</a>
       </p>
       <h1>{title}</h1>
       <p class="learn-lead">{oneLiner}</p>
@@ -67,7 +67,7 @@ const schema = [
             {
               related.map((a) => (
                 <li>
-                  <a href={`/learn/${a.id}/`}>{a.data.title}</a> &mdash; {a.data.blurb}
+                  <a href={localisePath(`/learn/${a.slug}/`, locale)}>{a.entry.data.title}</a> &mdash; {a.entry.data.blurb}
                 </li>
               ))
             }

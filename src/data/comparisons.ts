@@ -8,6 +8,9 @@
 // re-confirm live prices before editing, and keep claims fair.
 
 import { languages } from "./languages";
+import { applyOverlayToRecord, type Overlay } from "../i18n/overlay";
+import type { Locale } from "../i18n/routes";
+import { comparisons as esComparisons } from "./locales/es/comparisons";
 
 // Shipped language packs — computed so comparison copy never goes stale when
 // a new pack lands (matches the homepage's status filter).
@@ -513,3 +516,14 @@ export const comparisons: Record<string, Comparison> = {
     asOf: "August 2026",
   },
 };
+
+// The locale dimension. `comparisons` above is the English source. Each locale
+// holds a sparse overlay in ./locales/<locale>/comparisons.ts.
+const comparisonOverlays: Partial<Record<Locale, Record<string, Overlay<Comparison>>>> = {
+  es: esComparisons,
+};
+
+/** The comparisons for one locale. English text fills each gap. */
+export function getComparisons(locale: Locale): Record<string, Comparison> {
+  return applyOverlayToRecord(comparisons, comparisonOverlays[locale]);
+}

@@ -11,6 +11,10 @@
 // step, and put a new entry where its speaker count belongs rather than at the
 // bottom.
 
+import { applyOverlayToList, type Overlay } from "../i18n/overlay";
+import type { Locale } from "../i18n/routes";
+import { languages as esLanguages } from "./locales/es/languages";
+
 export interface Download {
   label: string;
   file: string;
@@ -1091,3 +1095,14 @@ export const languages: Language[] = [
     sources: [],
   },
 ];
+
+// The locale dimension. `languages` above is the English source. Each locale
+// holds a sparse overlay in ./locales/<locale>/languages.ts.
+const languageOverlays: Partial<Record<Locale, Record<string, Overlay<Language>>>> = {
+  es: esLanguages,
+};
+
+/** The language list for one locale. English text fills each gap. */
+export function getLanguages(locale: Locale): Language[] {
+  return applyOverlayToList(languages, languageOverlays[locale]);
+}
