@@ -5,7 +5,7 @@
 import Base from "./Base.astro";
 import Faqs from "../components/Faqs.astro";
 import { getLearnArticles } from "../i18n/content";
-import { localisePath, resolveLocale } from "../i18n";
+import { localisePath, resolveLocale, useTranslations } from "../i18n";
 import { articleSchema, faqPageSchema, breadcrumbSchema } from "../lib/schema";
 
 interface Faq {
@@ -22,6 +22,7 @@ interface Props {
 }
 const { title, description, oneLiner, slug, keywords, faqs } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 const url = localisePath(`/learn/${slug}/`, locale);
 const related = (await getLearnArticles(locale)).filter((a) => a.slug !== slug);
 
@@ -30,7 +31,7 @@ const schema = [
   ...(faqs && faqs.length ? [faqPageSchema(faqs)] : []),
   breadcrumbSchema([
     { name: "Lector", url: localisePath("/", locale) },
-    { name: "Learn", url: localisePath("/learn/", locale) },
+    { name: t("learn.breadcrumbName"), url: localisePath("/learn/", locale) },
     { name: title, url },
   ]),
 ];
@@ -40,7 +41,7 @@ const schema = [
   <header class="docs-header">
     <div class="container">
       <p class="breadcrumb">
-        <a href={localisePath("/", locale)}>lector</a> / <a href={localisePath("/learn/", locale)}>learn</a>
+        <a href={localisePath("/", locale)}>lector</a> / <a href={localisePath("/learn/", locale)}>{t("learn.breadcrumb")}</a>
       </p>
       <h1>{title}</h1>
       <p class="learn-lead">{oneLiner}</p>
@@ -55,14 +56,14 @@ const schema = [
         {
           faqs && faqs.length ? (
             <>
-              <h2 id="faq">Frequently asked</h2>
+              <h2 id="faq">{t("learn.faqHeading")}</h2>
               <Faqs items={faqs} />
             </>
           ) : null
         }
 
         <section class="learn-related">
-          <h2>Keep reading</h2>
+          <h2>{t("learn.keepReading")}</h2>
           <ul>
             {
               related.map((a) => (

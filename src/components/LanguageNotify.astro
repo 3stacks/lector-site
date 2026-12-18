@@ -7,6 +7,10 @@
 // language only above its public threshold, so a quiet language shows nothing.
 import { TURNSTILE_SITE_KEY } from "../data/turnstile";
 import { DISCORD } from "../data/links";
+import { localisePath, resolveLocale, useTranslations } from "../i18n";
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 
 interface Props {
   // Anchor target, so a card elsewhere on the page can link to this form.
@@ -21,20 +25,36 @@ interface Props {
 const {
   id = "notify",
   options,
-  heading = "Which language do you want next?",
-  blurb = "Choose a language and we will email you once, on the day it is ready. No newsletter.",
+  heading = t("notify.heading"),
+  blurb = t("notify.blurb"),
   class: className,
 } = Astro.props;
 
 const field =
   "w-full rounded-lg border border-olive-950/15 bg-white px-3 py-2 text-sm/6 text-olive-950 placeholder:text-olive-500 focus:border-sage-600 focus:ring-2 focus:ring-sage-600/25 focus:outline-none dark:border-white/15 dark:bg-olive-950/40 dark:text-white dark:placeholder:text-olive-500";
 const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
+
+// The script reads its text from this object, so the text follows the locale
+// of the page.
+const messages = {
+  locale,
+  waiting: t("notify.waiting"),
+  needEmail: t("notify.needEmail"),
+  needLanguage: t("notify.needLanguage"),
+  wait: t("notify.wait"),
+  error: t("notify.error"),
+  thatLanguage: t("notify.thatLanguage"),
+  thanks: t("notify.thanks"),
+  alsoOne: t("notify.alsoOne"),
+  alsoMany: t("notify.alsoMany"),
+};
 ---
 
 <section
   id={id}
   class:list={["scroll-mt-24", className]}
   data-language-notify
+  data-messages={JSON.stringify(messages)}
 >
   <div
     class="flex flex-col gap-6 rounded-2xl bg-olive-950/2.5 p-6 ring-1 ring-olive-950/5 sm:p-8 dark:bg-white/5 dark:ring-white/10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-10"
@@ -47,8 +67,8 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
         {blurb}
       </p>
       <p class="max-w-lg text-sm/6 text-olive-600 dark:text-olive-500">
-        Your build order comes from this list. Want to talk it over? Join
-        the <a
+        {t("notify.buildOrder")}{" "}
+        <a
           href={DISCORD}
           target="_blank"
           rel="noopener"
@@ -66,19 +86,19 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
       novalidate
     >
       <div class="flex flex-col gap-1.5">
-        <label class={label} for={`${id}-language`}>Language</label>
+        <label class={label} for={`${id}-language`}>{t("notify.language")}</label>
         <select class={field} id={`${id}-language`} name="language" required>
           {
             options.map((option) => (
               <option value={option.slug}>{option.name}</option>
             ))
           }
-          <option value="other">Another language</option>
+          <option value="other">{t("notify.another")}</option>
         </select>
       </div>
 
       <div class="flex flex-col gap-1.5" data-other-wrapper hidden>
-        <label class={label} for={`${id}-other`}>Which language?</label>
+        <label class={label} for={`${id}-other`}>{t("notify.which")}</label>
         <input
           class={field}
           id={`${id}-other`}
@@ -91,7 +111,7 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <label class={label} for={`${id}-email`}>Email</label>
+        <label class={label} for={`${id}-email`}>{t("notify.email")}</label>
         <input
           class={field}
           id={`${id}-email`}
@@ -100,13 +120,14 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
           maxlength="254"
           autocomplete="email"
           required
-          placeholder="you@example.com"
+          placeholder={t("notify.emailPlaceholder")}
         />
       </div>
 
       <div class="flex flex-col gap-1.5">
         <label class={label} for={`${id}-note`}>
-          What do you want to read? <span class="font-normal text-olive-600 dark:text-olive-500">(optional)</span>
+          {t("notify.note")}{" "}
+          <span class="font-normal text-olive-600 dark:text-olive-500">{t("notify.optional")}</span>
         </label>
         <textarea
           class={field}
@@ -114,7 +135,7 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
           name="note"
           rows="2"
           maxlength="500"
-          placeholder="News sites, and novels at about B1 level."></textarea>
+          placeholder={t("notify.notePlaceholder")}></textarea>
       </div>
 
       <div data-turnstile-slot></div>
@@ -124,7 +145,7 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
         class="inline-flex shrink-0 items-center justify-center gap-1 rounded-full bg-olive-950 px-4 py-2 text-sm/7 font-medium text-white transition-colors hover:bg-olive-800 disabled:opacity-60 dark:bg-olive-300 dark:text-olive-950 dark:hover:bg-olive-200"
         data-submit
       >
-        Notify me
+        {t("notify.submit")}
       </button>
 
       <p
@@ -136,10 +157,10 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
       </p>
 
       <p class="text-xs/5 text-olive-600 dark:text-olive-500">
-        We keep your address for this one announcement. Read the{" "}
+        {t("notify.keep")}{" "}
         <a
-          href="/privacy/"
-          class="underline underline-offset-4">privacy policy</a
+          href={localisePath("/privacy/", locale)}
+          class="underline underline-offset-4">{t("notify.privacyPolicy")}</a
         >.
       </p>
     </form>
@@ -147,16 +168,37 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
 
   <noscript>
     <p class="mt-4 text-sm/7 text-olive-700 dark:text-olive-400">
-      This form needs JavaScript. Ask for a language in the{" "}
+      {t("notify.noscriptBefore")}{" "}
       <a href={DISCORD} class="font-medium underline underline-offset-4"
         >Discord</a
-      > instead.
+      >{t("notify.noscriptAfter")}
     </p>
   </noscript>
 </section>
 
 <script>
   const ENDPOINT = "/api/language-requests";
+
+  // The text of this script, in the locale of the page. The component puts it
+  // in `data-messages`.
+  interface Messages {
+    locale: string;
+    waiting: string;
+    needEmail: string;
+    needLanguage: string;
+    wait: string;
+    error: string;
+    thatLanguage: string;
+    thanks: string;
+    alsoOne: string;
+    alsoMany: string;
+  }
+  const messages = JSON.parse(
+    document.querySelector<HTMLElement>("[data-language-notify]")?.dataset.messages ?? "{}",
+  ) as Messages;
+  const fill = (text: string, values: Record<string, string>): string =>
+    text.replace(/\{(\w+)\}/g, (match, name: string) => values[name] ?? match);
+  const formatCount = (count: number): string => count.toLocaleString(messages.locale);
   const TURNSTILE_SRC =
     "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -206,7 +248,7 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
       for (const slot of slots) {
         const total = counts[slot.dataset.languageCount ?? ""];
         if (!total) continue;
-        slot.textContent = `${total.toLocaleString()} waiting`;
+        slot.textContent = fill(messages.waiting, { count: formatCount(total) });
         slot.hidden = false;
       }
     } catch {
@@ -249,12 +291,12 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
       say("", false);
 
       if (!email.value.trim()) {
-        say("Enter your email address.", true);
+        say(messages.needEmail, true);
         email.focus();
         return;
       }
       if (select.value === "other" && !otherInput.value.trim()) {
-        say("Tell us which language you want.", true);
+        say(messages.needLanguage, true);
         otherInput.focus();
         return;
       }
@@ -264,7 +306,7 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
           ?.value ?? "";
 
       submit.disabled = true;
-      say("Please wait…", false);
+      say(messages.wait, false);
 
       try {
         const res = await fetch(ENDPOINT, {
@@ -285,7 +327,7 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
         };
 
         if (!res.ok || !data.ok) {
-          say(data.error ?? "An error occurred. Try again.", true);
+          say(data.error ?? messages.error, true);
           window.turnstile?.reset();
           return;
         }
@@ -293,24 +335,21 @@ const label = "block text-sm/6 font-medium text-olive-950 dark:text-white";
         const chosen =
           select.value === "other"
             ? otherInput.value.trim()
-            : (select.options[select.selectedIndex]?.text ?? "that language");
+            : (select.options[select.selectedIndex]?.text ?? messages.thatLanguage);
         const tail = data.count
-          ? ` ${data.count.toLocaleString()} ${
-              data.count === 1 ? "person wants" : "people want"
-            } it too.`
+          ? ` ${fill(data.count === 1 ? messages.alsoOne : messages.alsoMany, {
+              count: formatCount(data.count),
+            })}`
           : "";
         form.reset();
         syncOther();
         window.turnstile?.reset();
-        say(
-          `Thank you. We will email you when ${chosen} is ready.${tail}`,
-          false,
-        );
+        say(fill(messages.thanks, { language: chosen }) + tail, false);
         window.plausible?.("Language interest", {
           props: { language: chosen },
         });
       } catch {
-        say("An error occurred. Try again.", true);
+        say(messages.error, true);
         window.turnstile?.reset();
       } finally {
         submit.disabled = false;

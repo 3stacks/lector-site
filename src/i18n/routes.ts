@@ -43,19 +43,19 @@ export const PREFIXED_LOCALES = LOCALE_CODES.filter((code) => code !== DEFAULT_L
  * comparison pages and the docs serve a reader of English, so they stay out.
  */
 export const LOCALISED_ROUTES: Record<string, Locale[]> = {
-  "/": [],
-  "/pricing/": [],
-  "/checkout/": [],
-  "/methodology/": [],
-  "/learn/": [],
-  "/learn/how-to-learn-a-language-by-reading/": [],
-  "/learn/what-is-comprehensible-input/": [],
-  "/learn/what-is-sentence-mining/": [],
-  "/learn/spaced-repetition-explained/": [],
-  "/learn/frequency-based-vocabulary/": [],
-  "/privacy/": [],
-  "/terms/": [],
-  "/refunds/": [],
+  "/": ["es"],
+  "/pricing/": ["es"],
+  "/checkout/": ["es"],
+  "/methodology/": ["es"],
+  "/learn/": ["es"],
+  "/learn/how-to-learn-a-language-by-reading/": ["es"],
+  "/learn/what-is-comprehensible-input/": ["es"],
+  "/learn/what-is-sentence-mining/": ["es"],
+  "/learn/spaced-repetition-explained/": ["es"],
+  "/learn/frequency-based-vocabulary/": ["es"],
+  "/privacy/": ["es"],
+  "/terms/": ["es"],
+  "/refunds/": ["es"],
 };
 
 export function isLocale(value: string | undefined): value is Locale {

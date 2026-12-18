@@ -1,8 +1,97 @@
 ---
-// The Spanish route for /refunds/. It renders the English page, and Base.astro
-// adds the fallback notice. To translate this route, replace this file with the
-// Spanish page, then add `es` to the route in src/i18n/routes.ts.
-import EnglishPage from "../../refunds/index.astro";
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "es";
+const SUPPORT = "support@lector.dev";
 ---
 
-<EnglishPage />
+<Base
+  title="Política de reembolsos | Lector"
+  description="Una garantía de devolución del dinero de 14 días en los planes en la nube, cancelación en cualquier momento y un reembolso completo si cambias a la versión gratuita de alojamiento propio a mitad de ciclo."
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / reembolsos</p>
+      <h1>Política de reembolsos</h1>
+      <p class="post-meta">Última actualización: 8 de julio de 2026</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          Esta traducción es informativa. Si hay alguna diferencia, prevalece la <a href="/refunds/">versión en inglés</a>.
+        </p>
+      </div>
+
+      <p>
+        Esta política cubre los planes gestionados en la nube. La versión de
+        alojamiento propio de Lector es gratuita y de código abierto. No hay
+        nada que pagar y nada que reembolsar.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Versión corta.</strong> Garantía de devolución del dinero de 14
+          días en tu primer pago, cancelación en cualquier momento y, si decides
+          cambiar a la versión gratuita de alojamiento propio a mitad de un
+          ciclo, te reembolsaremos el resto del ciclo. Sin rencores.
+        </p>
+      </div>
+
+      <h2>Garantía de devolución del dinero de 14 días</h2>
+      <p>
+        Si no estás conforme con un plan en la nube, escríbenos en un plazo de{" "}
+        <strong>14 días</strong> desde tu primer pago y te lo reembolsaremos
+        íntegro, sin hacer preguntas.
+      </p>
+
+      <h2>Cancela en cualquier momento</h2>
+      <p>
+        Puedes cancelar cuando quieras. La cancelación detiene toda facturación
+        futura, y conservas el acceso hasta el final del período que ya pagaste.
+        Fuera de las situaciones de abajo, normalmente no reembolsamos la parte
+        no utilizada de un período de facturación en curso.
+      </p>
+
+      <h2>Cambiar al alojamiento propio</h2>
+      <p>
+        Lector se puede alojar por cuenta propia y es gratuito, y nunca
+        querríamos que la suscripción te atrapara. <strong>Si cancelas a mitad
+        de ciclo para pasar a la versión de alojamiento propio, escríbenos y te
+        reembolsaremos el resto no utilizado de tu período en curso.</strong>
+        {" "}Con gusto te indicaremos también la{" "}
+        <a href={localisePath("/docs/installation/", locale)}>documentación de instalación</a>.
+      </p>
+
+      <h2>Planes anuales</h2>
+      <p>
+        ¿Cancelaste un plan anual antes de tiempo? Si lo solicitas, te
+        reembolsaremos los meses completos no utilizados que queden de tu plazo.
+      </p>
+
+      <h2>Cómo se procesan los reembolsos</h2>
+      <p>
+        Los pagos y los reembolsos los gestiona{" "}
+        <a href="https://www.paddle.com/" target="_blank" rel="noopener noreferrer">Paddle</a>,
+        nuestro comerciante registrado (merchant of record). Los reembolsos
+        aprobados se devuelven a tu método de pago original a través de Paddle,
+        y suelen tardar unos pocos días hábiles en aparecer. Esta política no
+        afecta a ningún derecho legal que tengas, como las garantías del
+        consumidor conforme a la Australian Consumer Law (la ley australiana
+        del consumidor) o el derecho de desistimiento de la UE.
+      </p>
+
+      <h2>Solicitar un reembolso</h2>
+      <p>
+        Escribe a <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a> desde la dirección
+        de tu cuenta, o usa el enlace al portal del cliente que aparece en tu
+        recibo de Paddle. También puedes usar la{" "}
+        <a href={localisePath("/contact/", locale)}>página de contacto</a>. Luke Boyle opera
+        Lector.
+      </p>
+    </div>
+  </div>
+</Base>
