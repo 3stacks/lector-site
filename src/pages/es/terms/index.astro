@@ -1,8 +1,155 @@
 ---
-// The Spanish route for /terms/. It renders the English page, and Base.astro
-// adds the fallback notice. To translate this route, replace this file with the
-// Spanish page, then add `es` to the route in src/i18n/routes.ts.
-import EnglishPage from "../../terms/index.astro";
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "es";
+const SUPPORT = "support@lector.dev";
+const LICENSE = "https://github.com/heuwels/lector/blob/master/LICENSE";
 ---
 
-<EnglishPage />
+<Base
+  title="Términos del servicio | Lector"
+  description="Los términos que rigen el software Lector, este sitio web y el servicio gestionado en la nube."
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / términos</p>
+      <h1>Términos del servicio</h1>
+      <p class="post-meta">Última actualización: 20 de agosto de 2026</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          Esta traducción es informativa. Si hay alguna diferencia, prevalece la <a href="/terms/">versión en inglés</a>.
+        </p>
+      </div>
+
+      <p>
+        Lector es dos cosas: software de código abierto que puedes ejecutar tú,
+        y un servicio gestionado en la nube (próximamente) que lo ejecuta por
+        ti. Estos términos cubren las dos cosas, además de este sitio web. Al
+        usar Lector, los aceptas.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Versión corta.</strong> El software de alojamiento propio es
+          gratuito y de código abierto, y se proporciona tal cual, sin ninguna
+          garantía. El servicio en la nube, cuando esté disponible, es una
+          suscripción de pago que se vende a través de Paddle. Tus datos siguen
+          siendo tuyos, y puedes cancelar en cualquier momento. Consulta la{" "}
+          <a href={localisePath("/refunds/", locale)}>Política de reembolsos</a> y la{" "}
+          <a href={localisePath("/privacy/", locale)}>Política de privacidad</a>.
+        </p>
+      </div>
+
+      <h2>1. El software de alojamiento propio</h2>
+      <p>
+        Lector tiene la licencia GNU Affero General Public License v3.0
+        (AGPL-3.0-only). Esa licencia rige tus derechos de usar, modificar y
+        redistribuir el software. Léela completa{" "}
+        <a href={LICENSE} target="_blank" rel="noopener noreferrer">aquí</a>.
+      </p>
+      <p>
+        El software se proporciona <strong>«tal cual», sin garantía de ningún
+        tipo</strong>, expresa o implícita, incluidas, entre otras, las
+        garantías de comerciabilidad, de idoneidad para un fin determinado y de
+        no infracción. Cuando lo alojas tú, eres responsable de tu propio
+        despliegue, de tus datos y copias de seguridad, y de los servicios de
+        terceros o las claves de API que conectes (y de sus costes). En la
+        máxima medida que permite la ley, los autores no son responsables de
+        ninguna reclamación, daño u otra responsabilidad que surja del software
+        o de su uso.
+      </p>
+
+      <h2>2. Este sitio web</h2>
+      <p>
+        Este sitio se proporciona para dar información sobre Lector. Podemos
+        cambiar o actualizar su contenido en cualquier momento. Los enlaces a
+        sitios de terceros (GitHub, AnkiWeb, Discord y otros) se proporcionan
+        por comodidad. No somos responsables de su contenido.
+      </p>
+
+      <h2>3. El servicio en la nube</h2>
+      <p>
+        El servicio gestionado en la nube todavía no está disponible. Cuando se
+        lance, se aplicará lo siguiente además de los términos anteriores.
+      </p>
+      <ul>
+        <li>
+          <strong>Facturación.</strong> Las suscripciones las vende y las procesa
+          Paddle.com Market Ltd, que actúa como comerciante registrado (merchant
+          of record) de tu compra. Los{" "}
+          <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">términos del comprador</a>
+          {" "}propios de Paddle también se aplican a la transacción. Nuestra{" "}
+          <a href={localisePath("/refunds/", locale)}>Política de reembolsos</a> cubre los
+          reembolsos y las cancelaciones.
+        </li>
+        <li>
+          <strong>Tus datos.</strong> El contenido que importas, creas o traduces
+          sigue siendo tuyo. Nos concedes solo los derechos limitados necesarios
+          para operar el servicio para ti: guardar tus datos y procesar texto
+          mediante proveedores de traducción para devolver resultados. No
+          vendemos tus datos.
+        </li>
+        <li>
+          <strong>Uso aceptable.</strong> No uses el servicio para infringir la
+          ley, vulnerar los derechos de otros, abusar de la infraestructura ni
+          revender el acceso. No subas material sobre el que no tengas los
+          derechos. Podemos suspender o dar por terminadas las cuentas que lo
+          hagan. Los titulares de derechos de autor pueden denunciar material
+          infractor y presentar una solicitud de retirada a través de nuestra{" "}
+          <a href={localisePath("/complaints/", locale)}>página de reclamaciones</a>.
+        </li>
+        <li>
+          <strong>Biblioteca de la comunidad.</strong> Si envías una colección al
+          catálogo de la comunidad, concedes a cada usuario con sesión iniciada
+          en esa instancia una licencia para copiar el texto congelado a su
+          propia biblioteca. Lector puede retirar un elemento en cualquier
+          momento.
+        </li>
+        <li>
+          <strong>Disponibilidad.</strong> Aspiramos a un servicio fiable, pero no
+          garantizamos un funcionamiento sin interrupciones. Las funciones y los
+          planes pueden cambiar con un aviso razonable.
+        </li>
+      </ul>
+
+      <h2>4. Limitación de responsabilidad</h2>
+      <p>
+        En la máxima medida que permite la ley, Lector y sus autores no son
+        responsables de daños indirectos, incidentales o consecuentes, ni de
+        ninguna pérdida de datos o de beneficios, que surjan de tu uso del
+        software, de este sitio web o del servicio en la nube. Nada en estos
+        términos excluye la responsabilidad que no se puede excluir conforme a
+        la ley aplicable, incluidos tus derechos conforme a la Australian
+        Consumer Law (la ley australiana del consumidor).
+      </p>
+
+      <h2>5. Cambios en estos términos</h2>
+      <p>
+        Podemos actualizar estos términos a medida que el proyecto y el servicio
+        en la nube evolucionen. Los cambios sustanciales se reflejarán en la
+        fecha de «última actualización» de arriba. El uso continuado después de
+        un cambio significa que aceptas los términos actualizados.
+      </p>
+
+      <h2>6. Contacto</h2>
+      <p>
+        ¿Tienes preguntas sobre estos términos? Escribe a{" "}
+        <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>, o contáctanos en{" "}
+        <a href="https://github.com/heuwels/lector" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {" "}o en <a href="https://discord.gg/XBEnx2ZWd5" target="_blank" rel="noopener noreferrer">Discord</a>.
+        También puedes usar la{" "}
+        <a href={localisePath("/contact/", locale)}>página de contacto</a>.
+      </p>
+      <p class="muted" style="font-size: 0.85rem; color: var(--text-muted);">
+        Luke Boyle opera Lector. Estos términos se rigen por las leyes de
+        Australia.
+      </p>
+    </div>
+  </div>
+</Base>

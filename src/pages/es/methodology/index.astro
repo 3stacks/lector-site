@@ -1,8 +1,465 @@
 ---
-// The Spanish route for /methodology/. It renders the English page, and Base.astro
-// adds the fallback notice. To translate this route, replace this file with the
-// Spanish page, then add `es` to the route in src/i18n/routes.ts.
-import EnglishPage from "../../methodology/index.astro";
+import Base from "../../../layouts/Base.astro";
+import { localisePath, resolveLocale } from "../../../i18n";
+
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
-<EnglishPage />
+<Base
+  title="Metodología | Lector"
+  description="La metodología de aprendizaje de idiomas en la que se basa Lector: vocabulario por frecuencia, lectura extensiva con minería de frases e inmersión con input comprensible."
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href={localisePath("/", locale)}>lector</a> / metodología
+      </p>
+      <h1>Metodología</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-layout">
+      <main class="docs-body">
+        <!-- Overview -->
+        <h2 id="overview">Resumen</h2>
+        <p>
+          Lector se basa en un enfoque de tres fases para la adquisición de
+          un idioma. Cada fase se apoya en la anterior y pasa poco a poco del
+          estudio estructurado a la inmersión natural. El método toma mucho
+          de la hipótesis del input comprensible de Stephen Krashen y del
+          enfoque de Steve Kaufmann, que consiste en aprender con una
+          cantidad enorme de lectura.
+        </p>
+
+        <p>Las tres fases son:</p>
+        <ol>
+          <li>
+            <strong>Base de vocabulario</strong> &mdash; crea una base con
+            tarjetas de palabras de alta frecuencia
+          </li>
+          <li>
+            <strong>Lectura extensiva y minería de frases</strong> &mdash;
+            sumérgete en textos reales y extrae vocabulario del contexto
+          </li>
+          <li>
+            <strong>Input comprensible y conversación</strong> &mdash;
+            inmersión total: escuchar, hablar y vivir en el idioma
+          </li>
+        </ol>
+
+        <p>
+          No terminas una fase antes de empezar la siguiente. Se solapan.
+          Pero con el tiempo el énfasis pasa de la práctica estructurada a la
+          inmersión sin estructura.
+        </p>
+
+        <!-- Phase 1 -->
+        <h2 id="phase-1">Fase 1: Base de vocabulario</h2>
+        <p>
+          Antes de poder leer algo con sentido, necesitas una masa crítica de
+          vocabulario. La forma más rápida de crear esa base son las listas
+          de palabras de alta frecuencia. Se suele decir que las 500 palabras
+          más comunes por frecuencia cubren el 80% de los textos. Es verdad,
+          pero lleva a la gente a pensar, de forma engañosa, que podrá
+          comprender el 80% de los textos. Esas 500 palabras son cosas como
+          «el», «eso», «un», «con», «quién», «por qué», que representan el
+          esqueleto de todos los textos, pero el verdadero significado del
+          texto está en el tejido conectivo del 20% restante, y este es{" "}
+          <em>muy</em> variable según el tema. Por ejemplo, Webb &amp;
+          Macalister hallaron en su artículo de 2013{" "}
+          <a href="#sources" id="sources_1">[1]</a> que los libros infantiles
+          para nativos pueden exigir un vocabulario de 10 000 palabras para
+          alcanzar una cobertura del 98%. Cabe señalar que la llamativa cifra
+          del 98% viene del estudio de Hu y Nation de 2000{" "}
+          <a href="#sources" id="sources_2">[2]</a>
+          {" "}que fijó el 98% como referencia para la «comprensión no
+          guiada», es decir, leer sin consultar palabras. Kremmel et al.{" "}
+          <a href="#sources" id="sources_3">[3]</a>
+          {" "}no lograron replicar los resultados de ese estudio, pero
+          podemos generalizar y decir que haría falta más de un 85% de
+          palabras conocidas para entender a fondo un texto sin apoyarse en
+          un diccionario. «Captar la idea general» es un listón más bajo y
+          basta para la mayor parte de la lectura general, y una app como
+          Lector reduce el coste de las consultas porque integra esa función
+          en el texto.
+        </p>
+
+        <p>
+          Esto no pretende desanimarte, sino solo moderar tus expectativas.
+          No te dejes engañar por los vídeos que dicen «Aprendí el idioma x
+          en 30 días». Nadie ha aprendido jamás un idioma en 30 días, aunque
+          quizá sí algunas frases útiles para desenvolverse en las
+          interacciones cotidianas. La comprensión de nivel nativo es
+          probablemente una tarea de toda la vida para la mayoría de la
+          gente, pero con un año de estudio constante sin duda puedes llegar
+          a ser competente. Esto depende de tu motivación, de la similitud
+          con tu lengua materna y de si disfrutas el proceso de aprenderlo.
+          En cualquier caso, tus primeras 1000 palabras serán un excelente
+          punto de partida.
+        </p>
+
+        <p>
+          Esta fase es deliberada y estructurada. El objetivo no es una
+          comprensión profunda: solo entrenas a tu cerebro para que deje de
+          ver cada palabra como ruido extranjero y empiece a reconocer formas
+          familiares.
+        </p>
+
+        <h3 id="frequency-ordered-cloze">Práctica de cloze ordenada por frecuencia</h3>
+        <p>
+          El sistema de práctica de cloze de Lector incluye pares de frases
+          ordenados por frecuencia de palabras. En lugar de repasar palabras
+          aisladas en tarjetas, practicas las palabras en el contexto de
+          frases reales. Esto tiene dos ventajas:
+        </p>
+        <ul>
+          <li>
+            Aprendes cómo se usan las palabras de verdad, no solo lo que
+            significan de forma aislada
+          </li>
+          <li>
+            Absorbes la gramática y la estructura de las frases de forma
+            pasiva mientras te concentras en el vocabulario. Sin volverte
+            loco aprendiendo de memoria el sistema de casos del alemán,
+            empezarás a tener una «intuición» de cómo se usan las palabras.
+          </li>
+        </ul>
+        <p>
+          El planificador de repetición espaciada vuelve a mostrarte las
+          frases a intervalos cada vez mayores a medida que las dominas, así
+          que dedicas tu tiempo a las palabras que todavía aprendes y no a
+          las que ya conoces.
+        </p>
+
+        <p>
+          Las frases de cloze tienen un modo fácil y un modo difícil
+          integrados. Puedes empezar con opción múltiple y después, en tus
+          repasos (y con el tiempo también en las frases nuevas), puedes
+          probar el modo de escritura.
+        </p>
+
+        <p>
+          El orden por frecuencia viene de datos abiertos. Visita la{" "}
+          <a href={localisePath("/reference-data/", locale)}
+            >página de datos de referencia</a
+          > para ver los mazos de Anki por frecuencia y las listas de palabras
+          de cada idioma compatible.
+        </p>
+
+        <h3 id="anki-integration">Integración con Anki</h3>
+        <p>
+          Si ya usas Anki para estudiar con tarjetas, Lector se conecta
+          directamente a Anki Desktop mediante{" "}
+          <a
+            href="https://ankiweb.net/shared/info/2055492159"
+            target="_blank"
+            rel="noreferrer noopener"
+            >AnkiConnect</a
+          >. Puedes enviar tarjetas de vocabulario desde Lector a tu flujo de
+          trabajo de Anki y mantener todo en un único circuito de repaso. El
+          complemento de Lector para Anki (beta) también sincroniza en el
+          otro sentido: las tarjetas que calificas en Anki actualizan el
+          dominio de la palabra en Lector, y las palabras y las frases de
+          cloze enviadas se actualizan en su sitio en lugar de duplicarse.
+          ¿No conoces las tarjetas?{" "}
+          <a href={localisePath("/docs/anki/", locale)}
+            >Primeros pasos con Anki</a
+          > lo explica desde cero.
+        </p>
+        <p>
+          ¿Prefieres empezar con ventaja? Descarga un mazo inicial ya
+          preparado y ordenado por frecuencia en la{" "}
+          <a href={localisePath("/reference-data/", locale)}
+            >página de datos de referencia</a
+          >
+          &mdash; el afrikáans incluye el mazo propio de Lector, con 9000+
+          tarjetas (seis submazos, de Core a Marginal), y los demás idiomas
+          enlazan a mazos gratuitos de la comunidad elegidos a mano. En los
+          dos casos practicas primero las palabras más comunes.
+        </p>
+
+        <h3 id="when-to-move-on">Cuándo avanzar</h3>
+        <p>
+          No necesitas terminar el banco de frases antes de pasar a la Fase
+          2. Cuando reconoces suficientes palabras para seguir la forma
+          general de textos sencillos, ya puedes empezar a leer. La práctica
+          de cloze continúa junto con la lectura: las dos se refuerzan entre
+          sí.
+        </p>
+
+        <!-- Phase 2 -->
+        <h2 id="phase-2">Fase 2: Lectura extensiva y minería de frases</h2>
+        <p>
+          Este es el núcleo del método y la razón por la que existe Lector.
+          La idea, que popularizaron Steve Kaufmann y su plataforma LingQ, es
+          sencilla:{" "}
+          <strong>aprendes un idioma leyendo mucho en ese idioma</strong>.
+        </p>
+
+        <p>
+          Los hablantes nativos no aprendieron su idioma practicando reglas
+          gramaticales, así que ¿por qué deberías hacerlo tú? Y no, no te voy
+          a pedir que «aprendas como un bebé», porque se supone que eres un
+          adulto que ya sabe leer e interpretar textos. Lee textos del mundo
+          real que de verdad quieras leer, sobre temas que te interesen. El
+          volumen de input importa más que una comprensión perfecta. Con la
+          exposición repetida a patrones naturales, desarrollas una intuición
+          del idioma.
+        </p>
+
+        <h3 id="how-reading-works">Cómo funciona la lectura en Lector</h3>
+        <p>
+          Lector está diseñado para que la lectura extensiva tenga la menor
+          fricción posible:
+        </p>
+        <ul>
+          <li>
+            <strong>Haz clic en cualquier palabra</strong> para ver una
+            traducción del diccionario, o mejórala con una traducción que
+            tiene en cuenta el contexto, generada por un LLM. No hace falta
+            cambiar de app ni copiar y pegar en Google Translate.
+          </li>
+          <li>
+            <strong>Los estados de las palabras</strong> muestran tu progreso
+            de forma visual. Las palabras nuevas aparecen resaltadas, las
+            palabras en aprendizaje aparecen marcadas y las palabras
+            conocidas pasan a un segundo plano. Puedes ver de un vistazo
+            cuánto conoces ya de una página.
+          </li>
+          <li>
+            <strong>Importa (casi) cualquier cosa</strong>: archivos EPUB,
+            artículos web o texto pegado. Si está escrito en tu idioma de
+            estudio, puedes leerlo en Lector. Más adelante trabajaré para
+            añadir compatibilidad con vídeos de YouTube y pódcasts.
+          </li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>El principio de Kaufmann:</strong> no esperes a estar
+            «listo» para leer. Empieza con textos sencillos, acepta que al
+            principio solo entenderás una fracción y confía en que la
+            comprensión mejora con el volumen. La incomodidad de no
+            entenderlo todo es el aprendizaje.
+          </p>
+        </div>
+
+        <h3 id="sentence-mining">Minería de frases</h3>
+        <p>
+          Mientras lees, encontrarás en contexto palabras y expresiones que
+          vale la pena recordar. Recoger frases reales de tus lecturas para
+          repasarlas más tarde se llama «minería de frases».
+        </p>
+        <p>En Lector, esto ocurre de forma natural:</p>
+        <ol>
+          <li>
+            Haces clic en una palabra mientras lees y la guardas en tu
+            vocabulario
+          </li>
+          <li>La palabra se guarda junto con la frase en la que la encontraste</li>
+          <li>Esa frase se convierte en una tarjeta de cloze que puedes practicar después</li>
+        </ol>
+        <p>
+          Esto crea un círculo virtuoso: la lectura genera material de
+          estudio, y el estudio de esas frases refuerza lo que leíste. A
+          diferencia de las tarjetas ya hechas, las frases extraídas llevan
+          un contexto personal. Recuerdas <em>dónde</em> viste la palabra,
+          qué pasaba en la historia, qué sentiste al descubrir el
+          significado. Ese contexto hace que la retención sea
+          considerablemente más fuerte.
+        </p>
+
+        <h3 id="what-to-read">Qué leer</h3>
+        <p>
+          Cualquier cosa que te parezca interesante. El mejor material de
+          lectura es el que te hace seguir pasando páginas. Dicho esto, aquí
+          tienes algunos puntos de partida prácticos:
+        </p>
+        <ul>
+          <li>
+            <strong>Literatura de dominio público</strong> &mdash; Project
+            Gutenberg tiene archivos EPUB gratuitos en muchos idiomas. La
+            poesía clásica y los cuentos funcionan bien porque las unidades
+            son lo bastante cortas para terminarlas de una sentada.
+          </li>
+          <li>
+            <strong>Artículos de noticias</strong> &mdash; pega una URL en
+            Lector y este extrae el contenido. La actualidad te da
+            vocabulario relevante para la cultura.
+          </li>
+          <li>
+            <strong>Libros infantiles y juveniles</strong> &mdash;
+            vocabulario y estructura de frases más sencillos, pero sigue
+            siendo lengua real y no lengua de libro de texto.
+          </li>
+          <li>
+            <strong>Lecturas graduadas</strong> &mdash; textos escritos
+            específicamente para estudiantes de idiomas, disponibles para la
+            mayoría de los idiomas principales.
+          </li>
+        </ul>
+
+        <!-- Phase 3 -->
+        <h2 id="phase-3">Fase 3: Input comprensible y conversación</h2>
+        <p>
+          La lectura crea un vocabulario pasivo profundo y un sentido
+          intuitivo de la gramática, pero un idioma es más que texto en una
+          página. Esta fase lleva la inmersión más allá de la lectura, hacia
+          la escucha y el habla.
+        </p>
+
+        <h3 id="comprehensible-input">Input comprensible</h3>
+        <p>
+          La idea central de Stephen Krashen es que adquirimos un idioma
+          cuando entendemos mensajes &mdash; cuando el input está apenas por
+          encima de nuestro nivel actual. Esta es la hipótesis <em>i+1</em>:
+          si tu nivel actual es <em>i</em>, mejoras al procesar input de
+          nivel{" "}
+          <em>i+1</em><a href="#sources" id="sources_4">[4]</a>.
+        </p>
+        <p>
+          En la práctica, esto significa buscar contenido de audio y vídeo en
+          el que entiendas la mayor parte de lo que se dice, con suficiente
+          material desconocido para exigirte un poco más:
+        </p>
+        <ul>
+          <li>Pódcasts dirigidos a estudiantes de nivel intermedio</li>
+          <li>
+            Canales de YouTube en tu idioma de estudio (con subtítulos como
+            apoyo)
+          </li>
+          <li>
+            Series y películas que ya viste, vistas de nuevo en el idioma de
+            estudio
+          </li>
+          <li>Versiones en audiolibro de textos que ya leíste en Lector</li>
+        </ul>
+
+        <h3 id="conversation">Conversación</h3>
+        <p>
+          Tarde o temprano necesitas producir el idioma, no solo consumirlo.
+          En la conversación el conocimiento pasivo se convierte en una
+          habilidad activa. La lectura extensiva y la escucha de las fases
+          anteriores te dan una gran reserva de vocabulario y de patrones
+          gramaticales a la que recurrir &mdash; en la conversación aprendes
+          a acceder a esa reserva en tiempo real.
+        </p>
+        <p>
+          La clave es no apresurarse. Practicar el habla de forma prematura
+          (antes de tener suficiente input) lleva a la frustración y a
+          errores fosilizados. Cuando tienes una base sólida de las Fases 1 y
+          2, la conversación se parece menos a traducir mentalmente y más a
+          echar mano de palabras que ya conoces.
+        </p>
+
+        <!-- How the phases connect -->
+        <h2 id="how-it-fits">Cómo encaja todo</h2>
+        <p>
+          Las tres fases no son estrictamente secuenciales. Un día típico de
+          aprendizaje puede ser así:
+        </p>
+        <ul>
+          <li>
+            Repasar las tarjetas de cloze pendientes del banco de frases y de
+            las frases extraídas (Fases 1 y 2)
+          </li>
+          <li>
+            Leer un capítulo de un libro en Lector y guardar palabras nuevas
+            sobre la marcha (Fase 2)
+          </li>
+          <li>Escuchar un episodio de un pódcast en el tren (Fase 3)</li>
+          <li>Tener una conversación corta con un compañero de idiomas (Fase 3)</li>
+        </ul>
+        <p>
+          El equilibrio cambia con el tiempo. Al principio dedicas más tiempo
+          a la práctica de cloze y a consultar palabras. A medida que crece
+          tu vocabulario, la lectura se vuelve más rápida y más agradable, y
+          de forma natural dedicas más tiempo a leer y menos a practicar. Al
+          final, pasas la mayor parte del tiempo en una inmersión auténtica
+          &mdash; leer, escuchar y hablar &mdash; y Lector te sirve de
+          compañero de lectura y de lugar donde consultas y sigues las
+          palabras que todavía aprendes.
+        </p>
+
+        <div class="callout">
+          <p>
+            <strong>El objetivo no es estudiar un idioma para siempre.</strong>{" "}
+            Es llegar al punto en el que puedes aprender del propio idioma
+            &mdash; en el que leer un libro, ver una película o tener una
+            conversación es a la vez práctica y placer.
+          </p>
+        </div>
+
+        <ol id="sources">
+          <li>
+            Webb, S., &amp; Macalister, J. (2013). Is text written for children
+            useful for L2 extensive reading?{" "}
+            <em>TESOL Quarterly, 47</em>(2), 300&ndash;322.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://doi.org/10.1002/tesq.70"
+              >https://doi.org/10.1002/tesq.70</a
+            >
+            - <a href="#sources_1" style="font-size: 80%">[volver]</a>
+          </li>
+          <li>
+            Hu, M., &amp; Nation, P. (2000). Unknown vocabulary density and
+            reading comprehension.{" "}
+            <em>Reading in a Foreign Language, 13</em>(1), 403&ndash;430.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://nflrc.hawaii.edu/rfl/item/43"
+              >https://nflrc.hawaii.edu/rfl/item/43</a
+            >
+            - <a href="#sources_2" style="font-size: 80%">[volver]</a>
+          </li>
+          <li>
+            Kremmel, B., Indrarathne, B., Kormos, J., &amp; Suzuki, S. (2023).
+            Unknown vocabulary density and reading comprehension: Replicating
+            Hu and Nation (2000).{" "}
+            <em>Language Learning, 73</em>(4), 1127&ndash;1163.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://doi.org/10.1111/lang.12622"
+              >https://doi.org/10.1111/lang.12622</a
+            >
+            - <a href="#sources_3" style="font-size: 80%">[volver]</a>
+          </li>
+          <li>
+            Krashen, S. D. (1982).{" "}
+            <em>Principles and practice in second language acquisition</em>.
+            Pergamon Press.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://www.sdkrashen.com/content/books/principles_and_practice.pdf"
+              >sdkrashen.com (PDF gratuito)</a
+            >
+            - <a href="#sources_4" style="font-size: 80%">[volver]</a>
+          </li>
+        </ol>
+      </main>
+
+      <nav class="docs-toc">
+        <h4>En esta página</h4>
+        <a href="#overview">Resumen</a>
+        <a href="#phase-1">Fase 1: Vocabulario</a>
+        <a href="#frequency-ordered-cloze">Práctica de cloze</a>
+        <a href="#anki-integration">Integración con Anki</a>
+        <a href="#when-to-move-on">Cuándo avanzar</a>
+        <a href="#phase-2">Fase 2: Lectura</a>
+        <a href="#how-reading-works">La lectura en Lector</a>
+        <a href="#sentence-mining">Minería de frases</a>
+        <a href="#what-to-read">Qué leer</a>
+        <a href="#phase-3">Fase 3: Inmersión</a>
+        <a href="#comprehensible-input">Input comprensible</a>
+        <a href="#conversation">Conversación</a>
+        <a href="#how-it-fits">Cómo encaja todo</a>
+      </nav>
+    </div>
+  </div>
+</Base>

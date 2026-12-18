@@ -51,6 +51,45 @@ export const en = {
 
   "locale.switch": "Language",
   "fallback.notice": "This page is not available in this language. You see the English page.",
+
+  // The layout of a `learn` article.
+  "learn.breadcrumb": "learn",
+  "learn.breadcrumbName": "Learn",
+  "learn.faqHeading": "Frequently asked",
+  "learn.keepReading": "Keep reading",
+
+  // The language interest form. `{count}` and `{language}` are arguments.
+  "notify.heading": "Which language do you want next?",
+  "notify.blurb":
+    "Choose a language and we will email you once, on the day it is ready. No newsletter.",
+  "notify.buildOrder": "Your build order comes from this list. Want to talk it over? Join the",
+  "notify.language": "Language",
+  "notify.another": "Another language",
+  "notify.which": "Which language?",
+  "notify.email": "Email",
+  "notify.emailPlaceholder": "you@example.com",
+  "notify.note": "What do you want to read?",
+  "notify.optional": "(optional)",
+  "notify.notePlaceholder": "News sites, and novels at about B1 level.",
+  "notify.submit": "Notify me",
+  "notify.keep": "We keep your address for this one announcement. Read the",
+  "notify.privacyPolicy": "privacy policy",
+  "notify.noscriptBefore": "This form needs JavaScript. Ask for a language in the",
+  "notify.noscriptAfter": " instead.",
+  "notify.waiting": "{count} waiting",
+  "notify.needEmail": "Enter your email address.",
+  "notify.needLanguage": "Tell us which language you want.",
+  "notify.wait": "Please wait…",
+  "notify.error": "An error occurred. Try again.",
+  "notify.thatLanguage": "that language",
+  "notify.thanks": "Thank you. We will email you when {language} is ready.",
+  "notify.alsoOne": "{count} person wants it too.",
+  "notify.alsoMany": "{count} people want it too.",
+
+  // The image zoom.
+  "zoom.dialog": "Zoomed image",
+  "zoom.close": "Close",
+  "zoom.hint": "click to zoom",
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -71,9 +71,18 @@ prefix. Spanish lives under `/es/`.
 All other routes have an English URL only. The blog, the comparison pages and
 the docs serve a reader of English, so they have no Spanish route.
 
-Each Spanish page in `src/pages/es/` renders the English page. `Base.astro`
-then adds a notice, and it sets the canonical URL to the English page. This
-page is a fallback page.
+Each route in the list has a Spanish page in `src/pages/es/`. The Spanish text
+is a machine translation, and no native speaker reviewed it. For this reason
+`es` has `listed: false`, and the locale switch does not show Spanish on an
+English page.
+
+A route with an empty locale list is a fallback page. Its file in
+`src/pages/es/` renders the English page. `Base.astro` then adds a notice, and
+it sets the canonical URL to the English page.
+
+A Spanish page writes a figure in the Spanish form. A figure of four digits has
+no separator, and a longer figure has a no-break space: `5000` and `10 000`.
+Do not change the value of a figure or of a price.
 
 Each page emits one `hreflang` tag for each locale that serves its route. The
 sitemap lists the pages of each locale.
@@ -95,8 +104,8 @@ text.
 
 ### Shared strings
 
-`src/i18n/catalogue/en.ts` holds the strings of the header, the footer and the
-navigation. Each other catalogue uses the same keys. A key that a catalogue
+`src/i18n/catalogue/en.ts` holds the strings of the header, the footer, the
+navigation and the shared components. Each other catalogue uses the same keys. A key that a catalogue
 does not hold shows the English string.
 
 The Spanish catalogue is a machine translation. No native speaker reviewed it.
