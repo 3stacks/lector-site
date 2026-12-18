@@ -1,13 +1,16 @@
 ---
 import LearnArticle from "../../layouts/LearnArticle.astro";
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import { getLearnArticles } from "../../i18n/content";
+import { DEFAULT_LOCALE } from "../../i18n";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("learn");
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const articles = await getLearnArticles(DEFAULT_LOCALE);
+  return articles.map(({ slug, entry }) => ({ params: { slug }, props: { slug, entry } }));
 }
 
-const { entry } = Astro.props;
+// src/pages/es/learn/[slug].astro renders this page with its own entry.
+const { slug, entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
@@ -15,7 +18,7 @@ const { Content } = await render(entry);
   title={entry.data.title}
   description={entry.data.description}
   oneLiner={entry.data.oneLiner}
-  slug={entry.id}
+  slug={slug}
   keywords={entry.data.keywords}
   faqs={entry.data.faqs}
 >

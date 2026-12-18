@@ -10,9 +10,10 @@ import Button from "../components/Button.astro";
 import ActionLink from "../components/ActionLink.astro";
 import Faqs from "../components/Faqs.astro";
 import Screenshot from "../components/Screenshot.astro";
-import { languages } from "../data/languages";
+import { getLanguages } from "../data/languages";
 import LanguageNotify from "../components/LanguageNotify.astro";
-import { languageGuides } from "../data/languageGuides";
+import { getLanguageGuides } from "../data/languageGuides";
+import { resolveLocale } from "../i18n";
 import { GITHUB, CLOUD_CHECKOUT_URL, DISCORD } from "../data/links";
 import { softwareApplicationSchema, faqPageSchema } from "../lib/schema";
 import readerImg from "../../public/images/reader.png";
@@ -96,6 +97,11 @@ const extras = [
     "The reader works with any language. A language pack adds a cloze bank and a dictionary.",
   ],
 ];
+
+// The data files have a locale dimension. English text fills each gap.
+const locale = resolveLocale(Astro.currentLocale);
+const languages = getLanguages(locale);
+const languageGuides = getLanguageGuides(locale);
 
 const completeLanguages = languages
   .filter((language) => language.status === "complete")

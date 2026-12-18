@@ -5,19 +5,25 @@ import Eyebrow from "../../components/Eyebrow.astro";
 import Heading from "../../components/Heading.astro";
 import Text from "../../components/Text.astro";
 import ActionLink from "../../components/ActionLink.astro";
-import { getCollection } from "astro:content";
+import { getLearnArticles } from "../../i18n/content";
+import { localisePath, resolveLocale } from "../../i18n";
 import { breadcrumbSchema } from "../../lib/schema";
 
-const entries = (await getCollection("learn")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const locale = resolveLocale(Astro.currentLocale);
+const hrefOf = (slug: string) => localisePath(`/learn/${slug}/`, locale);
+// Each article keeps its English slug. `data` is the translation when the
+// locale has one, and the English article when it does not.
+const entries = (await getLearnArticles(locale)).map(({ slug, entry }) => ({
+  id: slug,
+  data: entry.data,
+}));
 const pillar = entries.find((e) => e.data.kind === "pillar")!;
 const clusterArticles = entries.filter((e) => e.data.kind === "cluster");
 
 const schema = [
   breadcrumbSchema([
-    { name: "Lector", url: "/" },
-    { name: "Learn", url: "/learn/" },
+    { name: "Lector", url: localisePath("/", locale) },
+    { name: "Learn", url: localisePath("/learn/", locale) },
   ]),
 ];
 ---
@@ -44,7 +50,7 @@ const schema = [
   <section class="pb-16">
     <Container class="flex flex-col gap-2">
       <a
-        href={`/learn/${pillar.id}/`}
+        href={hrefOf(pillar.id)}
         class="group flex flex-col gap-3 rounded-2xl bg-olive-950 p-8 text-white transition-colors hover:bg-olive-800 dark:bg-white/10 dark:hover:bg-white/15 dark:ring-1 dark:ring-white/10"
       >
         <span class="inline-flex w-fit rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white">
@@ -76,7 +82,7 @@ const schema = [
         {
           clusterArticles.map((a) => (
             <a
-              href={`/learn/${a.id}/`}
+              href={hrefOf(a.id)}
               class="group flex flex-col gap-2 rounded-2xl bg-olive-950/2.5 p-6 transition-colors hover:bg-olive-950/5 dark:bg-white/5 dark:hover:bg-white/10"
             >
               <h3 class="font-display text-2xl/8 text-olive-950 dark:text-white">
@@ -85,7 +91,7 @@ const schema = [
               <p class="text-sm/7 text-olive-700 dark:text-olive-400">
                 {a.data.blurb}
               </p>
-              <ActionLink href={`/learn/${a.id}/`} class="mt-1">
+              <ActionLink href={hrefOf(a.id)} class="mt-1">
                 Read
               </ActionLink>
             </a>

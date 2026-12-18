@@ -1,0 +1,73 @@
+---
+// The locale switch. It lives in the footer. Do not move it into the header:
+// the header row is full (see src/data/nav.ts).
+//
+// It shows a locale when `listed` is `true` in src/i18n/routes.ts, and it
+// always shows the locale of the current page. It renders nothing when that
+// gives one locale only.
+import {
+  LOCALES,
+  LOCALE_CODES,
+  englishPath,
+  hasRoute,
+  localisePath,
+  resolveLocale,
+  useTranslations,
+} from "../i18n";
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const path = englishPath(Astro.url.pathname);
+
+const options = LOCALE_CODES.filter(
+  (code) => LOCALES[code].listed || code === locale,
+).map((code) => ({
+  code,
+  label: LOCALES[code].label,
+  htmlLang: LOCALES[code].htmlLang,
+  // The same route when the locale serves it. If not, the home page of the locale.
+  href: localisePath(hasRoute(path, code) ? path : "/", code),
+  current: code === locale,
+}));
+---
+
+{
+  options.length > 1 && (
+    <nav aria-label={t("locale.switch")} class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm/7">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+        class="size-4 text-olive-600 dark:text-olive-500"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.2-2.4 3.4-5.6 3.4-9S14.2 5.4 12 3m0 18c-2.2-2.4-3.4-5.6-3.4-9S9.8 5.4 12 3M3.3 9h17.4M3.3 15h17.4"
+        />
+      </svg>
+      {options.map((option) =>
+        option.current ? (
+          <span
+            aria-current="true"
+            lang={option.htmlLang}
+            class="font-semibold text-olive-950 dark:text-white"
+          >
+            {option.label}
+          </span>
+        ) : (
+          <a
+            href={option.href}
+            hreflang={option.htmlLang}
+            lang={option.htmlLang}
+            class="text-olive-600 hover:text-olive-950 dark:text-olive-500 dark:hover:text-white"
+          >
+            {option.label}
+          </a>
+        ),
+      )}
+    </nav>
+  )
+}

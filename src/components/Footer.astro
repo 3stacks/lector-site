@@ -1,50 +1,73 @@
 ---
 import Container from "./Container.astro";
+import LocaleSwitch from "./LocaleSwitch.astro";
 import { GITHUB, DISCORD } from "../data/links";
+import { localisePath, resolveLocale, useTranslations, type MessageKey } from "../i18n";
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+interface FooterLink {
+  href: string;
+  /** A catalogue key. A brand name is plain text, and it has no key. */
+  label?: MessageKey;
+  text?: string;
+  external?: boolean;
+}
 
 // The footer carries every top-level page. The header (src/data/nav.ts) holds
 // five links only, so a page that leaves the header must land in a group here.
-const columns = [
+// Each label is a key in the catalogue, src/i18n/catalogue/.
+const columns: { title: MessageKey; links: FooterLink[] }[] = [
   {
-    title: "Explore",
+    title: "footer.explore",
     links: [
-      { href: "/docs/", label: "Docs" },
-      { href: "/languages/", label: "Languages" },
-      { href: "/pricing/", label: "Pricing" },
-      { href: "/vs/", label: "Comparisons" },
-      { href: "/roadmap/", label: "Roadmap" },
+      { href: "/docs/", label: "footer.docs" },
+      { href: "/languages/", label: "footer.languages" },
+      { href: "/pricing/", label: "footer.pricing" },
+      { href: "/vs/", label: "footer.comparisons" },
+      { href: "/roadmap/", label: "footer.roadmap" },
     ],
   },
   {
-    title: "Use cases",
+    title: "footer.useCases",
     links: [
-      { href: "/use-cases/offline/", label: "Offline and remote" },
-      { href: "/use-cases/heritage/", label: "Heritage speakers" },
-      { href: "/use-cases/anki/", label: "Anki users" },
-      { href: "/for/greek-hebrew/", label: "Greek and Hebrew" },
+      { href: "/use-cases/offline/", label: "footer.offline" },
+      { href: "/use-cases/heritage/", label: "footer.heritage" },
+      { href: "/use-cases/anki/", label: "footer.anki" },
+      { href: "/for/greek-hebrew/", label: "footer.greekHebrew" },
     ],
   },
   {
-    title: "Learn",
+    title: "footer.learn",
     links: [
-      { href: "/learn/", label: "Learn by reading" },
-      { href: "/methodology/", label: "Methodology" },
-      { href: "/blog/", label: "Blog" },
-      { href: "/reference-data/", label: "Reference data" },
-      { href: "/blog/local-llm-translation-eval/", label: "Model eval" },
+      { href: "/learn/", label: "footer.learnByReading" },
+      { href: "/methodology/", label: "footer.methodology" },
+      { href: "/blog/", label: "footer.blog" },
+      { href: "/reference-data/", label: "footer.referenceData" },
+      { href: "/blog/local-llm-translation-eval/", label: "footer.modelEval" },
     ],
   },
   {
-    title: "Community",
+    title: "footer.community",
     links: [
-      { href: GITHUB, label: "GitHub", external: true },
-      { href: DISCORD, label: "Discord", external: true },
-      { href: "/contact/", label: "Contact", external: false },
-      { href: "/support/", label: "Support", external: false },
-      { href: "/funding/", label: "Funding", external: false },
+      { href: GITHUB, text: "GitHub", external: true },
+      { href: DISCORD, text: "Discord", external: true },
+      { href: "/contact/", label: "footer.contact" },
+      { href: "/support/", label: "footer.support" },
+      { href: "/funding/", label: "footer.funding" },
     ],
   },
 ];
+
+const legalLinks: FooterLink[] = [
+  { href: "/terms/", label: "footer.terms" },
+  { href: "/privacy/", label: "footer.privacy" },
+  { href: "/refunds/", label: "footer.refunds" },
+  { href: "/complaints/", label: "footer.complaints" },
+];
+
+const labelOf = (link: FooterLink) => (link.label ? t(link.label) : link.text);
 ---
 
 <footer class="pt-16">
@@ -54,30 +77,29 @@ const columns = [
     <Container class="flex flex-col gap-12">
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <div class="flex flex-col gap-3">
-          <a href="/" class="inline-flex items-center gap-2.5">
+          <a href={localisePath("/", locale)} class="inline-flex items-center gap-2.5">
             <img src="/logo.svg" alt="" width="28" height="28" class="size-7" />
             <span class="text-xl font-bold tracking-tight">lector</span>
           </a>
           <p class="max-w-xs text-sm/7 text-olive-700 dark:text-olive-400">
-            A self-hosted reader for learning languages through the things you
-            actually want to read.
+            {t("footer.tagline")}
           </p>
         </div>
 
         {
           columns.map((col) => (
             <div>
-              <h3 class="text-sm/7 font-semibold">{col.title}</h3>
+              <h3 class="text-sm/7 font-semibold">{t(col.title)}</h3>
               <ul role="list" class="mt-2 flex flex-col gap-2 text-sm/7">
                 {col.links.map((link) => (
                   <li>
                     <a
-                      href={link.href}
+                      href={localisePath(link.href, locale)}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener" : undefined}
                       class="text-olive-700 hover:text-olive-950 dark:text-olive-400 dark:hover:text-white"
                     >
-                      {link.label}
+                      {labelOf(link)}
                     </a>
                   </li>
                 ))}
@@ -90,23 +112,21 @@ const columns = [
       <div
         class="flex flex-col gap-6 border-t border-olive-950/10 pt-8 dark:border-white/10"
       >
-        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm/7">
-          {
-            [
-              { href: "/terms/", label: "Terms" },
-              { href: "/privacy/", label: "Privacy" },
-              { href: "/refunds/", label: "Refunds" },
-              { href: "/complaints/", label: "Complaints" },
-            ].map((link) => (
-              <a
-                href={link.href}
-                class="text-olive-600 hover:text-olive-950 dark:text-olive-500 dark:hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))
-          }
-        </nav>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm/7">
+            {
+              legalLinks.map((link) => (
+                <a
+                  href={localisePath(link.href, locale)}
+                  class="text-olive-600 hover:text-olive-950 dark:text-olive-500 dark:hover:text-white"
+                >
+                  {labelOf(link)}
+                </a>
+              ))
+            }
+          </nav>
+          <LocaleSwitch />
+        </div>
         <div
           class="flex flex-col gap-2 text-sm/7 text-olive-600 sm:flex-row sm:items-center sm:justify-between dark:text-olive-500"
         >
@@ -114,10 +134,10 @@ const columns = [
             <span
               class="text-base font-bold tracking-tight text-olive-950 dark:text-white"
               >lector</span
-            > &middot; Latin for &ldquo;reader&rdquo;
+            > &middot; {t("footer.latin")}
           </p>
           <p>
-            Built by <a
+            {t("footer.builtBy")}{" "}<a
               href="https://lukeboyle.com"
               class="text-olive-700 hover:text-olive-950 dark:text-olive-400 dark:hover:text-white"
               >Luke Boyle</a

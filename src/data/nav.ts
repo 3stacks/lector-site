@@ -13,15 +13,18 @@
 // If a page genuinely earns a header slot, take one away, then screenshot the
 // header at 1024px and 1280px before you commit.
 
+import type { MessageKey } from "../i18n/catalogue/en";
+
 export interface NavLink {
   href: string;
-  label: string;
+  /** The key of the label in the catalogue, src/i18n/catalogue/. */
+  label: MessageKey;
 }
 
 export const SITE_PAGES: NavLink[] = [
-  { href: "/docs/", label: "Docs" },
-  { href: "/languages/", label: "Languages" },
-  { href: "/use-cases/", label: "Use cases" },
-  { href: "/vs/", label: "Compare" },
-  { href: "/pricing/", label: "Pricing" },
+  { href: "/docs/", label: "nav.docs" },
+  { href: "/languages/", label: "nav.languages" },
+  { href: "/use-cases/", label: "nav.useCases" },
+  { href: "/vs/", label: "nav.compare" },
+  { href: "/pricing/", label: "nav.pricing" },
 ];

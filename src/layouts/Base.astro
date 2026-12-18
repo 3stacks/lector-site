@@ -4,6 +4,15 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import ImageZoom from "../components/ImageZoom.astro";
 import { GITHUB, DISCORD } from "../data/links";
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  alternatesOf,
+  englishPath,
+  isTranslated,
+  resolveLocale,
+  useTranslations,
+} from "../i18n";
 
 interface Props {
   title: string;
@@ -27,8 +36,22 @@ const {
   lcpImage,
 } = Astro.props;
 
+// The locale comes from the route: /es/pricing/ is `es`, /pricing/ is `en`.
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const pagePath = englishPath(Astro.url.pathname);
+// A fallback page is a route of a locale that shows the English copy.
+const isFallback = !isTranslated(pagePath, locale);
+
 // Absolute URLs for canonical + social tags (site = https://lector.dev).
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// A fallback page names the English page as its canonical URL, so the two
+// pages do not compete in search. A translated page names its own URL.
+const canonical = new URL(isFallback ? pagePath : Astro.url.pathname, Astro.site).href;
+// One `hreflang` entry for each locale that serves this route, and `x-default`.
+const alternates = alternatesOf(Astro.url.pathname).map((alternate) => ({
+  hreflang: alternate.hreflang,
+  href: new URL(alternate.path, Astro.site).href,
+}));
 const ogImage = new URL(image, Astro.site).href;
 
 // Sitewide identity graph; any page-specific schema is appended.
@@ -54,13 +77,14 @@ const ldJson = (s: object) => JSON.stringify(s).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LOCALES[locale].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 
     <!-- OpenGraph / Twitter -->
@@ -140,7 +164,23 @@ const ldJson = (s: object) => JSON.stringify(s).replace(/</g, "\\u003c");
   <body class="text-olive-950 dark:text-white">
     <Navbar />
 
-    <main class="isolate overflow-clip">
+    {
+      isFallback && (
+        <p
+          role="note"
+          data-fallback-notice
+          class="border-b border-olive-950/10 bg-olive-950/5 px-6 py-2 text-center text-sm/6 text-olive-800 dark:border-white/10 dark:bg-white/10 dark:text-olive-200"
+        >
+          {t("fallback.notice")}
+        </p>
+      )
+    }
+
+    {/* A fallback page shows English copy, so the main region says so. */}
+    <main
+      class="isolate overflow-clip"
+      lang={isFallback ? LOCALES[DEFAULT_LOCALE].htmlLang : undefined}
+    >
       <slot />
     </main>
 
@@ -154,7 +194,7 @@ const ldJson = (s: object) => JSON.stringify(s).replace(/</g, "\\u003c");
       type="button"
       class="theme-toggle"
       onclick="toggleTheme()"
-      aria-label="Toggle dark mode"
+      aria-label={t("theme.toggle")}
     >
       <span class="icon-sun">&#x2600;</span>
       <span class="icon-moon">&#x1F319;</span>

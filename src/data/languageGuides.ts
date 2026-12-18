@@ -18,6 +18,10 @@
 // Caesar, Gallic War 1.1, because a marketing page for a reading language
 // should quote the text people come for.
 
+import { applyOverlayToRecord, type Overlay } from "../i18n/overlay";
+import type { Locale } from "../i18n/routes";
+import { languageGuides as esLanguageGuides } from "./locales/es/languageGuides";
+
 export interface Faq {
   question: string;
   answer: string;
@@ -1109,3 +1113,14 @@ export const languageGuides: Record<string, LanguageGuide> = {
     clozeAlt: "Latin cloze practice in Lector with multiple-choice options",
   },
 };
+
+// The locale dimension. `languageGuides` above is the English source. Each
+// locale holds a sparse overlay in ./locales/<locale>/languageGuides.ts.
+const guideOverlays: Partial<Record<Locale, Record<string, Overlay<LanguageGuide>>>> = {
+  es: esLanguageGuides,
+};
+
+/** The language guides for one locale. English text fills each gap. */
+export function getLanguageGuides(locale: Locale): Record<string, LanguageGuide> {
+  return applyOverlayToRecord(languageGuides, guideOverlays[locale]);
+}
