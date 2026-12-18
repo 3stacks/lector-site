@@ -1,0 +1,236 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "ja";
+const SUPPORT = "support@lector.dev";
+
+// Revision history for this policy. Add a new entry at the TOP whenever the
+// policy changes what we collect, why we collect it, or who receives it. The
+// header and the "What changed" section both read from this list, so the
+// version number and the date stay correct on their own.
+// Keep this list in step with the list in src/pages/privacy/index.astro.
+interface Revision {
+  version: number;
+  date: string; // Human-readable, e.g. "2026年8月8日".
+  isoDate: string; // For the <time datetime> attribute.
+  changes: string[];
+}
+
+const revisions: Revision[] = [
+  {
+    version: 5,
+    date: "2026年10月30日",
+    isoDate: "2026-10-30",
+    changes: [
+      "現在は、私たちのサーバー上の Umami が訪問数を保存します。",
+      "Plausible は訪問数を受け取りません。",
+    ],
+  },
+  {
+    version: 4,
+    date: "2026年8月22日",
+    isoDate: "2026-08-22",
+    changes: [
+      "コンテナイメージのプルについてのセクションを追加しました。現在は registry.lector.dev からイメージをプルできます。registry.lector.dev はプルを数えるので、私たちはインストールのおおよその数を把握できます。",
+      "IP アドレスの代わりになる、毎日入れ替わるソルトについて説明し、その処理を行うコードへのリンクを追加しました。",
+      "数えられずにイメージをプルする方法として、ghcr.io を明記しました。",
+    ],
+  },
+  {
+    version: 3,
+    date: "2026年8月20日",
+    isoDate: "2026-08-20",
+    changes: [
+      "お問い合わせフォームについてのセクションを追加しました。現在、このサイトはお問い合わせページで、あなたの名前、メールアドレス、メッセージを尋ねます。",
+      "お問い合わせのメールを配信するサービスとして、Resend を明記しました。",
+      "要約を訂正しました。現在は 2 つのフォームがメールアドレスを尋ねます。",
+    ],
+  },
+  {
+    version: 2,
+    date: "2026年8月8日",
+    isoDate: "2026-08-08",
+    changes: [
+      "言語の希望リストについてのセクションを追加しました。現在、このサイトは参照データのページとロードマップで、あなたのメールアドレスを尋ねます。",
+      "要約を訂正しました。以前の要約は、このウェブサイトは個人データを収集しないと述べていました。言語の希望リストにより、その記述は誤りになりました。",
+      "そのフォームのボット確認として、Cloudflare Turnstile を明記しました。",
+    ],
+  },
+  {
+    version: 1,
+    date: "2026年7月8日",
+    isoDate: "2026-07-08",
+    changes: ["最初に公開したポリシーです。"],
+  },
+];
+
+const current = revisions[0];
+---
+
+<Base
+  title="プライバシーポリシー | Lector"
+  description="Lector が収集するデータは、ほとんどありません。セルフホストのアプリは、データをあなた自身のハードウェアに保存します。このサイトは、プライバシーに配慮したアクセス解析を使います。"
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / プライバシー</p>
+      <h1>プライバシーポリシー</h1>
+      <p class="post-meta">
+        バージョン {current.version} · 最終更新日: <time datetime={current.isoDate}
+          >{current.date}</time
+        > · <a href="#what-changed">変更内容</a>
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          この翻訳は参考のためのものです。相違がある場合は、<a href="/privacy/">英語版</a>が優先されます。
+        </p>
+      </div>
+
+      <p>
+        Lector では、プライバシーが最優先です。セルフホストのアプリは、すべてをあなた自身のハードウェアに保存します。このウェブサイトは、2 か所であなたのメールアドレスを尋ねます。以下が全体像です。
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>要約。</strong> Lector を自分でホストする場合、私たちには何も見えません。あなたの読書、語彙、進捗が、あなたのサーバーの外に出ることはありません。このサイトは、Cookie を設定しないアクセス解析を使います。
+        </p>
+        <p>
+          2 つのフォームがあなたのメールアドレスを尋ねます。言語の希望リストは、お知らせを 1 回送ります。お問い合わせフォームは、あなたのメッセージを私たちに送ります。私たちは、そのメッセージを返信のために使います。クラウドサービスは、アカウントに必要なものだけを保存します。支払いは Paddle が扱います。
+        </p>
+        <p>
+          私たちのアドレスからコンテナイメージをプルすると、そのプルが数えられます。私たちは、そのために IP アドレスを保存しません。また、代わりに ghcr.io からプルすれば、集計の対象外になります。
+        </p>
+      </div>
+
+      <h2>セルフホストのアプリ</h2>
+      <p>
+        Lector をあなた自身のハードウェアで動かす場合、<strong>私たちは何も収集しません</strong>。あなたの本、語彙、穴埋めの履歴、日記のエントリー、設定は、あなたのサーバー上の SQLite ファイルにあります。私たちは、そのファイルにアクセスできません。テレメトリもアカウントもありません。あなたが有効にした翻訳機能や AI 機能は、あなた自身のキーを使って、あなたのサーバーから、あなたが設定したプロバイダー (Claude API またはローカルモデル) と直接通信します。私たちを経由しません。
+      </p>
+
+      <h2>コンテナイメージのプル</h2>
+      <p>
+        Lector は、コンテナイメージとして提供されます。既定のインストールは、{" "}
+        <code>registry.lector.dev</code> からイメージをプルします。これは、GitHub のレジストリの手前に置いた、私たち自身のアドレスです。私たちがこれを運用する理由は 1 つです。GitHub はプルの統計を公開しないので、これがなければ、何人が Lector を動かしているのか、私たちにはまったく分かりません。
+      </p>
+      <p>
+        あなたがプルするとき、私たちは、あなたが要求したタグ、そのタグが解決されたイメージのバージョン、あなたのコンテナクライアント (Docker、Podman など)、あなたの国コード、あなたに応答した Cloudflare のロケーションを記録します。{" "}
+        <strong>私たちは、あなたの IP アドレスを保存しません</strong>。それらの記録にも、ほかのどこにも保存しません。私たちの診断ログは、私たちが修正できるように、エラーを記録します。診断ログは、誰がプルしたかを記録しません。接続そのものは、このサイトのほかの部分と同じく、Cloudflare が扱います。
+      </p>
+      <p>
+        プルの数ではなくインストールの数を数えるには、どちらのプルが誰から来たのかを知らずに、2 つのプルを区別する必要があります。そのため、あなたのアドレスとクライアントは、私たちが毎日捨てるランダムなソルトと一緒にハッシュ化されます。これは、{" "}
+        <a href="https://plausible.io/data-policy" target="_blank" rel="noopener noreferrer">Plausible</a>
+        {" "}がこのサイトに使うのと同じ方法です。ソルトは 48 時間後に削除されます。ソルトがなくなると、そのソルトが生成したハッシュからアドレスをたどることは、私たちを含めて、誰にもできません。また、同じ人をある日から次の日にわたって識別することもできません。この処理を行うコードは公開されています。{" "}
+        <a
+          href="https://github.com/heuwels/lector-site/blob/master/workers/registry/src/index.ts"
+          target="_blank"
+          rel="noopener noreferrer"><code>dailySalt</code> 関数と <code>pullerId</code> 関数</a
+        >をご覧ください。
+      </p>
+      <p>
+        ここから私たちが得る数値は、意図的に大まかなものです。プルの数、1 日あたりの異なるプル元の数、バージョン別と国別の内訳です。あなたのサーバー、あなたの本、あなたの読書に関するものは、何も含まれません。それらが、あなたのハードウェアの外に出ることはありません。
+      </p>
+      <div class="callout">
+        <p>
+          <strong>数えられたくない場合。</strong> 代わりに、同じイメージを GitHub から直接プルしてください。まったく同一のイメージで、リクエストが私たちを通ることはありません。
+        </p>
+        <p><code>docker pull ghcr.io/heuwels/lector:latest</code></p>
+        <p>
+          そのまま置き換えられます。{" "}
+          <a href={localisePath("/docs/self-hosting/", locale)}>docker-compose.yml</a> のイメージの行を変更してください。インストールのほかの部分は何も変わりません。
+        </p>
+      </div>
+
+      <h2>このウェブサイト</h2>
+      <p>
+        このサイトは、私たちが運用するサーバー上の Umami で訪問を数えます。集計は、ページ、訪問者を送ってくるサイト、国を示します。このツールは Cookie を設定しません。名前もメールアドレスも保存しません。あなたをほかのサイトまで追跡しません。このサイトは広告を表示しません。
+      </p>
+
+      <h2>言語の希望リスト</h2>
+      <p>
+        <a href={localisePath("/reference-data/", locale)}>参照データ</a>のページと{" "}
+        <a href={localisePath("/roadmap/", locale)}>ロードマップ</a>には、同じ 1 つのフォームがあります。フォームは、どの言語を希望するかと、あなたへの連絡先を尋ねます。私たちは、あなたのメールアドレス、言語、任意のメモ、あなたの国コード、あなたのブラウザのユーザーエージェント文字列を保存します。私たちは、あなたの IP アドレスを保存しません。
+      </p>
+      <p>
+        そのアドレスの目的は 1 つです。あなたが希望した言語の準備ができた日に、私たちはあなたに 1 回メールを送ります。これはニュースレターではありません。私たちは、そのアドレスを決して販売せず、ほかの会社に渡すこともありません。言語ごとの人数は、それらのページで公開されます。個々のアドレスが公開されることは決してありません。
+      </p>
+      <p>
+        リストから外れるには、<a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>
+        {" "}にメールを送ってください。私たちがあなたを削除します。フォームは、ボットを防ぐために{" "}
+        <a href="https://www.cloudflare.com/products/turnstile/" target="_blank" rel="noopener noreferrer">Cloudflare Turnstile</a>
+        {" "}を使います。Turnstile は、あなたを追跡する Cookie を設定しません。また、複数のサイトにわたってあなたのプロファイルを作成しません。
+      </p>
+
+      <h2>お問い合わせフォーム</h2>
+      <p>
+        <a href={localisePath("/contact/", locale)}>お問い合わせページ</a>にはフォームがあります。フォームは、あなたの名前、あなたのメールアドレス、トピック、あなたのメッセージを尋ねます。
+      </p>
+      <p>
+        私たちは、そのメッセージを {SUPPORT} に送ります。{" "}
+        <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a>
+        {" "}がメールを配信します。私たちは、このサイトにコピーを保管しません。Resend は、配信の一部としてメールを保管します。私たちは、あなたのアドレスを返信のためだけに使います。私たちが受け取るメッセージには、あなたの国コードと、あなたのブラウザのユーザーエージェント文字列も含まれます。
+      </p>
+      <p>
+        ボットを防ぐために、フォームは Cloudflare Turnstile を使います。Turnstile は、あなたを追跡する Cookie を設定しません。また、複数のサイトにわたってあなたのプロファイルを作成しません。
+      </p>
+
+      <h2>クラウドサービス</h2>
+      <p>
+        マネージドのクラウドサービスは、まだ利用できません。開始したときには、サービスの提供に必要なものだけを収集します。
+      </p>
+      <ul>
+        <li>
+          <strong>アカウント。</strong> あなたのメールアドレスと認証情報です。あなたがサインインできるようにするため、また、私たちがあなたのアカウントについて連絡できるようにするためです。
+        </li>
+        <li>
+          <strong>請求。</strong> 支払いは、私たちの販売事業者 (merchant of record) である{" "}
+          <a href="https://www.paddle.com/" target="_blank" rel="noopener noreferrer">Paddle</a>
+          {" "}が処理します。Paddle は、{" "}
+          <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">Paddle 自身のプライバシーポリシー</a>
+          {" "}に基づいて、あなたの支払い情報を扱います。<strong>私たちは、あなたのカード番号を見ることも保存することも決してありません</strong>。私たちが受け取るのは、あなたのサブスクリプションの状態とプランだけです。
+        </li>
+        <li>
+          <strong>あなたのコンテンツ。</strong> あなたがインポートまたは翻訳するテキストは、サービスを提供するために保存されます。また、結果を返すために、翻訳プロバイダー (例: Claude API) に送信されることがあります。あなたが「自分のキーを使う」(bring-your-own-key) を有効にした場合、その処理はあなたのキーを使います。私たちは、あなたのコンテンツをモデルの学習に使いません。また、あなたのコンテンツを販売しません。
+        </li>
+      </ul>
+
+      <h2>あなたの権利</h2>
+      <p>
+        あなたは、いつでも、あなたのデータへのアクセス、データのエクスポート、またはデータの削除を請求できます。あなたが解約した場合、あなたがデータをエクスポートするか、契約を更新できるように、あなたのデータは保持されます。そして、請求があれば削除されます。あなたの居住地によっては、GDPR (EU 一般データ保護規則) やオーストラリアのプライバシー原則 (Australian Privacy Principles) などの法律に基づく追加の権利を、あなたが持つ場合があります。私たちは、それらの権利を尊重します。
+      </p>
+
+      <h2>お問い合わせ</h2>
+      <p>
+        プライバシーについての質問や請求がありますか？{" "}
+        <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a> にメールを送ってください。{" "}
+        <a href={localisePath("/contact/", locale)}>お問い合わせページ</a>を使うこともできます。Lector は Luke Boyle が運営しています。
+      </p>
+
+      <h2 id="what-changed">変更内容</h2>
+      <p>
+        このポリシーのすべてのバージョンを、新しいものを上にして、以下に示します。ポリシーが変わったときに、私たちはこのページを更新します。私たちは、一般向けのメーリングリストを持たないので、変更についてあなたにメールを送りません。
+      </p>
+      {
+        revisions.map((revision) => (
+          <>
+            <h3>
+              バージョン {revision.version} —{" "}
+              <time datetime={revision.isoDate}>{revision.date}</time>
+            </h3>
+            <ul>
+              {revision.changes.map((change) => (
+                <li>{change}</li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+    </div>
+  </div>
+</Base>

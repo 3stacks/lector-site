@@ -1,0 +1,447 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import Container from "../../../components/Container.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import Subheading from "../../../components/Subheading.astro";
+import Button from "../../../components/Button.astro";
+
+import {
+  CLOUD_CHECKOUT_URL, signupUrl,
+  CLOUD_PLUS_CHECKOUT_URL,
+  GITHUB,
+} from "../../../data/links";
+import { localisePath } from "../../../i18n";
+
+const locale = "ja";
+
+// Lector Cloud has no Free plan for a new account. The first month of a
+// monthly plan costs $1, and the app applies that price at checkout. Paid
+// links carry the selected plan through account creation into the app's
+// server-created Paddle checkout. Self-hosted remains free, open source, and
+// unlimited. The per-plan numbers
+// below mirror the API's DEFAULT_PLAN_LIMITS (api/src/lib/entitlements.ts) —
+// keep them in sync when the entitlements engine changes.
+const tiers = [
+  {
+    name: "Cloud",
+    price: "$5",
+    period: "/月",
+    badge: "最初の1か月は $1",
+    tagline:
+      "私たちがホストします。Docker もセットアップも不要です。読むことだけに集中したいときに。",
+    features: [
+      "リーダーの全機能、穴埋め練習、語彙マイニング、Anki 同期",
+      "フルマネージド。インストールするものはありません",
+      "マネージド AI リクエストが月 5,000 回。タップ翻訳、チャットチューター、日記の添削に使えます",
+      "AI 辞書の語釈が月 10,000 件",
+      "高品質なマネージド音声が月 300,000 文字",
+      "ポッドキャストのインポート: 月 5 時間分の音声を文字起こし。読みながら聞いてシャドーイングできるプレーヤー付き",
+      "テキスト 1,000 件と、月 5,000 語の日記を保存できます",
+      "自動バックアップと自動アップデート、メールサポート",
+    ],
+    note: "最初の1か月は $1 です。または $50/年 で支払うと、2か月分が無料です",
+    cta: { label: "$1 で Cloud を始める", href: signupUrl(CLOUD_CHECKOUT_URL, locale) },
+    featured: true,
+  },
+  {
+    name: "Cloud Plus",
+    price: "$12",
+    period: "/月",
+    badge: "最初の1か月は $1",
+    tagline: "たくさん読む人で、すべてを任せたい方に。",
+    features: [
+      "Cloud のすべての内容",
+      "マネージド AI リクエストが月 20,000 回、AI の語釈が月 50,000 件",
+      "マネージド音声が月 1,500,000 文字",
+      "ポッドキャストの文字起こしが月 15 時間",
+      "日記の執筆、ライブラリ、フレーズの長さが無制限",
+      "優先サポート",
+      "新しい言語パックへの先行アクセス",
+    ],
+    note: "最初の1か月は $1 です。または $120/年 で支払うと、2か月分が無料です",
+    cta: { label: "$1 で Cloud Plus を始める", href: signupUrl(CLOUD_PLUS_CHECKOUT_URL, locale) },
+    featured: false,
+  },
+  {
+    name: "セルフホスト",
+    price: "$0",
+    period: "ずっと",
+    badge: "無料・オープンソース",
+    tagline: "自分で動かします。あなたのサーバー、あなたのデータ、アカウント不要。",
+    features: [
+      "すべての機能: リーダー、穴埋め、マイニング、日記、チューター",
+      "すべて無制限、上限なし",
+      "データがあなたのハードウェアの外に出ることはありません",
+      "自分の LLM キーを使うか、完全にローカルなモデルを動かせます",
+      "GitHub と Discord でのコミュニティサポート",
+    ],
+    cta: { label: "インストールガイドを見る", href: localisePath("/docs/installation/", locale) },
+    featured: false,
+  },
+];
+
+// Full per-plan entitlements. A cell is `true` (included), `false` (not
+// included), or a string. Columns are Cloud · Cloud Plus · Self-hosted.
+type Cell = boolean | string;
+interface CompareRow {
+  label: string;
+  cloud: Cell;
+  plus: Cell;
+  self: Cell;
+}
+interface CompareGroup {
+  title: string;
+  rows: CompareRow[];
+}
+const planCols = ["Cloud", "Cloud Plus", "セルフホスト"];
+const comparison: CompareGroup[] = [
+  {
+    title: "読書とライブラリ",
+    rows: [
+      { label: "インポートできるテキスト", cloud: "1,000", plus: "無制限", self: "無制限" },
+      { label: "コレクション", cloud: "50", plus: "無制限", self: "無制限" },
+      { label: "フレーズ検索 1 回あたりの語数", cloud: "9", plus: "無制限", self: "無制限" },
+    ],
+  },
+  {
+    title: "翻訳と辞書",
+    rows: [
+      { label: "端末内の辞書", cloud: true, plus: true, self: true },
+      { label: "タップ翻訳", cloud: "含まれます", plus: "含まれます", self: "無制限" },
+      { label: "AI 辞書の語釈", cloud: "10,000 / 月", plus: "50,000 / 月", self: "無制限" },
+    ],
+  },
+  {
+    title: "AI 機能: チャットチューター、日記の添削、詳しい翻訳",
+    rows: [
+      { label: "マネージド AI リクエスト", cloud: "5,000 / 月", plus: "20,000 / 月", self: "無制限" },
+      { label: "自分の AI キーを使う (任意)", cloud: true, plus: true, self: true },
+    ],
+  },
+  {
+    title: "音声",
+    rows: [
+      { label: "無料のブラウザ音声", cloud: true, plus: true, self: true },
+      { label: "マネージドのプレミアム音声", cloud: "300,000 文字 / 月", plus: "1,500,000 文字 / 月", self: "自分のキー" },
+    ],
+  },
+  {
+    title: "ポッドキャストとリスニング",
+    rows: [
+      { label: "YouTube の文字起こしのインポート", cloud: true, plus: true, self: true },
+      { label: "ポッドキャストのインポート (読みながら聞いてシャドーイングできるプレーヤー付き)", cloud: true, plus: true, self: true },
+      { label: "音声の文字起こし", cloud: "5 時間 / 月", plus: "15 時間 / 月", self: "自分の Whisper" },
+      { label: "音声ストレージ", cloud: "2 GB", plus: "10 GB", self: "無制限" },
+    ],
+  },
+  {
+    title: "ライティング",
+    rows: [
+      { label: "日記の執筆", cloud: "5,000 語 / 月", plus: "無制限", self: "無制限" },
+    ],
+  },
+  {
+    title: "語彙とデータ",
+    rows: [
+      { label: "保存した語彙と進捗", cloud: "無制限", plus: "無制限", self: "無制限" },
+      { label: "Anki 同期", cloud: true, plus: true, self: true },
+      { label: "いつでもデータをエクスポート", cloud: true, plus: true, self: true },
+    ],
+  },
+  {
+    title: "クラウドの運用",
+    rows: [
+      { label: "自動バックアップと自動アップデート", cloud: true, plus: true, self: "自分で管理" },
+      { label: "サポート", cloud: "メール", plus: "優先", self: "コミュニティ" },
+    ],
+  },
+];
+---
+
+<Base
+  title="料金 | Lector"
+  description="Lector Cloud を最初の1か月 $1 で試せます。オープンソースのアプリを無料でセルフホストすることもできます。"
+>
+  <PageHeader
+    title="料金"
+    description="Lector Cloud を最初の1か月 $1 で試せます。オープンソースのアプリを、ずっと無料でセルフホストすることもできます。"
+  >
+    <Fragment slot="breadcrumb">
+      <a href={localisePath("/", locale)} class="hover:text-olive-950 dark:hover:text-white">lector</a> /
+      料金
+    </Fragment>
+  </PageHeader>
+
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="grid grid-cols-1 gap-2 md:grid-cols-3">
+        {
+          tiers.map((tier) => (
+            <div
+              class:list={[
+                "flex flex-col gap-6 rounded-2xl p-6 sm:p-8",
+                tier.featured
+                  ? "bg-olive-950 text-white dark:bg-white/10 dark:ring-1 dark:ring-white/10"
+                  : "bg-olive-950/2.5 dark:bg-white/5",
+              ]}
+            >
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h2
+                    class:list={[
+                      "font-display text-2xl/8 tracking-tight",
+                      tier.featured
+                        ? "text-white"
+                        : "text-olive-950 dark:text-white",
+                    ]}
+                  >
+                    {tier.name}
+                  </h2>
+                  {tier.badge && (
+                    <span
+                      class:list={[
+                        "inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium",
+                        tier.featured
+                          ? "bg-white/15 text-white"
+                          : "bg-olive-950/10 text-olive-700 dark:bg-white/10 dark:text-olive-300",
+                      ]}
+                    >
+                      {tier.badge}
+                    </span>
+                  )}
+                </div>
+
+                <p class="flex items-baseline gap-1">
+                  <span
+                    class:list={[
+                      "font-display text-4xl tracking-tight",
+                      tier.featured
+                        ? "text-white"
+                        : "text-olive-950 dark:text-white",
+                    ]}
+                  >
+                    {tier.price}
+                  </span>
+                  <span
+                    class:list={[
+                      "text-sm/7",
+                      tier.featured ? "text-olive-300" : "text-olive-500",
+                    ]}
+                  >
+                    {tier.period}
+                  </span>
+                </p>
+
+                <p
+                  class:list={[
+                    "text-sm/6 text-pretty",
+                    tier.featured
+                      ? "text-olive-200"
+                      : "text-olive-700 dark:text-olive-400",
+                  ]}
+                >
+                  {tier.tagline}
+                </p>
+
+                <ul class="mt-2 flex flex-col gap-3">
+                  {tier.features.map((f) => (
+                    <li class="flex gap-3">
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        class:list={[
+                          "mt-1 size-4 shrink-0",
+                          tier.featured
+                            ? "text-white"
+                            : "text-olive-950 dark:text-white",
+                        ]}
+                      >
+                        <path
+                          d="M13 4.5 6.5 11 3.5 8"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span
+                        class:list={[
+                          "text-sm/6",
+                          tier.featured
+                            ? "text-olive-100"
+                            : "text-olive-700 dark:text-olive-400",
+                        ]}
+                      >
+                        {f}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-auto flex flex-col gap-2">
+                {tier.note && (
+                  <p
+                    class:list={[
+                      "text-center text-xs",
+                      tier.featured ? "text-olive-400" : "text-olive-500",
+                    ]}
+                  >
+                    {tier.note}
+                  </p>
+                )}
+                {tier.cta.href ? (
+                  <Button
+                    href={tier.cta.href}
+                    size="lg"
+                    color={tier.featured ? "light" : "dark/light"}
+                    class="w-full"
+                  >
+                    {tier.cta.label}
+                  </Button>
+                ) : (
+                  <span class="inline-flex w-full cursor-default items-center justify-center rounded-full bg-olive-950/10 px-4 py-2 text-sm/7 font-medium text-olive-500 dark:bg-white/10 dark:text-olive-400">
+                    {tier.cta.label}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <Subheading>プランを比較</Subheading>
+        <p class="max-w-3xl text-base/7 text-olive-700 dark:text-olive-400">
+          すべてのプランに、リーダーの全機能、穴埋め練習、語彙マイニング、Anki
+          同期が含まれます。クラウドプランにはマネージド AI
+          とプレミアム音声が加わるので、設定するものは何もありません。セルフホストなら、すべての上限がなくなります。
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[48rem] border-collapse text-left">
+            <thead>
+              <tr class="border-b border-olive-950/15 dark:border-white/15">
+                <th
+                  scope="col"
+                  class="py-3 pr-4 text-sm font-medium text-olive-600 dark:text-olive-400"
+                >
+                  機能
+                </th>
+                {
+                  planCols.map((name) => (
+                    <th
+                      scope="col"
+                      class="px-4 py-3 text-center font-display text-lg/6 tracking-tight text-olive-950 dark:text-white"
+                    >
+                      {name}
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody>
+              {
+                comparison.map((group) => (
+                  <Fragment>
+                    <tr>
+                      <th
+                        scope="colgroup"
+                        colspan={4}
+                        class="pt-8 pb-2 text-xs font-semibold tracking-wide text-olive-500 uppercase dark:text-olive-400"
+                      >
+                        {group.title}
+                      </th>
+                    </tr>
+                    {group.rows.map((row) => (
+                      <tr class="border-t border-olive-950/10 dark:border-white/10">
+                        <th
+                          scope="row"
+                          class="py-3 pr-4 text-sm/6 font-normal text-olive-700 dark:text-olive-300"
+                        >
+                          {row.label}
+                        </th>
+                        {[row.cloud, row.plus, row.self].map((cell) => (
+                          <td class="px-4 py-3 text-center text-sm/6 text-olive-700 tabular-nums dark:text-olive-400">
+                            {cell === true ? (
+                              <Fragment>
+                                <svg
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                  aria-hidden="true"
+                                  class="mx-auto size-4 text-sage-600 dark:text-sage-400"
+                                >
+                                  <path
+                                    d="M13 4.5 6.5 11 3.5 8"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                  />
+                                </svg>
+                                <span class="sr-only">含まれます</span>
+                              </Fragment>
+                            ) : cell === false ? (
+                              <Fragment>
+                                <span
+                                  aria-hidden="true"
+                                  class="text-olive-300 dark:text-olive-600"
+                                >
+                                  &ndash;
+                                </span>
+                                <span class="sr-only">含まれません</span>
+                              </Fragment>
+                            ) : (
+                              cell
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </Fragment>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="max-w-3xl text-sm/6 text-olive-600 dark:text-olive-500">
+          有料プランでは、タップ翻訳、チャットチューター、日記の添削は、すべて同じ月間のマネージド
+          AI
+          リクエスト枠を使います。辞書の語釈には専用の枠があります。上限は、余裕のあるフェアユースの上限です。普通の学習者がこの上限に達することはありません。
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col gap-3 rounded-xl border border-olive-950/10 p-6 text-sm/7 text-olive-700 sm:p-8 dark:border-white/10 dark:text-olive-400"
+      >
+        <p>
+          <span class="font-semibold text-olive-950 dark:text-white"
+            >セルフホストは無料です。これからもずっと無料です。</span
+          > クラウドプランは、Docker を動かしたくない人のためのプランで、今後の開発の資金になります。月額プランの最初の1か月は
+          $1 です。その後、プランは通常の料金で更新され、いつでも解約できます。セルフホストをしていて、プロジェクトを支援したい場合は、<a
+            href={localisePath("/support/", locale)}>支援ページ</a
+          >をご覧ください。
+        </p>
+        <p>
+          ロックインはありません。データはいつでも好きなときにエクスポートできます。クラウドプランで自分の
+          LLM
+          キーを使いたいですか？「自分のキーを使う」のスイッチをオンにしてください。同じ料金で利用上限がなくなります。
+        </p>
+        <p>
+          プランについて質問がありますか？<a
+            href={localisePath("/docs/", locale)}
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >ドキュメントを読む</a
+          >か、<a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >GitHub で質問</a
+          >してください。
+        </p>
+      </div>
+    </Container>
+  </section>
+</Base>

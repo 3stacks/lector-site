@@ -1,0 +1,20 @@
+---
+// The Japanese routes for the /learn/ articles. Each one renders the English
+// page with the Japanese entry, or with the English entry when no translation
+// exists. To translate an article, add src/content/learn/ja/<slug>.md, then add
+// `ja` to the route in src/i18n/routes.ts.
+import EnglishPage from "../../learn/[slug].astro";
+import { getLearnArticles } from "../../../i18n/content";
+import { hasRoute } from "../../../i18n";
+
+export async function getStaticPaths() {
+  const articles = await getLearnArticles("ja");
+  return articles
+    .filter(({ slug }) => hasRoute(`/learn/${slug}/`, "ja"))
+    .map(({ slug, entry }) => ({ params: { slug }, props: { slug, entry } }));
+}
+
+const { slug, entry } = Astro.props;
+---
+
+<EnglishPage slug={slug} entry={entry} />

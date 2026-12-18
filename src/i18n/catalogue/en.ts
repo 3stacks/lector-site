@@ -45,6 +45,10 @@ export const en = {
   "footer.refunds": "Refunds",
   "footer.complaints": "Complaints",
   "footer.latin": "Latin for “reader”",
+  // The space between a phrase and the link that follows it, and the full stop
+  // after such a link. Chinese and Japanese use no space and a different stop.
+  "punct.space": " ",
+  "punct.fullStop": ".",
   "footer.builtBy": "Built by",
 
   "theme.toggle": "Toggle dark mode",

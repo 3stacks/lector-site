@@ -1,0 +1,656 @@
+---
+// The Brazilian Portuguese page for /. It is a translation of ../index.astro.
+// Keep the two files in step: a change to the English page needs the same
+// change here.
+//
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+import Eyebrow from "../../components/Eyebrow.astro";
+import Heading from "../../components/Heading.astro";
+import Subheading from "../../components/Subheading.astro";
+import Text from "../../components/Text.astro";
+import Button from "../../components/Button.astro";
+import ActionLink from "../../components/ActionLink.astro";
+import Faqs from "../../components/Faqs.astro";
+import Screenshot from "../../components/Screenshot.astro";
+import { getLanguages } from "../../data/languages";
+import LanguageNotify from "../../components/LanguageNotify.astro";
+import { getLanguageGuides } from "../../data/languageGuides";
+import { localisePath, resolveLocale } from "../../i18n";
+import { GITHUB, CLOUD_CHECKOUT_URL, signupUrl, DISCORD } from "../../data/links";
+import { softwareApplicationSchema, faqPageSchema } from "../../lib/schema";
+import readerImg from "../../../public/images/reader.png";
+import youtubeImg from "../../../public/images/youtube-transcript-reader.png";
+import clozeImg from "../../../public/images/cloze.png";
+import ankiImg from "../../../public/images/anki.png";
+import chatImg from "../../../public/images/chat.png";
+import libraryImg from "../../../public/images/library-groups.png";
+
+// The data files have a locale dimension. English text fills each gap.
+const locale = resolveLocale(Astro.currentLocale);
+
+// An internal link goes to the Portuguese route when Portuguese serves that
+// route.
+const link = (href: string): string => localisePath(href, locale);
+
+// Feature "moments" — each pairs a real screenshot with a capability. Rendered
+// as alternating rows; screenshots live in /public/images.
+const moments = [
+  {
+    eyebrow: "Ler",
+    title: "Transforme qualquer livro em uma aula.",
+    body: "O Lector importa um arquivo EPUB, um artigo que você cola ou uma página de uma URL. Ele colore cada palavra conforme o quanto você a conhece: nova, em aprendizado ou conhecida. Para ter uma tradução instantânea no seu dispositivo, clique em qualquer palavra. Para as palavras raras, um modelo de linguagem grande (LLM) faz a tradução.",
+    img: readerImg,
+    alt: "O leitor do Lector com um romance, os estados das palavras em cores e a tradução com um clique",
+  },
+  {
+    eyebrow: "Ouvir",
+    title: "Leia enquanto assiste ao vídeo ou ouve o áudio.",
+    body: "Cole uma URL do YouTube e escolha uma faixa de legendas. O Lector importa a transcrição, e cada linha mantém a sua marcação de tempo. Clique em uma linha para levar o player até aquele momento. O Lector nunca baixa nem hospeda o vídeo. Você também pode enviar um episódio de podcast. Um modelo Whisper faz a transcrição, e a frase atual fica destacada enquanto o áudio toca.",
+    img: youtubeImg,
+    alt: "Uma transcrição do YouTube no Lector com o player incorporado e as linhas com marcação de tempo",
+  },
+  {
+    eyebrow: "Praticar",
+    title: "Pratique primeiro as palavras que importam.",
+    body: "O Lector contém milhares de pares de frases do Tatoeba. Ele os ordena por frequência, então você aprende as palavras que encontra com mais frequência. Você pratica com perguntas de múltipla escolha ou digita a resposta. Um sistema de repetição espaçada traz cada frase de volta para você pouco antes de você esquecê-la.",
+    img: clozeImg,
+    alt: "Prática de cloze com opções de múltipla escolha e acompanhamento do domínio",
+  },
+  {
+    eyebrow: "Lembrar",
+    title: "Minere vocabulário. Sincronize com o Anki.",
+    body: "Salve palavras enquanto lê. O Lector as adiciona ao seu banco de dados de vocabulário e registra os estados “conhecida” e “em aprendizado”. Envie ao Anki as palavras e as frases mineradas como cartões Basic ou Cloze. O complemento do Lector também sincroniza as revisões de volta. O complemento está em beta. Quando você avalia um cartão no Anki, o Lector atualiza o domínio daquela palavra.",
+    img: ankiImg,
+    alt: "A caixa de diálogo de exportação para o Anki com os tipos de cartão Basic e Cloze",
+  },
+  {
+    eyebrow: "Entender",
+    title: "Um tutor para as suas perguntas e um revisor para o que você escreve.",
+    body: "Faça as suas perguntas de gramática ao tutor integrado, em linguagem simples. Mantenha um diário no seu idioma de estudo. O tutor dá correções dentro do texto, com explicações. Ele também mostra o texto antes e depois de cada correção. O tutor funciona com a API do Claude ou com um modelo local.",
+    img: chatImg,
+    alt: "O chat do tutor com uma conversa sobre gramática",
+  },
+  {
+    eyebrow: "Organizar",
+    title: "Uma biblioteca que continua arrumada.",
+    body: "Agrupe as suas coleções do jeito que você pensa nelas. Arraste uma coleção para mudar a ordem dela. Solte os livros novos direto em um grupo. O Lector registra o progresso de leitura de cada coleção, então você sempre sabe onde parou.",
+    img: libraryImg,
+    alt: "A biblioteca organizada em grupos recolhíveis, com reordenação por arrasto e progresso de leitura",
+  },
+];
+
+// The remaining capabilities, kept as a compact list so nothing's lost.
+const extras = [
+  [
+    "Conversão de texto em fala",
+    "O Lector pode usar o Google Cloud para pronunciar corretamente as palavras e as frases. Este recurso é opcional.",
+  ],
+  [
+    "Importação da web e por colagem",
+    "O Lector lê um artigo de qualquer URL com o Readability. Você também pode colar o texto diretamente.",
+  ],
+  [
+    "Armazenamento que prioriza o uso offline",
+    "O Lector guarda os dados em SQLite no servidor e em IndexedDB no navegador. Ele não precisa de conta na nuvem nem de sincronização.",
+  ],
+  [
+    "Painel de estatísticas",
+    "O painel mostra o crescimento do seu vocabulário, as suas sequências de leitura, os seus mapas de calor de atividade e o seu domínio do cloze. Ele também avalia a sua fluência na escala do Quadro Europeu Comum de Referência (CEFR).",
+  ],
+  [
+    "Tradução com IA, com uma alternativa offline",
+    "Quando você precisa de uma tradução, o Lector chama o Claude ou um LLM local. Se nenhum dos dois está disponível, ele usa o dicionário no dispositivo do pacote de idioma.",
+  ],
+  [
+    "Qualquer idioma",
+    "O leitor funciona com qualquer idioma. Um pacote de idioma adiciona um banco de cloze e um dicionário.",
+  ],
+];
+
+const languages = getLanguages(locale);
+const languageGuides = getLanguageGuides(locale);
+
+// A language name in running text has a lower-case first letter in Portuguese.
+const lowerFirst = (text: string): string =>
+  text.charAt(0).toLocaleLowerCase("pt") + text.slice(1);
+
+const completeLanguages = languages
+  .filter((language) => language.status === "complete")
+  .map((language) => {
+    const hasGuide = Boolean(languageGuides[language.slug]);
+    return {
+      ...language,
+      href: hasGuide
+        ? link(`/languages/${language.slug}/`)
+        : link(`/reference-data/${language.slug}/`),
+      action: hasGuide
+        ? `Aprenda ${lowerFirst(language.name)}`
+        : "Ver os dados de referência",
+    };
+  });
+
+const roadmapLanguages = languages.filter(
+  (language) => language.status === "coming-soon",
+);
+
+// Options for the interest form under the roadmap grid. `endonym` leads.
+const notifyOptions = roadmapLanguages.map((language) => ({
+  slug: language.slug,
+  name: `${language.endonym} (${language.name})`,
+}));
+
+const faqs = [
+  {
+    question: "É grátis mesmo?",
+    answer:
+      "Se você mesmo hospeda, o Lector é gratuito e de código aberto. Implante-o na sua própria máquina, com autenticação opcional. Não há assinatura e nenhum recurso é bloqueado. Se você não executa um modelo local, o seu único custo é o seu próprio uso de uma API de LLM. Se você prefere não executar um servidor, nós o hospedamos para você no Lector Cloud. O primeiro mês custa $1, e depois os planos começam em $5/mês. Para comparar, o LingQ custa cerca de $15/mês e o Clozemaster Pro cerca de $13/mês.",
+  },
+  {
+    question: "Auto-hospedagem ou Lector Cloud. Qual é a certa para mim?",
+    answer:
+      "Se você consegue executar um contêiner do Docker, hospede o Lector você mesmo. Não custa nada, os seus dados nunca saem do seu hardware e você usa as suas próprias chaves de LLM. Se você prefere ler e deixar outra pessoa cuidar dos servidores, o Lector Cloud faz isso a partir de $5/mês. Nós também cuidamos dos backups e das atualizações. Você pode passar de um para o outro a qualquer momento. Exporte os seus dados quando quiser, porque eles são sempre seus.",
+  },
+  {
+    question: "Onde ficam os meus dados?",
+    answer:
+      "A resposta depende de como você executa o Lector. Se você mesmo hospeda, todos os seus dados ficam no seu hardware, em um volume do Docker, e um backup é a cópia de um único arquivo. Não há bancos de dados de terceiros, nem analytics, nem telemetria. Para que possamos contar as instalações de auto-hospedagem ativas, você pode optar por nos enviar um sinal. No Lector Cloud, hospedamos os seus dados na AWS (us-east-1). Você pode exportá-los a qualquer momento, e eles são sempre seus.",
+  },
+  {
+    question: "Preciso de uma chave de API ou de uma GPU?",
+    answer: `Não. O leitor, a prática de cloze e o acompanhamento do vocabulário funcionam offline com um dicionário integrado. Apenas três recursos usam a rede: a tradução com IA, o tutor e a correção de textos. Você pode apontar esses três para um modelo local ou para qualquer API compatível com a OpenAI. Ollama, Llama e Gemma funcionam. Para uma configuração que não precisa de nenhuma conexão, leia <a href='${link("/use-cases/offline/")}'>uso offline e em locais remotos</a>.`,
+  },
+  {
+    question: "Quais idiomas o Lector suporta?",
+    answer: `O leitor funciona com qualquer idioma. Um pacote de idioma adiciona um banco de cloze ordenado por frequência e um dicionário no dispositivo. Os pacotes agora cobrem ${completeLanguages
+      .map((l) => l.endonym)
+      .join(
+        ", ",
+      )}. Adicionamos mais pacotes com o tempo. Para adicionar um novo par, envie um pull request simples.`,
+  },
+  {
+    question: "Como consigo ajuda?",
+    answer: `Abra a <a href='${link("/contact/")}'>página de contato</a>. Envie uma mensagem. Você também pode escrever para support@lector.dev. O servidor do Discord é outra opção.`,
+  },
+  {
+    question: "Qual é a diferença em relação ao LingQ, ao Clozemaster ou ao Anki?",
+    answer: `O Lector faz o trabalho do LingQ e do Clozemaster em um só lugar. Ele mantém todas as suas palavras conhecidas em um único banco de dados de vocabulário, e não espalhadas por serviços separados. Os seus cartões no Anki continuam sendo seus. O Lector oferece leitura no estilo do LingQ com tradução com um clique, cloze por frequência no estilo do Clozemaster, sincronização com o Anki nos dois sentidos, um tutor com LLM e um diário de escrita. Você executa um único aplicativo no seu próprio servidor, e os dados são seus. Veja as comparações completas: <a href='${link("/vs/lingq/")}'>Lector vs LingQ</a>, <a href='${link("/vs/clozemaster/")}'>Lector vs Clozemaster</a>, <a href='${link("/vs/lute/")}'>Lector vs Lute</a>, <a href='${link("/vs/linguacafe/")}'>Lector vs LinguaCafe</a> e <a href='${link("/vs/freelingo/")}'>Lector vs FreeLingo</a>.`,
+  },
+];
+
+// src/lib/schema.ts holds the English text of this schema. The Portuguese page
+// replaces each text field and keeps all other fields.
+const englishApplicationSchema = softwareApplicationSchema();
+const applicationSchema = {
+  ...englishApplicationSchema,
+  softwareRequirements: "Navegador web. Docker para a auto-hospedagem.",
+  description:
+    "Um leitor para aprender idiomas, com leitura no estilo do LingQ, prática de cloze no estilo do Clozemaster e integração com o AnkiConnect. Use o Lector Cloud ou hospede você mesmo. Os seus livros e os seus dados continuam sendo seus.",
+  applicationSubCategory: "Aprendizado de idiomas",
+  featureList: [
+    "Leitura com tradução com um clique para EPUB, artigos, legendas do YouTube e podcasts",
+    "Prática de cloze ordenada por frequência com repetição espaçada",
+    "Sincronização com o Anki nos dois sentidos pelo AnkiConnect ou pelo complemento Lector Sync",
+    "Banco de dados SQLite no servidor",
+    "Dicionário no dispositivo, mais a API do Claude ou um LLM local como opção",
+    "Auto-hospedagem com Docker Compose, ou Lector Cloud a partir de $5/mês",
+  ],
+  offers: {
+    ...englishApplicationSchema.offers,
+    description:
+      "Auto-hospedagem grátis; Lector Cloud a partir de $5/mês.",
+  },
+};
+
+const lcpImage = await getImage({
+  src: readerImg,
+  width: 640,
+  format: "avif",
+  quality: 70,
+});
+---
+
+<Base
+  title="Lector | um leitor auto-hospedado para quem aprende idiomas"
+  description="Um leitor auto-hospedado para quem aprende idiomas, com leitura no estilo do LingQ, prática de cloze no estilo do Clozemaster e integração com o AnkiConnect. Os seus livros e os seus dados continuam sendo seus."
+  schema={[applicationSchema, faqPageSchema(faqs)]}
+  lcpImage={lcpImage.src}
+>
+  <!-- Hero -->
+  <section class="pt-14 pb-20 sm:pt-20">
+    <Container class="flex flex-col items-center gap-6 text-center">
+      <Eyebrow>Código aberto &middot; auto-hospedagem ou Lector Cloud</Eyebrow>
+      <Heading class="max-w-4xl text-5xl/[1.05] sm:text-7xl/[1.05]">
+        Aprenda um <span class="italic">novo idioma</span> lendo.
+      </Heading>
+      <Text size="lg" class="max-w-2xl text-pretty">
+        O Lector é um leitor para aprender idiomas. É uma alternativa ao LingQ e
+        ao Clozemaster. Use o Lector Cloud ou execute-o no seu próprio hardware.
+        Importe um livro, um artigo, um vídeo ou um podcast. Clique em qualquer
+        palavra para traduzi-la. Minere vocabulário enquanto lê. Pratique-o com
+        cloze ordenado por frequência. Envie-o ao Anki.
+      </Text>
+      <div class="mt-2 flex flex-col items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <Button href={signupUrl(CLOUD_CHECKOUT_URL, locale)} size="lg">Experimente o Lector Cloud por $1</Button>
+          <Button href={link("/docs/installation/")} variant="soft" size="lg">
+            Auto-hospedagem, grátis
+          </Button>
+        </div>
+      </div>
+    </Container>
+
+    <Container class="mt-14">
+      <div
+        class="mx-auto max-w-5xl rounded-2xl bg-olive-950/2.5 p-2 ring-1 ring-olive-950/5 dark:bg-white/5 dark:ring-white/10"
+      >
+        <Screenshot
+          src={readerImg}
+          alt="A tela do leitor do Lector com a tradução com um clique e as cores do estado de cada palavra"
+          eager
+          sizes="(min-width: 1024px) 64rem, calc(100vw - 3rem)"
+          widths={[640, 960, 1280]}
+        />
+      </div>
+    </Container>
+  </section>
+
+  <!-- Feature moments -->
+  <section class="py-12">
+    <Container class="flex flex-col gap-6">
+      {
+        moments.map((m, i) => (
+          <div class="grid grid-cols-1 items-center gap-8 rounded-2xl bg-olive-950/2.5 p-6 sm:p-10 lg:grid-cols-2 lg:gap-14 dark:bg-white/5">
+            <div
+              class:list={["flex flex-col gap-4", i % 2 === 1 && "lg:order-2"]}
+            >
+              <Eyebrow>{m.eyebrow}</Eyebrow>
+              <Subheading class="text-3xl/9 sm:text-4xl/12">
+                {m.title}
+              </Subheading>
+              <Text class="text-pretty">{m.body}</Text>
+            </div>
+            <div class:list={[i % 2 === 1 && "lg:order-1"]}>
+              <Screenshot
+                src={m.img}
+                alt={m.alt}
+                sizes="(min-width: 1024px) 32rem, calc(100vw - 4rem)"
+                widths={[640, 960, 1280]}
+              />
+            </div>
+          </div>
+        ))
+      }
+    </Container>
+  </section>
+
+  <!-- Everything else -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>Também incluído</Eyebrow>
+        <Subheading>Todo o resto, sem dispersão.</Subheading>
+      </div>
+      <div
+        class="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {
+          extras.map(([title, body]) => (
+            <div class="flex flex-col gap-2 border-t border-olive-950/10 pt-4 dark:border-white/10">
+              <h3 class="text-base/7 font-semibold text-olive-950 dark:text-white">
+                {title}
+              </h3>
+              <p class="text-sm/7 text-olive-700 dark:text-olive-400">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- Languages -->
+  <section id="languages" class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>Pacotes de idioma</Eyebrow>
+        <Subheading>Idiomas, prontos para ler.</Subheading>
+        <Text class="text-pretty">
+          Cada pacote de idioma contém um banco de cloze ordenado por frequência
+          e um dicionário no dispositivo. Todos os pacotes têm a mesma
+          profundidade.
+        </Text>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          completeLanguages.map((lang) => (
+            <a
+              href={lang.href}
+              class="group flex flex-col gap-3 rounded-xl bg-olive-950/2.5 p-6 transition-colors hover:bg-olive-950/5 dark:bg-white/5 dark:hover:bg-white/10"
+            >
+              <span class="text-3xl">{lang.flag}</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-2xl/7 text-olive-950 dark:text-white">
+                  {lang.name}
+                </h3>
+                <p class="text-sm/6 text-olive-600 dark:text-olive-400">
+                  {lang.endonym}
+                </p>
+              </div>
+              <span class="mt-auto inline-flex items-center gap-1 text-sm/7 font-medium text-olive-950 group-hover:text-sage-700 dark:text-white dark:group-hover:text-sage-300">
+                {lang.action}
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  class="size-4 transition-transform group-hover:translate-x-0.5"
+                >
+                  <path
+                    d="M6.5 3.5 11 8l-4.5 4.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <Subheading>No roteiro.</Subheading>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          roadmapLanguages.map((lang) => (
+            <div class="flex flex-col gap-3 rounded-xl bg-olive-950/2.5 p-6 dark:bg-white/5">
+              <span class="text-3xl opacity-60">{lang.flag}</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-2xl/7 text-olive-950 dark:text-white">
+                  {lang.name}
+                </h3>
+                <p class="text-sm/6 text-olive-600 dark:text-olive-400">
+                  {lang.endonym}
+                </p>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+                <button
+                  type="button"
+                  class="text-sm/7 font-medium text-olive-950 underline underline-offset-4 hover:text-sage-700 dark:text-white dark:hover:text-sage-300"
+                  data-notify-language={lang.slug}
+                >
+                  Avise-me
+                </button>
+                {/* Filled by LanguageNotify only above the public threshold. */}
+                <span
+                  class="text-sm/7 text-olive-600 dark:text-olive-400"
+                  data-language-count={lang.slug}
+                  hidden
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <LanguageNotify
+        options={notifyOptions}
+        heading="Qual idioma você quer em seguida?"
+        blurb="Escolha um idioma e enviaremos um único e-mail para você, no dia em que ele estiver pronto. Sem newsletter."
+      >
+        <p class="max-w-lg text-sm/6 text-olive-600 dark:text-olive-500">
+          Adicionar um novo idioma é simples. Para criar um pacote você mesmo,
+          abra o{" "}
+          <a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >repositório no GitHub</a
+          >.
+        </p>
+      </LanguageNotify>
+    </Container>
+  </section>
+
+  <!-- Two ways to run it -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>Duas formas de executar</Eyebrow>
+        <Subheading>Código aberto. Do seu jeito.</Subheading>
+        <Text class="text-pretty">
+          Você recebe o mesmo aplicativo nos dois casos. Hospede você mesmo de
+          graça, ou deixe que nós o executemos para você.
+        </Text>
+      </div>
+      <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
+        <div
+          class="flex flex-col gap-4 rounded-2xl bg-olive-950/2.5 p-8 dark:bg-white/5"
+        >
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-2xl/8 text-olive-950 dark:text-white">
+              Auto-hospedagem
+            </h3>
+            <span
+              class="inline-flex rounded-full bg-sage-600/15 px-2.5 py-0.5 text-xs font-medium text-sage-700 dark:text-sage-300"
+            >
+              Grátis
+            </span>
+          </div>
+          <Text class="flex-1 text-pretty">
+            Execute a imagem do Docker no seu próprio hardware. Os seus dados
+            nunca saem do seu servidor. Você usa as suas próprias chaves de LLM,
+            ou executa um modelo local. O Lector é grátis para sempre.
+          </Text>
+          <ActionLink href={link("/docs/installation/")}
+            >Leia a documentação de instalação</ActionLink
+          >
+        </div>
+
+        <div
+          class="flex flex-col gap-4 rounded-2xl bg-olive-950 p-8 text-white dark:bg-white/10 dark:ring-1 dark:ring-white/10"
+        >
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-2xl/8 text-white">Lector Cloud</h3>
+            <span
+              class="inline-flex rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white"
+            >
+              Beta &middot; a partir de $5/mês
+            </span>
+          </div>
+          <p class="flex-1 text-pretty text-base/7 text-olive-200">
+            Nós hospedamos, fazemos os backups e mantemos tudo atualizado. Você
+            não precisa de Docker nem de nenhuma configuração. O seu primeiro mês
+            custa $1. Se você prefere não executar um servidor, escolha o Lector
+            Cloud.
+          </p>
+          <a
+            href={signupUrl(CLOUD_CHECKOUT_URL, locale)}
+            class="group inline-flex items-center gap-2 text-sm/7 font-medium text-white"
+          >
+            Experimente o Lector Cloud por $1
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              class="size-4 transition-transform group-hover:translate-x-0.5"
+            >
+              <path
+                d="M6.5 3.5 11 8l-4.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Why self-host -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>Por que hospedar você mesmo</Eyebrow>
+        <Subheading
+          >O seu curso não deveria alugar o seu próprio progresso para você.</Subheading
+        >
+      </div>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          [
+            [
+              "Seus dados, seu servidor",
+              "O histórico de leitura, o vocabulário e o progresso ficam em um arquivo SQLite no seu hardware. Não há terceiros nem telemetria.",
+            ],
+            [
+              "Sem assinaturas",
+              "Implante o Lector uma vez. Depois, aprenda para sempre. Não há mensalidades, nem níveis premium, nem recursos bloqueados.",
+            ],
+            [
+              "Funciona offline",
+              "A leitura, o cloze e o vocabulário funcionam sem conexão. Só os recursos de IA precisam da internet.",
+            ],
+            [
+              "Backup simples",
+              "Os seus dados são um único arquivo SQLite em um único volume do Docker. Copie-o com rsync ou borg, ou copie-o para um pendrive.",
+            ],
+          ].map(([title, body]) => (
+            <div class="flex flex-col gap-2 rounded-xl bg-olive-950/2.5 p-6 dark:bg-white/5">
+              <h3 class="text-base/7 font-semibold text-olive-950 dark:text-white">
+                {title}
+              </h3>
+              <p class="text-sm/7 text-olive-700 dark:text-olive-400">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- Quick install -->
+  <section id="install" class="py-16">
+    <Container class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="flex flex-col gap-6">
+        <Eyebrow>Primeiros passos</Eyebrow>
+        <Subheading>Pronto em cerca de um minuto.</Subheading>
+        <Text class="text-pretty">
+          O Lector precisa de um contêiner do Docker e de um volume. Copie isto
+          para um arquivo{" "}
+          <code
+            class="rounded bg-olive-950/10 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/10"
+            >docker-compose.yml</code
+          >. Depois, inicie o contêiner.
+        </Text>
+        <div class="flex flex-wrap gap-3">
+          <Button href={link("/docs/installation/")} size="lg"
+            >Leia a documentação</Button
+          >
+          <ActionLink href={link("/docs/configuration/")}
+            >Configuração e variáveis de ambiente</ActionLink
+          >
+        </div>
+      </div>
+      <div
+        class="overflow-x-auto rounded-2xl bg-olive-950 p-6 font-mono text-sm/6 text-olive-100 ring-1 ring-black/10 dark:bg-black/40"
+      >
+        <pre><code><span class="text-olive-400"># Crie um diretório para o Lector</span>
+mkdir lector && cd lector
+
+<span class="text-olive-400"># Crie um docker-compose.yml</span>
+cat &lt;&lt;EOF &gt; docker-compose.yml
+services:
+  lector:
+    image: ghcr.io/heuwels/lector:latest
+    container_name: lector
+    restart: unless-stopped
+    ports:
+      - "3400:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+EOF
+
+<span class="text-olive-400"># Inicie</span>
+docker compose up -d</code></pre>
+      </div>
+    </Container>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16">
+    <Container class="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
+      <div class="flex max-w-md flex-col gap-4">
+        <Eyebrow>Perguntas</Eyebrow>
+        <Subheading>Bom saber.</Subheading>
+        <Text class="text-pretty">
+          Ainda tem dúvidas? A <a
+            href={link("/docs/")}
+            class="font-medium underline underline-offset-4">documentação</a
+          >{" "}
+          cobre a instalação, os proxies reversos, o AnkiConnect e cada variável
+          de ambiente.
+        </Text>
+      </div>
+      <Faqs items={faqs} />
+    </Container>
+  </section>
+
+  <!-- Community -->
+  <section class="py-16">
+    <Container>
+      <div
+        class="flex flex-col items-center gap-6 rounded-2xl bg-olive-950/2.5 px-6 py-12 text-center dark:bg-white/5"
+      >
+        <Eyebrow>Participe</Eyebrow>
+        <Subheading class="max-w-2xl"
+          >Aprenda ao lado de outros leitores.</Subheading
+        >
+        <Text class="max-w-xl text-pretty">
+          Entre no nosso servidor do Discord. Lá você pode compartilhar
+          recursos, comparar o seu progresso, pedir novos idiomas e nos dizer o
+          que criar em seguida.
+        </Text>
+        <Button href={DISCORD} variant="soft" target="_blank" rel="noopener">
+          Entre no servidor do Discord
+        </Button>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16">
+    <Container>
+      <div
+        class="flex flex-col items-center gap-8 rounded-3xl bg-olive-950 px-6 py-16 text-center dark:bg-white/5 dark:ring-1 dark:ring-white/10"
+      >
+        <Heading
+          color="light"
+          class="max-w-3xl text-4xl/[1.1] sm:text-6xl/[1.1]"
+        >
+          Comece hoje a ler no seu <span class="italic">idioma de estudo</span
+          >.
+        </Heading>
+        <p class="max-w-xl text-pretty text-lg/8 text-olive-300">
+          Hospede você mesmo o aplicativo de código aberto de graça, ou
+          experimente o Lector Cloud por $1 no seu primeiro mês.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <Button href={signupUrl(CLOUD_CHECKOUT_URL, locale)} size="lg" color="light"
+            >Experimente o Lector Cloud por $1</Button
+          >
+          <Button
+            href={link("/docs/installation/")}
+            variant="plain"
+            size="lg"
+            color="light"
+          >
+            Auto-hospedagem, grátis
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Base>

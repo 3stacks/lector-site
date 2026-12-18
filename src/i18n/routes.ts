@@ -24,6 +24,12 @@ export const LOCALES = {
   en: { label: "English", flag: "🇺🇸", htmlLang: "en", listed: true },
   // The Spanish text is a machine translation. heuwels/lector#595 owns its review.
   es: { label: "Español", flag: "🇪🇸", htmlLang: "es", listed: true },
+  // The text of the three locales below is a machine translation, with no review.
+  // Brazil has the most speakers of Portuguese, so `pt` holds Brazilian Portuguese.
+  pt: { label: "Português", flag: "🇧🇷", htmlLang: "pt-BR", listed: true },
+  // Simplified Chinese.
+  zh: { label: "简体中文", flag: "🇨🇳", htmlLang: "zh-Hans", listed: true },
+  ja: { label: "日本語", flag: "🇯🇵", htmlLang: "ja", listed: true },
 } as const satisfies Record<string, LocaleInfo>;
 
 export type Locale = keyof typeof LOCALES;
@@ -45,19 +51,19 @@ export const PREFIXED_LOCALES = LOCALE_CODES.filter((code) => code !== DEFAULT_L
  * comparison pages and the docs serve a reader of English, so they stay out.
  */
 export const LOCALISED_ROUTES: Record<string, Locale[]> = {
-  "/": ["es"],
-  "/pricing/": ["es"],
-  "/checkout/": ["es"],
-  "/methodology/": ["es"],
-  "/learn/": ["es"],
-  "/learn/how-to-learn-a-language-by-reading/": ["es"],
-  "/learn/what-is-comprehensible-input/": ["es"],
-  "/learn/what-is-sentence-mining/": ["es"],
-  "/learn/spaced-repetition-explained/": ["es"],
-  "/learn/frequency-based-vocabulary/": ["es"],
-  "/privacy/": ["es"],
-  "/terms/": ["es"],
-  "/refunds/": ["es"],
+  "/": ["es", "pt", "zh", "ja"],
+  "/pricing/": ["es", "pt", "zh", "ja"],
+  "/checkout/": ["es", "pt", "zh", "ja"],
+  "/methodology/": ["es", "pt", "zh", "ja"],
+  "/learn/": ["es", "pt", "zh", "ja"],
+  "/learn/how-to-learn-a-language-by-reading/": ["es", "pt", "zh", "ja"],
+  "/learn/what-is-comprehensible-input/": ["es", "pt", "zh", "ja"],
+  "/learn/what-is-sentence-mining/": ["es", "pt", "zh", "ja"],
+  "/learn/spaced-repetition-explained/": ["es", "pt", "zh", "ja"],
+  "/learn/frequency-based-vocabulary/": ["es", "pt", "zh", "ja"],
+  "/privacy/": ["es", "pt", "zh", "ja"],
+  "/terms/": ["es", "pt", "zh", "ja"],
+  "/refunds/": ["es", "pt", "zh", "ja"],
 };
 
 export function isLocale(value: string | undefined): value is Locale {

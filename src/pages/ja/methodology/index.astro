@@ -1,0 +1,302 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+//
+// Each Japanese paragraph is on one line. A line break between two Japanese
+// characters shows as a space in some browsers. Do not wrap these lines.
+import Base from "../../../layouts/Base.astro";
+import { localisePath, resolveLocale } from "../../../i18n";
+
+const locale = resolveLocale(Astro.currentLocale);
+---
+
+<Base
+  title="学習法 | Lector"
+  description="Lector のもとになっている言語学習法です。頻度に基づく語彙、センテンスマイニングを伴う多読、理解可能なインプットによるイマージョンで構成されます。"
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href={localisePath("/", locale)}>lector</a> / 学習法
+      </p>
+      <h1>学習法</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-layout">
+      <main class="docs-body">
+        <!-- Overview -->
+        <h2 id="overview">概要</h2>
+        <p>
+          Lector は、言語習得への 3 段階のアプローチを中心に作られています。各フェーズは前のフェーズの上に積み重なり、体系的な学習から自然なイマージョンへと少しずつ移っていきます。この方法は、Stephen Krashen の「理解可能なインプット」仮説と、大量の読書を通じて学ぶ Steve Kaufmann のアプローチを大いに参考にしています。
+        </p>
+
+        <p>3 つのフェーズは次のとおりです。</p>
+        <ol>
+          <li>
+            <strong>語彙の土台</strong> &mdash; 高頻度語のフラッシュカードで基礎を作る
+          </li>
+          <li>
+            <strong>多読とセンテンスマイニング</strong> &mdash; 本物のテキストに浸り、文脈から語彙を採集する
+          </li>
+          <li>
+            <strong>理解可能なインプットと会話</strong> &mdash; 聞く、話す、その言語の中で暮らすという完全なイマージョン
+          </li>
+        </ol>
+
+        <p>
+          1 つのフェーズを終えてから次のフェーズを始めるわけではありません。フェーズは重なり合います。ただし、時間とともに重点は体系的な反復練習から、形式のないイマージョンへと移ります。
+        </p>
+
+        <!-- Phase 1 -->
+        <h2 id="phase-1">フェーズ 1：語彙の土台</h2>
+        <p>
+          意味のあるものを読めるようになる前に、ある程度まとまった量の語彙が必要です。その土台を最も速く作る方法は、高頻度語のリストです。頻度順で上位 500 語がテキストの 80% をカバーする、とよく言われます。これは事実ですが、テキストの 80% を理解できるようになるという誤解を招きます。この 500 語は、英語の例でいえば「the」「it」「a」「with」「who」「why」のような語で、あらゆるテキストの骨格にあたります。しかし、テキストの本当の意味は残り 20% の結合組織にあり、この部分は題材によって<em>大きく</em>変わります。たとえば、Webb と Macalister は 2013 年の論文<a href="#sources" id="sources_1">[1]</a>で、母語話者向けの児童書で 98% のカバー率に達するには 10,000 語の語彙が必要になる場合があることを示しました。なお、この目立つ 98% という数字は、Hu と Nation の 2000 年の研究<a href="#sources" id="sources_2">[2]</a>から来ています。この研究は 98% を「補助なしの理解」、つまり単語を調べずに読むことの基準としました。Kremmel ら<a href="#sources" id="sources_3">[3]</a>はこの研究の結果を再現できませんでした。それでも一般化して言えば、辞書に頼らずにテキストを深く理解するには、既知の単語が 85% 以上必要でしょう。「大意をつかむ」ことはそれより低いハードルで、一般的な読書の大半にはそれで十分です。また、Lector のようなアプリは、調べる機能をテキストの中に組み込むことで、単語を調べる手間を減らします。
+        </p>
+
+        <p>
+          これは、やる気をそぐためではなく、期待をほどよく抑えるための話です。「x 語を 30 日で習得しました」という動画にだまされないでください。30 日で言語を習得した人はいません。ただ、日常のやり取りを乗り切るのに役立つフレーズをいくつか覚えた、ということはあるでしょう。母語話者レベルの理解は、ほとんどの人にとっておそらく一生をかけて追い求めるものです。しかし、1 年間しっかり学習すれば、十分に使いこなせるレベルには必ず到達できます。これは、あなたの意欲、母語との近さ、そして学ぶ過程を楽しめるかどうかによります。いずれにしても、最初の 1,000 語は絶好の出発点になります。
+        </p>
+
+        <p>
+          このフェーズは意図的で体系的なものです。目標は深い理解ではありません。すべての単語を外国語の雑音として見るのをやめ、見慣れた形として認識し始めるように脳を訓練しているだけです。
+        </p>
+
+        <h3 id="frequency-ordered-cloze">頻度順の穴埋め練習</h3>
+        <p>
+          Lector の穴埋め練習システムには、単語の頻度順に並んだ文のペアが付属しています。フラッシュカードで単語を単独で反復するのではなく、実際の文の文脈の中で単語を練習します。これには 2 つの利点があります。
+        </p>
+        <ul>
+          <li>
+            単語が単独で何を意味するかだけでなく、実際にどう使われるかを学べます
+          </li>
+          <li>
+            語彙に集中しながら、文法と文の構造を受動的に吸収できます。ドイツ語の格変化を丸暗記して頭がおかしくなる思いをしなくても、単語の使われ方の「感覚」がつかめてきます。
+          </li>
+        </ul>
+        <p>
+          間隔反復のスケジューラーは、文を習得するにつれて間隔を広げながら、その文を再び出題します。そのため、すでに知っている単語ではなく、まだ学習中の単語に時間を使えます。
+        </p>
+
+        <p>
+          穴埋めの文には、やさしいモードと難しいモードが組み込まれています。最初は選択式で始め、その後、復習のときに (やがては新しい文でも) 入力モードを試せます。
+        </p>
+
+        <p>
+          頻度順そのものはオープンデータに基づいています。対応する各言語のもとになっている頻度ベースの Anki デッキと単語リストは、<a href={localisePath("/reference-data/", locale)}>参考データのページ</a>で確認できます。
+        </p>
+
+        <h3 id="anki-integration">Anki 連携</h3>
+        <p>
+          すでに Anki でフラッシュカード学習をしている場合、Lector は<a
+            href="https://ankiweb.net/shared/info/2055492159"
+            target="_blank"
+            rel="noreferrer noopener"
+            >AnkiConnect</a
+          >を介して Anki Desktop に直接接続します。Lector から語彙カードを既存の Anki のワークフローに送れるので、すべてを 1 つの復習の流れにまとめられます。Anki 用の Lector アドオン (ベータ版) は逆方向にも同期します。Anki で評価したカードは Lector 側の単語の習熟度を更新し、送信済みの単語と穴埋めフレーズは重複せずにその場で更新されます。フラッシュカードは初めてですか？<a href={localisePath("/docs/anki/", locale)}>Anki をはじめる</a>で、ゼロから順に説明しています。
+        </p>
+        <p>
+          最初から有利に始めたいですか？<a href={localisePath("/reference-data/", locale)}>参考データのページ</a>から、頻度順に並んだ既製のスターターデッキを入手できます &mdash; アフリカーンス語には Lector 独自の 9,000+ 枚のデッキ (Core から Marginal までの 6 つのサブデッキ) が付属し、ほかの言語は厳選した無料のコミュニティ製デッキにリンクしています。どちらの場合も、最もよく使われる単語から先に練習します。
+        </p>
+
+        <h3 id="when-to-move-on">次に進むタイミング</h3>
+        <p>
+          フェーズ 2 に進む前に、センテンスバンクを終える必要はありません。簡単なテキストの大まかな流れを追える程度に単語を認識できるようになったら、読み始める準備はできています。穴埋め練習は読書と並行して続きます。この 2 つは互いを強化します。
+        </p>
+
+        <!-- Phase 2 -->
+        <h2 id="phase-2">フェーズ 2：多読とセンテンスマイニング</h2>
+        <p>
+          これがこの方法の核心であり、Lector が存在する理由です。Steve Kaufmann と彼のプラットフォーム LingQ が広めたこの考え方は単純です。<strong>言語は、その言語をたくさん読むことで身につきます</strong>。
+        </p>
+
+        <p>
+          母語話者は、文法規則を反復練習して自分の言語を身につけたわけではありません。それなら、なぜあなたがそうする必要があるのでしょうか。とはいえ、「赤ちゃんのように学びましょう」とお願いするつもりはありません。あなたはおそらく、すでにテキストを読んで解釈できる大人だからです。興味のある分野の、本当に読みたい実世界のテキストを読んでください。完璧な理解よりも、インプットの量のほうが重要です。自然なパターンに繰り返し触れることで、その言語に対する直感的な感覚を養っていきます。
+        </p>
+
+        <h3 id="how-reading-works">Lector での読書の仕組み</h3>
+        <p>
+          Lector は、多読をできるだけ手間なく行えるように設計されています。
+        </p>
+        <ul>
+          <li>
+            <strong>どの単語でもクリック</strong>すると、辞書の訳が表示されます。LLM による文脈を考慮した訳で補うこともできます。アプリを切り替える必要も、Google Translate にコピー＆ペーストする必要もありません。
+          </li>
+          <li>
+            <strong>単語の状態</strong>が、あなたの進み具合を視覚的に示します。新しい単語はハイライトされ、学習中の単語には印が付き、既知の単語は背景に溶け込みます。ページのうちどれだけをすでに知っているかが、ひと目でわかります。
+          </li>
+          <li>
+            <strong>(ほぼ) 何でも取り込めます</strong>。EPUB、ウェブ記事、貼り付けたテキストに対応しています。学習言語で書かれていれば、Lector で読めます。今後、YouTube 動画とポッドキャストへの対応に取り組む予定です。
+          </li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>Kaufmann の原則：</strong>読む「準備ができる」まで待たないでください。簡単なテキストから始め、最初はごく一部しか理解できないことを受け入れ、量をこなせば理解が深まると信じてください。すべてを理解できないという居心地の悪さこそが、学習です。
+          </p>
+        </div>
+
+        <h3 id="sentence-mining">センテンスマイニング</h3>
+        <p>
+          読んでいると、覚えておく価値のある単語やフレーズに文脈の中で出会います。あとで復習するために、読んだものから実際の文を集めることを「センテンスマイニング」と呼びます。
+        </p>
+        <p>Lector では、これが自然に行われます。</p>
+        <ol>
+          <li>
+            読んでいる途中で単語をクリックし、自分の語彙に保存します
+          </li>
+          <li>その単語は、見つけた文と一緒に保存されます</li>
+          <li>その文は、あとで練習できる穴埋めカードになります</li>
+        </ol>
+        <p>
+          これによって好循環が生まれます。読書が学習素材を生み出し、その文を学習することで読んだ内容が定着します。既製のフラッシュカードと違い、マイニングした文には個人的な文脈があります。その単語を<em>どこで</em>見たか、物語の中で何が起きていたか、意味がわかったときにどう感じたかを覚えています。この文脈が、記憶の定着を大幅に強くします。
+        </p>
+
+        <h3 id="what-to-read">何を読むか</h3>
+        <p>
+          面白いと思うものなら何でもかまいません。最良の読み物は、ページをめくり続けたくなるものです。とはいえ、実用的な出発点をいくつか挙げます。
+        </p>
+        <ul>
+          <li>
+            <strong>パブリックドメインの文学</strong> &mdash; Project Gutenberg には、多くの言語の無料の EPUB があります。古典の詩や短編小説は、一度に読み終えられる短さなので向いています。
+          </li>
+          <li>
+            <strong>ニュース記事</strong> &mdash; URL を Lector に貼り付けると、Lector が本文を抽出します。時事の話題からは、その文化に関わる語彙が得られます。
+          </li>
+          <li>
+            <strong>児童書とヤングアダルト向けの本</strong> &mdash; 語彙と文の構造は比較的やさしいですが、教科書の言葉ではなく本物の言葉です。
+          </li>
+          <li>
+            <strong>グレーデッドリーダー</strong> &mdash; 言語学習者向けに書かれたテキストで、主要な言語のほとんどで入手できます。
+          </li>
+        </ul>
+
+        <!-- Phase 3 -->
+        <h2 id="phase-3">フェーズ 3：理解可能なインプットと会話</h2>
+        <p>
+          読書は、深い受動語彙と文法の直感的な感覚を育てます。しかし、言語はページ上のテキストだけではありません。このフェーズでは、イマージョンを読書から、聞くことと話すことへと広げます。
+        </p>
+
+        <h3 id="comprehensible-input">理解可能なインプット</h3>
+        <p>
+          Stephen Krashen の中心的な洞察は、私たちはメッセージを理解するときに言語を習得する、というものです &mdash; つまり、インプットが現在のレベルをほんの少しだけ上回るときです。これが <em>i+1</em> 仮説です。現在のレベルが <em>i</em> なら、<em>i+1</em> のインプットを処理することで上達します<a href="#sources" id="sources_4">[4]</a>。
+        </p>
+        <p>
+          実際には、話されている内容の大部分を理解でき、かつ自分を少し引き伸ばしてくれるだけの未知の要素を含む音声や動画のコンテンツを探す、ということです。
+        </p>
+        <ul>
+          <li>中級の学習者向けのポッドキャスト</li>
+          <li>
+            学習言語の YouTube チャンネル (補助として字幕を付けて)
+          </li>
+          <li>
+            すでに見たことのあるテレビ番組や映画を、学習言語でもう一度見る
+          </li>
+          <li>Lector ですでに読んだテキストのオーディオブック版</li>
+        </ul>
+
+        <h3 id="conversation">会話</h3>
+        <p>
+          いずれは、言語を受け取るだけでなく、自分で産出する必要があります。会話は、受動的な知識が能動的な技能に変わる場です。前のフェーズでの多読とリスニングによって、引き出して使える語彙と文法パターンの大きな蓄えができます &mdash; 会話は、その蓄えをリアルタイムで取り出す方法を学ぶ場です。
+        </p>
+        <p>
+          大切なのは、ここを急がないことです。早すぎる (十分なインプットを得る前の) スピーキング練習は、挫折と、化石化した誤りにつながります。フェーズ 1 と 2 でしっかりした土台ができていれば、会話は頭の中で翻訳する作業というより、すでに知っている単語に手を伸ばす感覚に近くなります。
+        </p>
+
+        <!-- How the phases connect -->
+        <h2 id="how-it-fits">全体のつながり</h2>
+        <p>
+          3 つのフェーズは、厳密に順番どおりに進むものではありません。典型的な学習の 1 日は、たとえば次のようになります。
+        </p>
+        <ul>
+          <li>
+            センテンスバンクとマイニングした文から、期限が来た穴埋めカードを復習する (フェーズ 1 と 2)
+          </li>
+          <li>
+            Lector で本を 1 章読み、読みながら新しい単語を保存する (フェーズ 2)
+          </li>
+          <li>電車の中でポッドキャストを 1 話聞く (フェーズ 3)</li>
+          <li>言語パートナーと短い会話をする (フェーズ 3)</li>
+        </ul>
+        <p>
+          このバランスは時間とともに変わります。初期には、穴埋め練習と単語を調べることに多くの時間を使います。語彙が増えるにつれて、読書は速く、楽しくなり、自然と読む時間が増えて反復練習の時間が減ります。最終的には、ほとんどの時間を本物のイマージョン &mdash; 読む、聞く、話す &mdash; に使うようになります。そのとき Lector は、読書の相棒として、またまだ学習中の単語を調べて記録する場所として役立ちます。
+        </p>
+
+        <div class="callout">
+          <p>
+            <strong>目標は、言語をいつまでも勉強し続けることではありません。</strong>その言語そのものから学べる地点に到達することです &mdash; 本を読むこと、映画を見ること、会話をすることが、練習であり同時に楽しみでもある地点です。
+          </p>
+        </div>
+
+        <ol id="sources">
+          <li>
+            Webb, S., &amp; Macalister, J. (2013). Is text written for children
+            useful for L2 extensive reading?{" "}
+            <em>TESOL Quarterly, 47</em>(2), 300&ndash;322.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://doi.org/10.1002/tesq.70"
+              >https://doi.org/10.1002/tesq.70</a
+            >
+            - <a href="#sources_1" style="font-size: 80%">[戻る]</a>
+          </li>
+          <li>
+            Hu, M., &amp; Nation, P. (2000). Unknown vocabulary density and
+            reading comprehension.{" "}
+            <em>Reading in a Foreign Language, 13</em>(1), 403&ndash;430.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://nflrc.hawaii.edu/rfl/item/43"
+              >https://nflrc.hawaii.edu/rfl/item/43</a
+            >
+            - <a href="#sources_2" style="font-size: 80%">[戻る]</a>
+          </li>
+          <li>
+            Kremmel, B., Indrarathne, B., Kormos, J., &amp; Suzuki, S. (2023).
+            Unknown vocabulary density and reading comprehension: Replicating
+            Hu and Nation (2000).{" "}
+            <em>Language Learning, 73</em>(4), 1127&ndash;1163.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://doi.org/10.1111/lang.12622"
+              >https://doi.org/10.1111/lang.12622</a
+            >
+            - <a href="#sources_3" style="font-size: 80%">[戻る]</a>
+          </li>
+          <li>
+            Krashen, S. D. (1982).{" "}
+            <em>Principles and practice in second language acquisition</em>.
+            Pergamon Press.{" "}
+            <a
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://www.sdkrashen.com/content/books/principles_and_practice.pdf"
+              >sdkrashen.com (無料 PDF)</a
+            >
+            - <a href="#sources_4" style="font-size: 80%">[戻る]</a>
+          </li>
+        </ol>
+      </main>
+
+      <nav class="docs-toc">
+        <h4>このページの内容</h4>
+        <a href="#overview">概要</a>
+        <a href="#phase-1">フェーズ 1：語彙</a>
+        <a href="#frequency-ordered-cloze">穴埋め練習</a>
+        <a href="#anki-integration">Anki 連携</a>
+        <a href="#when-to-move-on">次に進むタイミング</a>
+        <a href="#phase-2">フェーズ 2：読書</a>
+        <a href="#how-reading-works">Lector での読書</a>
+        <a href="#sentence-mining">センテンスマイニング</a>
+        <a href="#what-to-read">何を読むか</a>
+        <a href="#phase-3">フェーズ 3：イマージョン</a>
+        <a href="#comprehensible-input">理解可能なインプット</a>
+        <a href="#conversation">会話</a>
+        <a href="#how-it-fits">全体のつながり</a>
+      </nav>
+    </div>
+  </div>
+</Base>

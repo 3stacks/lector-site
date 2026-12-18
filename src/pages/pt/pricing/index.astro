@@ -1,0 +1,452 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import Container from "../../../components/Container.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import Subheading from "../../../components/Subheading.astro";
+import Button from "../../../components/Button.astro";
+
+import {
+  CLOUD_CHECKOUT_URL, signupUrl,
+  CLOUD_PLUS_CHECKOUT_URL,
+  GITHUB,
+} from "../../../data/links";
+import { localisePath } from "../../../i18n";
+
+const locale = "pt";
+
+// Lector Cloud has no Free plan for a new account. The first month of a
+// monthly plan costs $1, and the app applies that price at checkout. Paid
+// links carry the selected plan through account creation into the app's
+// server-created Paddle checkout. Self-hosted remains free, open source, and
+// unlimited. The per-plan numbers
+// below mirror the API's DEFAULT_PLAN_LIMITS (api/src/lib/entitlements.ts) —
+// keep them in sync when the entitlements engine changes.
+const tiers = [
+  {
+    name: "Cloud",
+    price: "$5",
+    period: "/mês",
+    badge: "$1 no primeiro mês",
+    tagline:
+      "Nós hospedamos para você: sem Docker, sem configuração. Para quando você prefere só ler.",
+    features: [
+      "O leitor completo, prática de cloze, mineração de vocabulário e sincronização com o Anki",
+      "Totalmente gerenciado: nada para instalar",
+      "5.000 solicitações de IA gerenciadas por mês: tradução com um toque, tutor por chat e correção do diário",
+      "10.000 glosas de dicionário com IA por mês",
+      "300.000 caracteres por mês de vozes gerenciadas de alta qualidade",
+      "Importe podcasts: 5 horas de áudio transcritas por mês, com um player para ouvir acompanhando o texto e fazer shadowing",
+      "Espaço para 1.000 textos e 5.000 palavras de diário por mês",
+      "Backups e atualizações automáticos, e suporte por e-mail",
+    ],
+    note: "Seu primeiro mês custa $1. Ou pague $50/ano: dois meses grátis",
+    cta: { label: "Comece o Cloud por $1", href: signupUrl(CLOUD_CHECKOUT_URL, locale) },
+    featured: true,
+  },
+  {
+    name: "Cloud Plus",
+    price: "$12",
+    period: "/mês",
+    badge: "$1 no primeiro mês",
+    tagline: "Para quem lê muito e quer que a gente cuide de tudo.",
+    features: [
+      "Tudo o que o Cloud inclui",
+      "20.000 solicitações de IA gerenciadas e 50.000 glosas com IA por mês",
+      "1.500.000 caracteres por mês de vozes gerenciadas",
+      "15 horas de transcrição de podcasts por mês",
+      "Escrita no diário, biblioteca e tamanho de expressão ilimitados",
+      "Suporte prioritário",
+      "Acesso antecipado aos novos pacotes de idioma",
+    ],
+    note: "Seu primeiro mês custa $1. Ou pague $120/ano: dois meses grátis",
+    cta: { label: "Comece o Cloud Plus por $1", href: signupUrl(CLOUD_PLUS_CHECKOUT_URL, locale) },
+    featured: false,
+  },
+  {
+    name: "Auto-hospedado",
+    price: "$0",
+    period: "para sempre",
+    badge: "Gratuito e de código aberto",
+    tagline: "Execute você mesmo. Seu servidor, seus dados, sem conta.",
+    features: [
+      "Todos os recursos: leitor, cloze, mineração, diário, tutor",
+      "Tudo ilimitado, sem tetos",
+      "Seus dados nunca saem do seu hardware",
+      "Use suas próprias chaves de LLM ou execute um modelo totalmente local",
+      "Suporte da comunidade no GitHub e no Discord",
+    ],
+    cta: { label: "Ver o guia de instalação", href: localisePath("/docs/installation/", locale) },
+    featured: false,
+  },
+];
+
+// Full per-plan entitlements. A cell is `true` (included), `false` (not
+// included), or a string. Columns are Cloud · Cloud Plus · Self-hosted.
+type Cell = boolean | string;
+interface CompareRow {
+  label: string;
+  cloud: Cell;
+  plus: Cell;
+  self: Cell;
+}
+interface CompareGroup {
+  title: string;
+  rows: CompareRow[];
+}
+const planCols = ["Cloud", "Cloud Plus", "Auto-hospedado"];
+const comparison: CompareGroup[] = [
+  {
+    title: "Leitura e biblioteca",
+    rows: [
+      { label: "Textos que você pode importar", cloud: "1.000", plus: "Ilimitado", self: "Ilimitado" },
+      { label: "Coleções", cloud: "50", plus: "Ilimitado", self: "Ilimitado" },
+      { label: "Palavras por consulta de expressão", cloud: "9", plus: "Ilimitado", self: "Ilimitado" },
+    ],
+  },
+  {
+    title: "Tradução e dicionário",
+    rows: [
+      { label: "Dicionário no dispositivo", cloud: true, plus: true, self: true },
+      { label: "Tradução com um toque", cloud: "Incluído", plus: "Incluído", self: "Ilimitado" },
+      { label: "Glosas de dicionário com IA", cloud: "10.000 / mês", plus: "50.000 / mês", self: "Ilimitado" },
+    ],
+  },
+  {
+    title: "Recursos de IA: tutor por chat, correção do diário, tradução detalhada",
+    rows: [
+      { label: "Solicitações de IA gerenciadas", cloud: "5.000 / mês", plus: "20.000 / mês", self: "Ilimitado" },
+      { label: "Use sua própria chave de IA (opcional)", cloud: true, plus: true, self: true },
+    ],
+  },
+  {
+    title: "Voz",
+    rows: [
+      { label: "Vozes gratuitas do navegador", cloud: true, plus: true, self: true },
+      { label: "Vozes premium gerenciadas", cloud: "300.000 caracteres / mês", plus: "1.500.000 caracteres / mês", self: "Sua própria chave" },
+    ],
+  },
+  {
+    title: "Podcasts e escuta",
+    rows: [
+      { label: "Importação de transcrições do YouTube", cloud: true, plus: true, self: true },
+      { label: "Importação de podcasts com player para ouvir acompanhando o texto e fazer shadowing", cloud: true, plus: true, self: true },
+      { label: "Transcrição de áudio", cloud: "5 horas / mês", plus: "15 horas / mês", self: "Seu próprio Whisper" },
+      { label: "Armazenamento de áudio", cloud: "2 GB", plus: "10 GB", self: "Ilimitado" },
+    ],
+  },
+  {
+    title: "Escrita",
+    rows: [
+      { label: "Escrita no diário", cloud: "5.000 palavras / mês", plus: "Ilimitado", self: "Ilimitado" },
+    ],
+  },
+  {
+    title: "Vocabulário e dados",
+    rows: [
+      { label: "Vocabulário salvo e progresso", cloud: "Ilimitado", plus: "Ilimitado", self: "Ilimitado" },
+      { label: "Sincronização com o Anki", cloud: true, plus: true, self: true },
+      { label: "Exporte seus dados a qualquer momento", cloud: true, plus: true, self: true },
+    ],
+  },
+  {
+    title: "Operação na nuvem",
+    rows: [
+      { label: "Backups e atualizações automáticos", cloud: true, plus: true, self: "Você gerencia" },
+      { label: "Suporte", cloud: "E-mail", plus: "Prioritário", self: "Comunidade" },
+    ],
+  },
+];
+---
+
+<Base
+  title="Preços | Lector"
+  description="Experimente o Lector Cloud por $1 no primeiro mês, ou hospede você mesmo o aplicativo de código aberto gratuitamente."
+>
+  <PageHeader
+    title="Preços"
+    description="Experimente o Lector Cloud por $1 no seu primeiro mês, ou hospede você mesmo o aplicativo de código aberto gratuitamente, para sempre."
+  >
+    <Fragment slot="breadcrumb">
+      <a href={localisePath("/", locale)} class="hover:text-olive-950 dark:hover:text-white">lector</a> /
+      preços
+    </Fragment>
+  </PageHeader>
+
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="grid grid-cols-1 gap-2 md:grid-cols-3">
+        {
+          tiers.map((tier) => (
+            <div
+              class:list={[
+                "flex flex-col gap-6 rounded-2xl p-6 sm:p-8",
+                tier.featured
+                  ? "bg-olive-950 text-white dark:bg-white/10 dark:ring-1 dark:ring-white/10"
+                  : "bg-olive-950/2.5 dark:bg-white/5",
+              ]}
+            >
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h2
+                    class:list={[
+                      "font-display text-2xl/8 tracking-tight",
+                      tier.featured
+                        ? "text-white"
+                        : "text-olive-950 dark:text-white",
+                    ]}
+                  >
+                    {tier.name}
+                  </h2>
+                  {tier.badge && (
+                    <span
+                      class:list={[
+                        "inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium",
+                        tier.featured
+                          ? "bg-white/15 text-white"
+                          : "bg-olive-950/10 text-olive-700 dark:bg-white/10 dark:text-olive-300",
+                      ]}
+                    >
+                      {tier.badge}
+                    </span>
+                  )}
+                </div>
+
+                <p class="flex items-baseline gap-1">
+                  <span
+                    class:list={[
+                      "font-display text-4xl tracking-tight",
+                      tier.featured
+                        ? "text-white"
+                        : "text-olive-950 dark:text-white",
+                    ]}
+                  >
+                    {tier.price}
+                  </span>
+                  <span
+                    class:list={[
+                      "text-sm/7",
+                      tier.featured ? "text-olive-300" : "text-olive-500",
+                    ]}
+                  >
+                    {tier.period}
+                  </span>
+                </p>
+
+                <p
+                  class:list={[
+                    "text-sm/6 text-pretty",
+                    tier.featured
+                      ? "text-olive-200"
+                      : "text-olive-700 dark:text-olive-400",
+                  ]}
+                >
+                  {tier.tagline}
+                </p>
+
+                <ul class="mt-2 flex flex-col gap-3">
+                  {tier.features.map((f) => (
+                    <li class="flex gap-3">
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        class:list={[
+                          "mt-1 size-4 shrink-0",
+                          tier.featured
+                            ? "text-white"
+                            : "text-olive-950 dark:text-white",
+                        ]}
+                      >
+                        <path
+                          d="M13 4.5 6.5 11 3.5 8"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span
+                        class:list={[
+                          "text-sm/6",
+                          tier.featured
+                            ? "text-olive-100"
+                            : "text-olive-700 dark:text-olive-400",
+                        ]}
+                      >
+                        {f}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-auto flex flex-col gap-2">
+                {tier.note && (
+                  <p
+                    class:list={[
+                      "text-center text-xs",
+                      tier.featured ? "text-olive-400" : "text-olive-500",
+                    ]}
+                  >
+                    {tier.note}
+                  </p>
+                )}
+                {tier.cta.href ? (
+                  <Button
+                    href={tier.cta.href}
+                    size="lg"
+                    color={tier.featured ? "light" : "dark/light"}
+                    class="w-full"
+                  >
+                    {tier.cta.label}
+                  </Button>
+                ) : (
+                  <span class="inline-flex w-full cursor-default items-center justify-center rounded-full bg-olive-950/10 px-4 py-2 text-sm/7 font-medium text-olive-500 dark:bg-white/10 dark:text-olive-400">
+                    {tier.cta.label}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <Subheading>Compare os planos</Subheading>
+        <p class="max-w-3xl text-base/7 text-olive-700 dark:text-olive-400">
+          Todos os planos incluem o leitor completo, prática de cloze,
+          mineração de vocabulário e sincronização com o Anki. Os planos na
+          nuvem adicionam IA gerenciada e vozes premium, então não há nada para
+          configurar. A auto-hospedagem remove todos os tetos.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[48rem] border-collapse text-left">
+            <thead>
+              <tr class="border-b border-olive-950/15 dark:border-white/15">
+                <th
+                  scope="col"
+                  class="py-3 pr-4 text-sm font-medium text-olive-600 dark:text-olive-400"
+                >
+                  Recurso
+                </th>
+                {
+                  planCols.map((name) => (
+                    <th
+                      scope="col"
+                      class="px-4 py-3 text-center font-display text-lg/6 tracking-tight text-olive-950 dark:text-white"
+                    >
+                      {name}
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody>
+              {
+                comparison.map((group) => (
+                  <Fragment>
+                    <tr>
+                      <th
+                        scope="colgroup"
+                        colspan={4}
+                        class="pt-8 pb-2 text-xs font-semibold tracking-wide text-olive-500 uppercase dark:text-olive-400"
+                      >
+                        {group.title}
+                      </th>
+                    </tr>
+                    {group.rows.map((row) => (
+                      <tr class="border-t border-olive-950/10 dark:border-white/10">
+                        <th
+                          scope="row"
+                          class="py-3 pr-4 text-sm/6 font-normal text-olive-700 dark:text-olive-300"
+                        >
+                          {row.label}
+                        </th>
+                        {[row.cloud, row.plus, row.self].map((cell) => (
+                          <td class="px-4 py-3 text-center text-sm/6 text-olive-700 tabular-nums dark:text-olive-400">
+                            {cell === true ? (
+                              <Fragment>
+                                <svg
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                  aria-hidden="true"
+                                  class="mx-auto size-4 text-sage-600 dark:text-sage-400"
+                                >
+                                  <path
+                                    d="M13 4.5 6.5 11 3.5 8"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                  />
+                                </svg>
+                                <span class="sr-only">Incluído</span>
+                              </Fragment>
+                            ) : cell === false ? (
+                              <Fragment>
+                                <span
+                                  aria-hidden="true"
+                                  class="text-olive-300 dark:text-olive-600"
+                                >
+                                  &ndash;
+                                </span>
+                                <span class="sr-only">Não incluído</span>
+                              </Fragment>
+                            ) : (
+                              cell
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </Fragment>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="max-w-3xl text-sm/6 text-olive-600 dark:text-olive-500">
+          Nos planos pagos, a tradução com um toque, o tutor por chat e a
+          correção do diário usam uma mesma cota mensal de solicitações de IA
+          gerenciadas. As glosas de dicionário têm a sua própria cota. Os
+          limites são tetos generosos de uso justo: um estudante comum não
+          chega a eles.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col gap-3 rounded-xl border border-olive-950/10 p-6 text-sm/7 text-olive-700 sm:p-8 dark:border-white/10 dark:text-olive-400"
+      >
+        <p>
+          <span class="font-semibold text-olive-950 dark:text-white"
+            >A auto-hospedagem é gratuita e sempre será.</span
+          > Os planos na nuvem são para quem prefere não executar o Docker, e eles
+          financiam o desenvolvimento futuro. Seu primeiro mês de um plano mensal custa $1.
+          Depois, o plano é renovado pelo preço normal, e você pode cancelar a
+          qualquer momento. Se você hospeda o Lector e quer apoiar o projeto, acesse a <a
+            href={localisePath("/support/", locale)}>página de apoio</a
+          >.
+        </p>
+        <p>
+          Sem aprisionamento: exporte seus dados quando quiser. Prefere usar
+          suas próprias chaves de LLM em um plano na nuvem? Ative a opção de
+          usar sua própria chave: ela remove os tetos de uso pelo mesmo preço.
+        </p>
+        <p>
+          Tem dúvidas sobre um plano? <a
+            href={localisePath("/docs/", locale)}
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >Leia a documentação</a
+          > ou <a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >pergunte no GitHub</a
+          >.
+        </p>
+      </div>
+    </Container>
+  </section>
+</Base>

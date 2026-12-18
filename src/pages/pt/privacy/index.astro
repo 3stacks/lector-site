@@ -1,0 +1,316 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "pt";
+const SUPPORT = "support@lector.dev";
+
+// Revision history for this policy. Add a new entry at the TOP whenever the
+// policy changes what we collect, why we collect it, or who receives it. The
+// header and the "What changed" section both read from this list, so the
+// version number and the date stay correct on their own.
+// Keep this list in step with the list in src/pages/privacy/index.astro.
+interface Revision {
+  version: number;
+  date: string; // Human-readable, e.g. "8 de agosto de 2026".
+  isoDate: string; // For the <time datetime> attribute.
+  changes: string[];
+}
+
+const revisions: Revision[] = [
+  {
+    version: 5,
+    date: "30 de outubro de 2026",
+    isoDate: "2026-10-30",
+    changes: [
+      "O Umami, no nosso servidor, agora armazena a contagem de visitas.",
+      "O Plausible não recebe as visitas.",
+    ],
+  },
+  {
+    version: 4,
+    date: "22 de agosto de 2026",
+    isoDate: "2026-08-22",
+    changes: [
+      "Adicionamos uma seção sobre o download da imagem de contêiner. Agora a imagem pode ser baixada de registry.lector.dev, que conta os downloads para sabermos aproximadamente quantas instalações existem.",
+      "Explicamos o sal com rotação diária que fica no lugar de um endereço IP, e incluímos o link para o código que faz isso.",
+      "Indicamos o ghcr.io como a forma de baixar a imagem sem entrar na contagem.",
+    ],
+  },
+  {
+    version: 3,
+    date: "20 de agosto de 2026",
+    isoDate: "2026-08-20",
+    changes: [
+      "Adicionamos uma seção sobre o formulário de contato. Agora o site pede seu nome, seu endereço de e-mail e sua mensagem na página de contato.",
+      "Indicamos o Resend como o serviço que entrega os e-mails de contato.",
+      "Corrigimos o resumo. Agora dois formulários pedem um endereço de e-mail.",
+    ],
+  },
+  {
+    version: 2,
+    date: "8 de agosto de 2026",
+    isoDate: "2026-08-08",
+    changes: [
+      "Adicionamos uma seção sobre a lista de interesse por idiomas. Agora o site pede seu endereço de e-mail na página de dados de referência e no roteiro.",
+      "Corrigimos o resumo. Ele dizia que este site não coleta nenhum dado pessoal. A lista de interesse por idiomas tornou essa afirmação errada.",
+      "Indicamos o Cloudflare Turnstile como a verificação contra bots desse formulário.",
+    ],
+  },
+  {
+    version: 1,
+    date: "8 de julho de 2026",
+    isoDate: "2026-07-08",
+    changes: ["A primeira política publicada."],
+  },
+];
+
+const current = revisions[0];
+---
+
+<Base
+  title="Política de privacidade | Lector"
+  description="Quais dados o Lector coleta: quase nenhum. O aplicativo auto-hospedado mantém seus dados no seu próprio hardware, e este site usa análises que respeitam a privacidade."
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / privacidade</p>
+      <h1>Política de privacidade</h1>
+      <p class="post-meta">
+        Versão {current.version} · Última atualização: <time datetime={current.isoDate}
+          >{current.date}</time
+        > · <a href="#what-changed">O que mudou</a>
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          Esta tradução é informativa. Se houver alguma diferença, prevalece a <a href="/privacy/">versão em inglês</a>.
+        </p>
+      </div>
+
+      <p>
+        No Lector, a privacidade vem em primeiro lugar. O aplicativo
+        auto-hospedado mantém tudo no seu próprio hardware. Este site pede seu
+        endereço de e-mail em dois lugares. Aqui está o quadro completo.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Versão curta.</strong> Se você mesmo hospeda o Lector, não
+          vemos nada. Sua leitura, seu vocabulário e seu progresso nunca saem do
+          seu servidor. Este site usa análises que não definem nenhum cookie.
+        </p>
+        <p>
+          Dois formulários pedem seu endereço de e-mail. A lista de interesse
+          por idiomas envia um único aviso. O formulário de contato envia sua
+          mensagem para nós. Usamos essa mensagem para responder. O serviço na
+          nuvem armazenará apenas o que a conta precisa. A Paddle cuida dos
+          pagamentos.
+        </p>
+        <p>
+          Quando você baixa a imagem de contêiner do nosso endereço, o download
+          é contado. Não armazenamos nenhum endereço IP para isso, e você pode
+          baixar a imagem do ghcr.io para ficar fora da contagem.
+        </p>
+      </div>
+
+      <h2>O aplicativo auto-hospedado</h2>
+      <p>
+        Quando você executa o Lector no seu próprio hardware, <strong>não coletamos nada</strong>.
+        Seus livros, seu vocabulário, seu histórico de cloze, as entradas do seu
+        diário e suas configurações ficam em um arquivo SQLite no seu servidor.
+        Não temos acesso a ele, nem telemetria, nem contas. Os recursos de
+        tradução ou de IA que você ativar se comunicam diretamente do seu
+        servidor com o provedor que você configurar (a API do Claude ou um
+        modelo local) com as suas próprias chaves, e não por meio de nós.
+      </p>
+
+      <h2>O download da imagem de contêiner</h2>
+      <p>
+        O Lector é distribuído como uma imagem de contêiner. A instalação padrão
+        baixa a imagem de{" "}
+        <code>registry.lector.dev</code>, que é o nosso próprio endereço na
+        frente do registro do GitHub. Nós o mantemos por um único motivo: o
+        GitHub não publica estatísticas de downloads, então sem ele não temos
+        nenhuma ideia de quantas pessoas executam o Lector.
+      </p>
+      <p>
+        Quando você baixa a imagem, registramos a tag que você pediu, a versão
+        da imagem à qual ela correspondeu, seu cliente de contêineres (Docker,
+        Podman e assim por diante), seu código de país e o local da Cloudflare
+        que atendeu você.{" "}
+        <strong>Não armazenamos seu endereço IP</strong>, nem nesses registros
+        nem em nenhum outro lugar. Nossos logs de diagnóstico capturam erros
+        para que possamos corrigi-los. Eles não registram quem fez o download.
+        A Cloudflare cuida da conexão em si, como faz para o restante deste
+        site.
+      </p>
+      <p>
+        Para contar instalações em vez de downloads, precisamos distinguir dois
+        downloads sem saber de quem veio nenhum dos dois. Por isso, seu endereço
+        e seu cliente passam juntos por um hash com um sal aleatório que
+        descartamos todos os dias, a mesma abordagem que o{" "}
+        <a href="https://plausible.io/data-policy" target="_blank" rel="noopener noreferrer">Plausible</a>
+        {" "}usa para este site. O sal é excluído depois de 48 horas. Quando ele
+        deixa de existir, ninguém consegue rastrear os hashes que ele produziu
+        até um endereço, nem mesmo nós, e a mesma pessoa não pode ser
+        reconhecida de um dia para o outro. O código que faz isso é público:
+        veja{" "}
+        <a
+          href="https://github.com/heuwels/lector-site/blob/master/workers/registry/src/index.ts"
+          target="_blank"
+          rel="noopener noreferrer">as funções <code>dailySalt</code> e <code>pullerId</code></a
+        >.
+      </p>
+      <p>
+        Os números que obtemos com isso são aproximados de propósito: uma
+        contagem de downloads, uma contagem de clientes distintos que baixaram
+        a imagem por dia e uma divisão por versão e por país. Nada sobre o seu
+        servidor, os seus livros ou a sua leitura está envolvido. Isso nunca
+        sai do seu hardware.
+      </p>
+      <div class="callout">
+        <p>
+          <strong>Se você prefere não ser contado.</strong> Baixe a mesma imagem
+          diretamente do GitHub. É a imagem idêntica, e a solicitação nunca
+          passa por nós:
+        </p>
+        <p><code>docker pull ghcr.io/heuwels/lector:latest</code></p>
+        <p>
+          É uma substituição direta: altere a linha da imagem no seu{" "}
+          <a href={localisePath("/docs/self-hosting/", locale)}>docker-compose.yml</a> e
+          nada mais muda na instalação.
+        </p>
+      </div>
+
+      <h2>Este site</h2>
+      <p>
+        Este site conta as visitas com o Umami em um servidor que nós mantemos.
+        A contagem mostra as páginas, os sites que enviam visitantes e o país.
+        A ferramenta não define nenhum cookie. Ela não armazena nenhum nome e
+        nenhum e-mail. Ela não segue você em outros sites. Este site não exibe
+        anúncios.
+      </p>
+
+      <h2>A lista de interesse por idiomas</h2>
+      <p>
+        A página de <a href={localisePath("/reference-data/", locale)}>dados de referência</a> e o{" "}
+        <a href={localisePath("/roadmap/", locale)}>roteiro</a> têm um mesmo formulário.
+        Ele pergunta qual idioma você quer e onde podemos falar com você.
+        Armazenamos seu endereço de e-mail, o idioma, sua observação opcional,
+        seu código de país e a string de agente do usuário do seu navegador.
+        Não armazenamos seu endereço IP.
+      </p>
+      <p>
+        Esse endereço tem uma única finalidade. Enviaremos um e-mail a você uma
+        vez, no dia em que o idioma que você pediu estiver pronto. Não é um
+        boletim informativo, e nunca vendemos o endereço nem o repassamos a
+        outra empresa. As contagens de pessoas por idioma aparecem em público
+        nessas páginas. Os endereços individuais nunca aparecem.
+      </p>
+      <p>
+        Para sair da lista, envie um e-mail para <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>
+        {" "}e nós removemos você. O formulário usa o{" "}
+        <a href="https://www.cloudflare.com/products/turnstile/" target="_blank" rel="noopener noreferrer">Cloudflare Turnstile</a>
+        {" "}para bloquear bots. O Turnstile não define nenhum cookie que rastreie
+        você, e ele não cria um perfil seu entre sites.
+      </p>
+
+      <h2>O formulário de contato</h2>
+      <p>
+        A <a href={localisePath("/contact/", locale)}>página de contato</a> tem um formulário.
+        O formulário pede seu nome, seu endereço de e-mail, um assunto e sua
+        mensagem.
+      </p>
+      <p>
+        Enviamos essa mensagem para {SUPPORT}. O{" "}
+        <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a>
+        {" "}entrega o e-mail. Não mantemos uma cópia neste site. O Resend
+        mantém o e-mail como parte da entrega. Usamos seu endereço apenas para
+        responder. A mensagem que recebemos também inclui seu código de país e
+        a string de agente do usuário do seu navegador.
+      </p>
+      <p>
+        Para bloquear bots, o formulário usa o Cloudflare Turnstile. O Turnstile
+        não define nenhum cookie que rastreie você, e ele não cria um perfil seu
+        entre sites.
+      </p>
+
+      <h2>O serviço na nuvem</h2>
+      <p>
+        O serviço gerenciado na nuvem ainda não está disponível. Quando for
+        lançado, ele coletará apenas o que é necessário para prestá-lo:
+      </p>
+      <ul>
+        <li>
+          <strong>Conta.</strong> Seu endereço de e-mail e seus dados de
+          autenticação, para que você possa entrar e para que possamos falar
+          com você sobre a sua conta.
+        </li>
+        <li>
+          <strong>Cobrança.</strong> Os pagamentos são processados pela{" "}
+          <a href="https://www.paddle.com/" target="_blank" rel="noopener noreferrer">Paddle</a>,
+          nosso comerciante registrado (merchant of record). A Paddle trata os
+          seus dados de pagamento de acordo com{" "}
+          <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">a própria política de privacidade dela</a>.
+          {" "}<strong>Nunca vemos nem armazenamos o número do seu cartão</strong>.
+          Recebemos apenas o status da sua assinatura e o seu plano.
+        </li>
+        <li>
+          <strong>Seu conteúdo.</strong> O texto que você importa ou traduz é
+          armazenado para prestar o serviço e pode ser enviado a um provedor de
+          tradução (por exemplo, a API do Claude) para devolver resultados. Se
+          você ativar o uso da sua própria chave (bring-your-own-key), esse
+          processamento usa as suas chaves. Não usamos seu conteúdo para
+          treinar modelos e não o vendemos.
+        </li>
+      </ul>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode solicitar o acesso aos seus dados, a exportação deles ou a
+        exclusão deles a qualquer momento. Se você cancelar, seus dados são
+        retidos para que você possa exportá-los ou renovar, e são excluídos
+        mediante solicitação. Dependendo de onde você mora, você pode ter
+        direitos adicionais nos termos de leis como o RGPD (GDPR) ou os
+        Australian Privacy Principles (os princípios de privacidade da
+        Austrália). Nós os respeitaremos.
+      </p>
+
+      <h2>Contato</h2>
+      <p>
+        Tem dúvidas ou solicitações sobre privacidade? Envie um e-mail para{" "}
+        <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>. Você também pode usar a{" "}
+        <a href={localisePath("/contact/", locale)}>página de contato</a>. O Lector é operado por Luke Boyle.
+      </p>
+
+      <h2 id="what-changed">O que mudou</h2>
+      <p>
+        Todas as versões desta política aparecem abaixo, com a mais recente no
+        topo. Atualizamos esta página quando a política muda. Não enviamos
+        e-mail a você sobre uma alteração, porque não mantemos nenhuma lista de
+        e-mails geral.
+      </p>
+      {
+        revisions.map((revision) => (
+          <>
+            <h3>
+              Versão {revision.version} —{" "}
+              <time datetime={revision.isoDate}>{revision.date}</time>
+            </h3>
+            <ul>
+              {revision.changes.map((change) => (
+                <li>{change}</li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+    </div>
+  </div>
+</Base>

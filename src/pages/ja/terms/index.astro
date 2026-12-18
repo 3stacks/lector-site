@@ -1,0 +1,106 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "ja";
+const SUPPORT = "support@lector.dev";
+const LICENSE = "https://github.com/heuwels/lector/blob/master/LICENSE";
+---
+
+<Base
+  title="利用規約 | Lector"
+  description="Lector のソフトウェア、このウェブサイト、およびマネージドのクラウドサービスに適用される規約です。"
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / 利用規約</p>
+      <h1>利用規約</h1>
+      <p class="post-meta">最終更新日: 2026年8月20日</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          この翻訳は参考のためのものです。相違がある場合は、<a href="/terms/">英語版</a>が優先されます。
+        </p>
+      </div>
+
+      <p>
+        Lector は 2 つのものです。あなたが自分で動かせるオープンソースのソフトウェアと、それをあなたの代わりに動かすマネージドのクラウドサービス (近日提供予定) です。この規約は、その両方と、このウェブサイトを対象とします。Lector を使うことにより、あなたはこの規約に同意します。
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>要約。</strong> セルフホストのソフトウェアは無料のオープンソースであり、保証なしで現状のまま提供されます。クラウドサービスは、利用可能になったときには、Paddle を通じて販売される有料のサブスクリプションです。あなたのデータはあなたのものであり続け、あなたはいつでも解約できます。{" "}
+          <a href={localisePath("/refunds/", locale)}>返金ポリシー</a>と{" "}
+          <a href={localisePath("/privacy/", locale)}>プライバシーポリシー</a>をご覧ください。
+        </p>
+      </div>
+
+      <h2>1. セルフホストのソフトウェア</h2>
+      <p>
+        Lector は、GNU Affero General Public License v3.0 (AGPL-3.0-only) のもとでライセンスされます。ソフトウェアを使用、変更、再配布するあなたの権利は、そのライセンスに従います。ライセンスの全文は{" "}
+        <a href={LICENSE} target="_blank" rel="noopener noreferrer">こちら</a>でお読みください。
+      </p>
+      <p>
+        ソフトウェアは、<strong>「現状のまま」で、いかなる種類の保証もなく</strong>提供されます。明示か黙示かを問いません。これには、商品性、特定目的への適合性、および非侵害の保証が含まれますが、これらに限りません。セルフホストをする場合、あなたは、あなた自身のデプロイ、あなたのデータとバックアップ、およびあなたが接続する第三者のサービスや API キー (とその費用) について責任を負います。法律が認める最大限の範囲で、作者は、ソフトウェアまたはその使用から生じるいかなる請求、損害、その他の責任についても責任を負いません。
+      </p>
+
+      <h2>2. このウェブサイト</h2>
+      <p>
+        このサイトは、Lector についての情報のために提供されます。私たちは、その内容をいつでも変更または更新することがあります。第三者のサイト (GitHub、AnkiWeb、Discord など) へのリンクは、便宜のために提供されます。私たちは、それらの内容について責任を負いません。
+      </p>
+
+      <h2>3. クラウドサービス</h2>
+      <p>
+        マネージドのクラウドサービスは、まだ利用できません。開始したときには、上記の規約に加えて、以下が適用されます。
+      </p>
+      <ul>
+        <li>
+          <strong>請求。</strong> サブスクリプションは、Paddle.com Market Ltd が販売し、処理します。Paddle.com Market Ltd は、あなたの購入の販売事業者 (merchant of record) として行動します。Paddle 自身の{" "}
+          <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">購入者規約</a>
+          {" "}も、その取引に適用されます。返金と解約は、私たちの{" "}
+          <a href={localisePath("/refunds/", locale)}>返金ポリシー</a>が対象とします。
+        </li>
+        <li>
+          <strong>あなたのデータ。</strong> あなたがインポート、作成、または翻訳するコンテンツは、あなたのものであり続けます。あなたは、あなたのためにサービスを運用するのに必要な限定的な権利だけを、私たちに与えます。それは、あなたのデータを保存すること、および結果を返すために翻訳プロバイダーを通じてテキストを処理することです。私たちは、あなたのデータを販売しません。
+        </li>
+        <li>
+          <strong>許容される利用。</strong> 法律に違反する、他者の権利を侵害する、インフラを濫用する、またはアクセスを再販するために、サービスを使わないでください。あなたが権利を持たない素材をアップロードしないでください。私たちは、そうしたことを行うアカウントを停止または終了することがあります。著作権者は、私たちの{" "}
+          <a href={localisePath("/complaints/", locale)}>苦情ページ</a>から、侵害する素材を報告し、削除請求を提出できます。
+        </li>
+        <li>
+          <strong>コミュニティライブラリ。</strong> あなたがコレクションをコミュニティカタログに提出した場合、あなたは、そのインスタンスにサインインしているすべてのユーザーに、固定されたテキストを各自のライブラリにコピーするライセンスを与えます。Lector は、いつでも項目を削除することがあります。
+        </li>
+        <li>
+          <strong>可用性。</strong> 私たちは、信頼できるサービスを目指しますが、中断のない稼働を保証しません。機能とプランは、合理的な通知のうえで変更されることがあります。
+        </li>
+      </ul>
+
+      <h2>4. 責任の制限</h2>
+      <p>
+        法律が認める最大限の範囲で、Lector とその作者は、あなたによるソフトウェア、このウェブサイト、またはクラウドサービスの使用から生じる、間接損害、付随的損害、もしくは結果的損害、またはデータもしくは利益のいかなる損失についても、責任を負いません。この規約のいかなる定めも、適用される法律のもとで排除できない責任を排除しません。これには、オーストラリア消費者法 (Australian Consumer Law) に基づくあなたの権利が含まれます。
+      </p>
+
+      <h2>5. この規約の変更</h2>
+      <p>
+        私たちは、プロジェクトとクラウドサービスの発展に応じて、この規約を更新することがあります。重要な変更は、上の「最終更新日」の日付に反映されます。変更の後に使用を続けることは、あなたが更新された規約を受け入れることを意味します。
+      </p>
+
+      <h2>6. お問い合わせ</h2>
+      <p>
+        この規約について質問がありますか？{" "}
+        <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a> にメールを送るか、{" "}
+        <a href="https://github.com/heuwels/lector" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {" "}または <a href="https://discord.gg/XBEnx2ZWd5" target="_blank" rel="noopener noreferrer">Discord</a> でご連絡ください。{" "}
+        <a href={localisePath("/contact/", locale)}>お問い合わせページ</a>を使うこともできます。
+      </p>
+      <p class="muted" style="font-size: 0.85rem; color: var(--text-muted);">
+        Lector は Luke Boyle が運営しています。この規約は、オーストラリアの法律に準拠します。
+      </p>
+    </div>
+  </div>
+</Base>

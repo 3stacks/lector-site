@@ -1,0 +1,102 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import Container from "../../../components/Container.astro";
+import Eyebrow from "../../../components/Eyebrow.astro";
+import Heading from "../../../components/Heading.astro";
+import Text from "../../../components/Text.astro";
+import ActionLink from "../../../components/ActionLink.astro";
+import { getLearnArticles } from "../../../i18n/content";
+import { localisePath, resolveLocale } from "../../../i18n";
+import { breadcrumbSchema } from "../../../lib/schema";
+
+const locale = resolveLocale(Astro.currentLocale);
+const hrefOf = (slug: string) => localisePath(`/learn/${slug}/`, locale);
+// Each article keeps its English slug. `data` is the translation when the
+// locale has one, and the English article when it does not.
+const entries = (await getLearnArticles(locale)).map(({ slug, entry }) => ({
+  id: slug,
+  data: entry.data,
+}));
+const pillar = entries.find((e) => e.data.kind === "pillar")!;
+const clusterArticles = entries.filter((e) => e.data.kind === "cluster");
+
+const schema = [
+  breadcrumbSchema([
+    { name: "Lector", url: localisePath("/", locale) },
+    { name: "学ぶ", url: localisePath("/learn/", locale) },
+  ]),
+];
+---
+
+<Base
+  title="読んで言語を学ぶ方法：ガイド | Lector"
+  description="読んで言語を学ぶためのガイドと解説です。理解可能なインプット、センテンスマイニング、間隔反復、頻度に基づく語彙を扱います。"
+  schema={schema}
+>
+  <section class="pt-14 pb-12 sm:pt-20">
+    <Container class="flex flex-col items-center gap-6 text-center">
+      <Eyebrow>学ぶ</Eyebrow>
+      <Heading class="max-w-3xl text-5xl/[1.05] sm:text-7xl/[1.05]">
+        <span class="italic">読んで</span>学ぶ。
+      </Heading>
+      <Text size="lg" class="max-w-2xl text-pretty">
+        Lector のもとになっている考え方を解説します。まず全体のガイドを読んでから、理解可能なインプット、センテンスマイニング、間隔反復、頻度の高い語から始める語彙という各部分を詳しく見てください。
+      </Text>
+    </Container>
+  </section>
+
+  <section class="pb-16">
+    <Container class="flex flex-col gap-2">
+      <a
+        href={hrefOf(pillar.id)}
+        class="group flex flex-col gap-3 rounded-2xl bg-olive-950 p-8 text-white transition-colors hover:bg-olive-800 dark:bg-white/10 dark:hover:bg-white/15 dark:ring-1 dark:ring-white/10"
+      >
+        <span class="inline-flex w-fit rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white">
+          まずはここから
+        </span>
+        <h2 class="font-display text-3xl/9 text-white sm:text-4xl/12">
+          {pillar.data.title}
+        </h2>
+        <p class="max-w-2xl text-base/7 text-olive-200">{pillar.data.blurb}</p>
+        <span class="mt-1 inline-flex items-center gap-1 text-sm/7 font-medium text-white">
+          ガイドを読む
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            class="size-4 transition-transform group-hover:translate-x-0.5"
+          >
+            <path
+              d="M6.5 3.5 11 8l-4.5 4.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </a>
+
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {
+          clusterArticles.map((a) => (
+            <a
+              href={hrefOf(a.id)}
+              class="group flex flex-col gap-2 rounded-2xl bg-olive-950/2.5 p-6 transition-colors hover:bg-olive-950/5 dark:bg-white/5 dark:hover:bg-white/10"
+            >
+              <h3 class="font-display text-2xl/8 text-olive-950 dark:text-white">
+                {a.data.title}
+              </h3>
+              <p class="text-sm/7 text-olive-700 dark:text-olive-400">
+                {a.data.blurb}
+              </p>
+              <ActionLink href={hrefOf(a.id)} class="mt-1">
+                読む
+              </ActionLink>
+            </a>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+</Base>

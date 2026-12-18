@@ -1,0 +1,71 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "zh";
+const SUPPORT = "support@lector.dev";
+---
+
+<Base
+  title="退款政策 | Lector"
+  description="云端套餐享有 14 天退款保证，可随时取消；如果你在计费周期中途改用免费的自托管版本，可获得全额退款。"
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / 退款</p>
+      <h1>退款政策</h1>
+      <p class="post-meta">最后更新：2026年7月8日</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          本译文仅供参考。如有差异，以<a href="/refunds/">英文版本</a>为准。
+        </p>
+      </div>
+
+      <p>
+        本政策适用于托管的云端套餐。Lector 的自托管版本是免费且开源的：无需付款，也就无款可退。
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>简短版本。</strong>你的首次付款享有 14 天退款保证，你可以随时取消；如果你在计费周期中途决定改用免费的自托管版本，我们会退还该周期的剩余部分。我们不会介意。
+        </p>
+      </div>
+
+      <h2>14 天退款保证</h2>
+      <p>
+        如果你对云端套餐不满意，请在首次付款后的 <strong>14 天</strong>内给我们发邮件，我们会全额退款，不问任何理由。
+      </p>
+
+      <h2>随时取消</h2>
+      <p>
+        你可以随时取消。取消后，今后不再计费，并且你可以继续使用到已付费周期结束。除下列情况外，我们通常不退还当前计费周期中未使用的部分。
+      </p>
+
+      <h2>改用自托管</h2>
+      <p>
+        Lector 可以自托管，而且免费，我们绝不希望订阅把你困住。<strong>如果你在周期中途取消订阅以改用自托管版本，请给我们发邮件，我们会退还你当前周期中未使用的剩余部分。</strong>我们也很乐意为你指明<a href={localisePath("/docs/installation/", locale)}>安装文档</a>。
+      </p>
+
+      <h2>年度套餐</h2>
+      <p>
+        提前取消了年度套餐？应你的要求，我们会退还你订阅期内剩余的未使用的完整月份。
+      </p>
+
+      <h2>退款如何处理</h2>
+      <p>
+        付款和退款由 <a href="https://www.paddle.com/" target="_blank" rel="noopener noreferrer">Paddle</a> 处理，Paddle 是我们的记录商户（merchant of record）。获批的退款会通过 Paddle 退回你原来的付款方式，通常需要几个工作日才会显示。本政策不影响你享有的任何法定权利，例如《澳大利亚消费者法》（Australian Consumer Law）规定的消费者保障，或欧盟的撤回权。
+      </p>
+
+      <h2>申请退款</h2>
+      <p>
+        请用你账户上的邮箱地址发邮件至 <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>，或使用 Paddle 收据上的客户门户链接。你也可以使用<a href={localisePath("/contact/", locale)}>联系页面</a>。Lector 由 Luke Boyle 运营。
+      </p>
+    </div>
+  </div>
+</Base>

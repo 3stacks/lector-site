@@ -1,0 +1,628 @@
+---
+// The Japanese page for /. It is a translation of ../index.astro. Keep the two
+// files in step: a change to the English page needs the same change here.
+//
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+//
+// Japanese has no spaces between words. A line break inside a paragraph of the
+// template becomes a space in the page, so each paragraph stays on one line.
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+import Eyebrow from "../../components/Eyebrow.astro";
+import Heading from "../../components/Heading.astro";
+import Subheading from "../../components/Subheading.astro";
+import Text from "../../components/Text.astro";
+import Button from "../../components/Button.astro";
+import ActionLink from "../../components/ActionLink.astro";
+import Faqs from "../../components/Faqs.astro";
+import Screenshot from "../../components/Screenshot.astro";
+import { getLanguages } from "../../data/languages";
+import LanguageNotify from "../../components/LanguageNotify.astro";
+import { getLanguageGuides } from "../../data/languageGuides";
+import { localisePath, resolveLocale } from "../../i18n";
+import { GITHUB, CLOUD_CHECKOUT_URL, signupUrl, DISCORD } from "../../data/links";
+import { softwareApplicationSchema, faqPageSchema } from "../../lib/schema";
+import readerImg from "../../../public/images/reader.png";
+import youtubeImg from "../../../public/images/youtube-transcript-reader.png";
+import clozeImg from "../../../public/images/cloze.png";
+import ankiImg from "../../../public/images/anki.png";
+import chatImg from "../../../public/images/chat.png";
+import libraryImg from "../../../public/images/library-groups.png";
+
+// The data files have a locale dimension. English text fills each gap.
+const locale = resolveLocale(Astro.currentLocale);
+
+// An internal link goes to the Japanese route when Japanese serves that route.
+const link = (href: string): string => localisePath(href, locale);
+
+// Feature "moments" — each pairs a real screenshot with a capability. Rendered
+// as alternating rows; screenshots live in /public/images.
+const moments = [
+  {
+    eyebrow: "読む",
+    title: "どんな本もレッスンに変えます。",
+    body: "Lectorは、EPUBファイル、貼り付けた記事、URLのページを取り込みます。すべての単語を、どれだけ知っているかに応じて色分けします。状態は「新出」「学習中」「既知」の3つです。どの単語でも、クリックすると端末上ですぐに翻訳が出ます。まれな単語は、大規模言語モデル（LLM）が翻訳します。",
+    img: readerImg,
+    alt: "小説を表示したLectorのリーダー。単語の状態の色分けとクリック翻訳があります",
+  },
+  {
+    eyebrow: "聞く",
+    title: "動画や音声に合わせて読めます。",
+    body: "YouTubeのURLを貼り付けて、字幕トラックを選びます。Lectorは文字起こしを取り込み、各行はタイムスタンプを保ちます。行をクリックすると、プレーヤーがその時点に移動します。Lectorが動画をダウンロードしたりホストしたりすることはありません。ポッドキャストのエピソードをアップロードすることもできます。Whisperモデルが文字起こしをして、音声の再生に合わせて現在の文がハイライトされます。",
+    img: youtubeImg,
+    alt: "LectorのYouTube文字起こし。埋め込みプレーヤーとタイムスタンプ付きの行があります",
+  },
+  {
+    eyebrow: "練習する",
+    title: "大事な単語から先に練習します。",
+    body: "LectorにはTatoebaの例文ペアが数千組入っています。Lectorはそれを頻度順に並べるので、最もよく出会う単語から学べます。練習の方法は、選択式の問題か、答えの入力です。間隔反復のシステムが、忘れる直前にそれぞれの文をもう一度出します。",
+    img: clozeImg,
+    alt: "穴埋め練習。選択肢と習熟度の記録があります",
+  },
+  {
+    eyebrow: "覚える",
+    title: "語彙をマイニング。Ankiと同期。",
+    body: "読みながら単語を保存します。Lectorは単語を語彙データベースに追加し、「既知」と「学習中」の状態を記録します。マイニングした単語とフレーズは、BasicカードまたはClozeカードとしてAnkiに送れます。Lectorのアドオンは、復習の結果も同期して戻します。このアドオンはベータ版です。Ankiでカードを評価すると、Lectorがその単語の習熟度を更新します。",
+    img: ankiImg,
+    alt: "Ankiへのエクスポートのダイアログ。BasicとClozeのカードタイプがあります",
+  },
+  {
+    eyebrow: "理解する",
+    title: "質問にはチューター、作文には添削。",
+    body: "内蔵のチューターに、文法の質問をふつうの言葉でできます。学習言語で日記を書きましょう。チューターは、説明付きの訂正を文中に示します。それぞれの訂正の前と後の文も表示します。チューターはClaude APIでもローカルモデルでも動きます。",
+    img: chatImg,
+    alt: "文法について会話しているチューターのチャット",
+  },
+  {
+    eyebrow: "整理する",
+    title: "いつも片付いているライブラリ。",
+    body: "コレクションを、自分の考え方に合わせてグループにまとめます。コレクションをドラッグすると、順番を変えられます。新しい本は、グループに直接ドロップできます。Lectorは各コレクションの読書の進捗を記録するので、今どこにいるかがいつも分かります。",
+    img: libraryImg,
+    alt: "折りたためるグループに整理されたライブラリ。ドラッグでの並べ替えと読書の進捗があります",
+  },
+];
+
+// The remaining capabilities, kept as a compact list so nothing's lost.
+const extras = [
+  [
+    "音声読み上げ",
+    "LectorはGoogle Cloudを使って、単語と文を正しく発音できます。この機能は任意です。",
+  ],
+  [
+    "ウェブと貼り付けからの取り込み",
+    "LectorはReadabilityを使って、どのURLからでも記事を読み込みます。テキストを直接貼り付けることもできます。",
+  ],
+  [
+    "オフライン優先の保存",
+    "Lectorは、サーバーではSQLiteに、ブラウザではIndexedDBにデータを保存します。クラウドのアカウントも同期も必要ありません。",
+  ],
+  [
+    "統計ダッシュボード",
+    "ダッシュボードには、語彙の伸び、連続読書日数、活動のヒートマップ、穴埋めの習熟度が表示されます。ヨーロッパ言語共通参照枠（CEFR）の尺度で流暢さも評価します。",
+  ],
+  [
+    "AI翻訳と、オフラインの予備",
+    "翻訳が必要なとき、LectorはClaudeまたはローカルのLLMを呼び出します。どちらも使えない場合は、言語パックの端末内辞書を使います。",
+  ],
+  [
+    "どの言語でも",
+    "リーダーはどの言語でも使えます。言語パックは、穴埋め問題集と辞書を追加します。",
+  ],
+];
+
+const languages = getLanguages(locale);
+const languageGuides = getLanguageGuides(locale);
+
+const completeLanguages = languages
+  .filter((language) => language.status === "complete")
+  .map((language) => {
+    const hasGuide = Boolean(languageGuides[language.slug]);
+    return {
+      ...language,
+      href: hasGuide
+        ? link(`/languages/${language.slug}/`)
+        : link(`/reference-data/${language.slug}/`),
+      action: hasGuide ? `${language.name}を学ぶ` : "参照データを見る",
+    };
+  });
+
+const roadmapLanguages = languages.filter(
+  (language) => language.status === "coming-soon",
+);
+
+// Options for the interest form under the roadmap grid. `endonym` leads.
+const notifyOptions = roadmapLanguages.map((language) => ({
+  slug: language.slug,
+  name: `${language.endonym} (${language.name})`,
+}));
+
+const faqs = [
+  {
+    question: "本当に無料ですか？",
+    answer:
+      "自分でホストする場合、Lectorは無料でオープンソースです。自分のマシンにデプロイしてください。認証は任意です。サブスクリプションはなく、機能制限もありません。ローカルモデルを動かさない場合、費用は自分で使うLLM APIの利用料だけです。サーバーを動かしたくない場合は、私たちがLector Cloudでホストします。最初の月は$1で、その後のプランは$5/月からです。比較すると、LingQは約$15/月、Clozemaster Proは約$13/月です。",
+  },
+  {
+    question: "セルフホストとLector Cloud。自分にはどちらが合いますか？",
+    answer:
+      "Dockerコンテナを動かせるなら、Lectorを自分でホストしてください。費用はかからず、データは自分のハードウェアから出ません。LLMのキーは自分のものを使います。読むことに集中して、サーバーはほかの人に任せたいなら、Lector Cloudが$5/月からそれを引き受けます。バックアップとアップデートも私たちが行います。2つの間はいつでも移れます。データはいつもあなたのものなので、好きなときにエクスポートしてください。",
+  },
+  {
+    question: "データはどこにありますか？",
+    answer:
+      "答えは、Lectorをどう動かすかによって変わります。自分でホストする場合、すべてのデータは自分のハードウェアのDockerボリュームに残ります。バックアップは、ファイルを1つコピーするだけです。サードパーティのデータベースも、アナリティクスも、テレメトリもありません。稼働中のセルフホストのインストール数を私たちが数えられるように、オプトインして信号を送ることもできます。Lector Cloudでは、データをAWS（us-east-1）でホストします。データはいつでもエクスポートでき、いつもあなたのものです。",
+  },
+  {
+    question: "APIキーやGPUは必要ですか？",
+    answer: `いいえ。リーダー、穴埋め練習、語彙の記録は、すべて内蔵の辞書を使ってオフラインで動きます。ネットワークを使う機能は、AI翻訳、チューター、作文の添削の3つだけです。この3つは、ローカルモデルにも、OpenAI互換のどのAPIにも向けられます。Ollama、Llama、Gemmaはどれも動きます。接続がまったく要らない構成については、<a href='${link("/use-cases/offline/")}'>オフラインと遠隔地での利用</a>を読んでください。`,
+  },
+  {
+    question: "Lectorはどの言語に対応していますか？",
+    answer: `リーダーはどの言語でも使えます。言語パックは、頻度順の穴埋め問題集と端末内辞書を追加します。現在のパックが対応している言語は、${completeLanguages
+      .map((l) => l.endonym)
+      .join(
+        "、",
+      )}です。パックは今後も増やしていきます。新しい言語ペアを追加するには、簡単なプルリクエストを送ってください。`,
+  },
+  {
+    question: "サポートを受けるにはどうすればよいですか？",
+    answer: `<a href='${link("/contact/")}'>お問い合わせページ</a>を開いてください。メッセージを送ってください。support@lector.devにメールを送ることもできます。Discordサーバーも利用できます。`,
+  },
+  {
+    question: "LingQ、Clozemaster、Ankiとはどう違いますか？",
+    answer: `Lectorは、LingQとClozemasterの両方の役割を1か所で果たします。既知の単語は、別々のサービスに分散させずに、すべて1つの語彙データベースに保存します。Ankiのカードは、これまでどおりあなたのものです。Lectorには、クリック翻訳付きのLingQ式の読書、Clozemaster式の頻度順の穴埋め、Ankiとの双方向同期、LLMチューター、作文の日記があります。自分のサーバーで1つのアプリを動かし、データは自分のものです。詳しい比較はこちらです。<a href='${link("/vs/lingq/")}'>LectorとLingQの比較</a>、<a href='${link("/vs/clozemaster/")}'>LectorとClozemasterの比較</a>、<a href='${link("/vs/lute/")}'>LectorとLuteの比較</a>、<a href='${link("/vs/linguacafe/")}'>LectorとLinguaCafeの比較</a>、<a href='${link("/vs/freelingo/")}'>LectorとFreeLingoの比較</a>。`,
+  },
+];
+
+// src/lib/schema.ts holds the English text of this schema. The Japanese page
+// replaces each text field and keeps all other fields.
+const englishApplicationSchema = softwareApplicationSchema();
+const applicationSchema = {
+  ...englishApplicationSchema,
+  softwareRequirements: "ウェブブラウザ。セルフホストにはDocker。",
+  description:
+    "語学学習のためのリーダーです。LingQ式の読書、Clozemaster式の穴埋め練習、AnkiConnectとの連携があります。Lector Cloudを使うことも、セルフホストすることもできます。本もデータもあなたのものです。",
+  applicationSubCategory: "語学学習",
+  featureList: [
+    "EPUB、記事、YouTubeの字幕、ポッドキャストをクリック翻訳で読書",
+    "間隔反復を使った頻度順の穴埋め練習",
+    "AnkiConnectまたはLector Syncアドオンによる、Ankiとの双方向同期",
+    "ホスト上のSQLiteデータベース",
+    "端末内辞書と、任意のClaude APIまたはローカルLLM",
+    "Docker Composeでセルフホスト、またはLector Cloudを$5/月から",
+  ],
+  offers: {
+    ...englishApplicationSchema.offers,
+    description: "セルフホストは無料。Lector Cloudは$5/月から。",
+  },
+};
+
+const lcpImage = await getImage({
+  src: readerImg,
+  width: 640,
+  format: "avif",
+  quality: 70,
+});
+---
+
+<Base
+  title="Lector | 語学学習者のためのセルフホスト型リーダー"
+  description="語学学習者のためのセルフホスト型リーダーです。LingQ式の読書、Clozemaster式の穴埋め練習、AnkiConnectとの連携があります。本もデータもあなたのものです。"
+  schema={[applicationSchema, faqPageSchema(faqs)]}
+  lcpImage={lcpImage.src}
+>
+  <!-- Hero -->
+  <section class="pt-14 pb-20 sm:pt-20">
+    <Container class="flex flex-col items-center gap-6 text-center">
+      <Eyebrow>オープンソース &middot; セルフホストまたはLector Cloud</Eyebrow>
+      <Heading class="max-w-4xl text-5xl/[1.05] sm:text-7xl/[1.05]">
+        読むことで、<span class="italic">新しい言語</span>を身につけましょう。
+      </Heading>
+      <Text size="lg" class="max-w-2xl text-pretty">
+        Lectorは語学学習のためのリーダーです。LingQやClozemasterの代わりになります。Lector Cloudを使うか、自分のハードウェアで動かしてください。本、記事、動画、ポッドキャストを取り込みます。どの単語でも、クリックすると翻訳できます。読みながら語彙をマイニングします。頻度順の穴埋めで練習します。Ankiに送ります。
+      </Text>
+      <div class="mt-2 flex flex-col items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <Button href={signupUrl(CLOUD_CHECKOUT_URL, locale)} size="lg">Lector Cloudを$1で試す</Button>
+          <Button href={link("/docs/installation/")} variant="soft" size="lg">
+            無料でセルフホスト
+          </Button>
+        </div>
+      </div>
+    </Container>
+
+    <Container class="mt-14">
+      <div
+        class="mx-auto max-w-5xl rounded-2xl bg-olive-950/2.5 p-2 ring-1 ring-olive-950/5 dark:bg-white/5 dark:ring-white/10"
+      >
+        <Screenshot
+          src={readerImg}
+          alt="Lectorのリーダー画面。クリック翻訳と単語の状態の色分けがあります"
+          eager
+          sizes="(min-width: 1024px) 64rem, calc(100vw - 3rem)"
+          widths={[640, 960, 1280]}
+        />
+      </div>
+    </Container>
+  </section>
+
+  <!-- Feature moments -->
+  <section class="py-12">
+    <Container class="flex flex-col gap-6">
+      {
+        moments.map((m, i) => (
+          <div class="grid grid-cols-1 items-center gap-8 rounded-2xl bg-olive-950/2.5 p-6 sm:p-10 lg:grid-cols-2 lg:gap-14 dark:bg-white/5">
+            <div
+              class:list={["flex flex-col gap-4", i % 2 === 1 && "lg:order-2"]}
+            >
+              <Eyebrow>{m.eyebrow}</Eyebrow>
+              <Subheading class="text-3xl/9 sm:text-4xl/12">
+                {m.title}
+              </Subheading>
+              <Text class="text-pretty">{m.body}</Text>
+            </div>
+            <div class:list={[i % 2 === 1 && "lg:order-1"]}>
+              <Screenshot
+                src={m.img}
+                alt={m.alt}
+                sizes="(min-width: 1024px) 32rem, calc(100vw - 4rem)"
+                widths={[640, 960, 1280]}
+              />
+            </div>
+          </div>
+        ))
+      }
+    </Container>
+  </section>
+
+  <!-- Everything else -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>ほかにも含まれるもの</Eyebrow>
+        <Subheading>ほかの機能も、散らからずに全部。</Subheading>
+      </div>
+      <div
+        class="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {
+          extras.map(([title, body]) => (
+            <div class="flex flex-col gap-2 border-t border-olive-950/10 pt-4 dark:border-white/10">
+              <h3 class="text-base/7 font-semibold text-olive-950 dark:text-white">
+                {title}
+              </h3>
+              <p class="text-sm/7 text-olive-700 dark:text-olive-400">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- Languages -->
+  <section id="languages" class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>言語パック</Eyebrow>
+        <Subheading>すぐに読める言語。</Subheading>
+        <Text class="text-pretty">
+          各言語パックには、頻度順の穴埋め問題集と端末内辞書が入っています。どのパックも同じ深さです。
+        </Text>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          completeLanguages.map((lang) => (
+            <a
+              href={lang.href}
+              class="group flex flex-col gap-3 rounded-xl bg-olive-950/2.5 p-6 transition-colors hover:bg-olive-950/5 dark:bg-white/5 dark:hover:bg-white/10"
+            >
+              <span class="text-3xl">{lang.flag}</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-2xl/7 text-olive-950 dark:text-white">
+                  {lang.name}
+                </h3>
+                <p class="text-sm/6 text-olive-600 dark:text-olive-400">
+                  {lang.endonym}
+                </p>
+              </div>
+              <span class="mt-auto inline-flex items-center gap-1 text-sm/7 font-medium text-olive-950 group-hover:text-sage-700 dark:text-white dark:group-hover:text-sage-300">
+                {lang.action}
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  class="size-4 transition-transform group-hover:translate-x-0.5"
+                >
+                  <path
+                    d="M6.5 3.5 11 8l-4.5 4.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <Subheading>ロードマップにある言語。</Subheading>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          roadmapLanguages.map((lang) => (
+            <div class="flex flex-col gap-3 rounded-xl bg-olive-950/2.5 p-6 dark:bg-white/5">
+              <span class="text-3xl opacity-60">{lang.flag}</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-2xl/7 text-olive-950 dark:text-white">
+                  {lang.name}
+                </h3>
+                <p class="text-sm/6 text-olive-600 dark:text-olive-400">
+                  {lang.endonym}
+                </p>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+                <button
+                  type="button"
+                  class="text-sm/7 font-medium text-olive-950 underline underline-offset-4 hover:text-sage-700 dark:text-white dark:hover:text-sage-300"
+                  data-notify-language={lang.slug}
+                >
+                  通知を受け取る
+                </button>
+                {/* Filled by LanguageNotify only above the public threshold. */}
+                <span
+                  class="text-sm/7 text-olive-600 dark:text-olive-400"
+                  data-language-count={lang.slug}
+                  hidden
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <LanguageNotify
+        options={notifyOptions}
+        heading="次はどの言語がほしいですか？"
+        blurb="言語を選んでください。その言語の準備ができた日に、1回だけメールを送ります。ニュースレターは送りません。"
+      >
+        <p class="max-w-lg text-sm/6 text-olive-600 dark:text-olive-500">
+          新しい言語の追加は簡単です。自分でパックを作るには、<a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >GitHubリポジトリ</a
+          >を開いてください。
+        </p>
+      </LanguageNotify>
+    </Container>
+  </section>
+
+  <!-- Two ways to run it -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>2つの動かし方</Eyebrow>
+        <Subheading>オープンソース。あなたのやり方で。</Subheading>
+        <Text class="text-pretty">
+          どちらの場合も、同じアプリが使えます。無料で自分でホストするか、私たちに任せてください。
+        </Text>
+      </div>
+      <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
+        <div
+          class="flex flex-col gap-4 rounded-2xl bg-olive-950/2.5 p-8 dark:bg-white/5"
+        >
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-2xl/8 text-olive-950 dark:text-white">
+              セルフホスト
+            </h3>
+            <span
+              class="inline-flex rounded-full bg-sage-600/15 px-2.5 py-0.5 text-xs font-medium text-sage-700 dark:text-sage-300"
+            >
+              無料
+            </span>
+          </div>
+          <Text class="flex-1 text-pretty">
+            Dockerイメージを自分のハードウェアで動かします。データが自分のサーバーから出ることはありません。LLMのキーは自分のものを使うか、ローカルモデルを動かします。Lectorはずっと無料です。
+          </Text>
+          <ActionLink href={link("/docs/installation/")}
+            >セットアップのドキュメントを読む</ActionLink
+          >
+        </div>
+
+        <div
+          class="flex flex-col gap-4 rounded-2xl bg-olive-950 p-8 text-white dark:bg-white/10 dark:ring-1 dark:ring-white/10"
+        >
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-2xl/8 text-white">Lector Cloud</h3>
+            <span
+              class="inline-flex rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white"
+            >
+              ベータ &middot; $5/月から
+            </span>
+          </div>
+          <p class="flex-1 text-pretty text-base/7 text-olive-200">
+            ホスト、バックアップ、アップデートは私たちが行います。Dockerもセットアップも必要ありません。最初の月は$1です。サーバーを動かしたくない場合は、Lector Cloudを選んでください。
+          </p>
+          <a
+            href={signupUrl(CLOUD_CHECKOUT_URL, locale)}
+            class="group inline-flex items-center gap-2 text-sm/7 font-medium text-white"
+          >
+            Lector Cloudを$1で試す
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              class="size-4 transition-transform group-hover:translate-x-0.5"
+            >
+              <path
+                d="M6.5 3.5 11 8l-4.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Why self-host -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>セルフホストする理由</Eyebrow>
+        <Subheading
+          >コースが、あなた自身の進捗をあなたに貸し出すべきではありません。</Subheading
+        >
+      </div>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          [
+            [
+              "自分のデータ、自分のサーバー",
+              "読書の履歴、語彙、進捗は、自分のハードウェアにあるSQLiteファイルに入っています。サードパーティもテレメトリもありません。",
+            ],
+            [
+              "サブスクリプションなし",
+              "Lectorを一度デプロイします。あとはずっと学べます。月額料金も、プレミアムプランも、機能制限もありません。",
+            ],
+            [
+              "オフラインで動く",
+              "読書、穴埋め、語彙は、すべて接続なしで動きます。インターネットが必要なのはAI機能だけです。",
+            ],
+            [
+              "簡単なバックアップ",
+              "データは、1つのDockerボリュームにある1つのSQLiteファイルです。rsyncやborgでコピーするか、USBドライブにコピーしてください。",
+            ],
+          ].map(([title, body]) => (
+            <div class="flex flex-col gap-2 rounded-xl bg-olive-950/2.5 p-6 dark:bg-white/5">
+              <h3 class="text-base/7 font-semibold text-olive-950 dark:text-white">
+                {title}
+              </h3>
+              <p class="text-sm/7 text-olive-700 dark:text-olive-400">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- Quick install -->
+  <section id="install" class="py-16">
+    <Container class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="flex flex-col gap-6">
+        <Eyebrow>はじめる</Eyebrow>
+        <Subheading>約1分で準備できます。</Subheading>
+        <Text class="text-pretty">
+          Lectorに必要なのは、Dockerコンテナ1つとボリューム1つです。次の内容を<code
+            class="rounded bg-olive-950/10 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/10"
+            >docker-compose.yml</code
+          >ファイルにコピーします。そのあと、コンテナを起動します。
+        </Text>
+        <div class="flex flex-wrap gap-3">
+          <Button href={link("/docs/installation/")} size="lg"
+            >ドキュメントを読む</Button
+          >
+          <ActionLink href={link("/docs/configuration/")}
+            >設定と環境変数</ActionLink
+          >
+        </div>
+      </div>
+      <div
+        class="overflow-x-auto rounded-2xl bg-olive-950 p-6 font-mono text-sm/6 text-olive-100 ring-1 ring-black/10 dark:bg-black/40"
+      >
+        <pre><code><span class="text-olive-400"># Lector用のディレクトリを作る</span>
+mkdir lector && cd lector
+
+<span class="text-olive-400"># docker-compose.ymlを作る</span>
+cat &lt;&lt;EOF &gt; docker-compose.yml
+services:
+  lector:
+    image: ghcr.io/heuwels/lector:latest
+    container_name: lector
+    restart: unless-stopped
+    ports:
+      - "3400:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+EOF
+
+<span class="text-olive-400"># 起動する</span>
+docker compose up -d</code></pre>
+      </div>
+    </Container>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16">
+    <Container class="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
+      <div class="flex max-w-md flex-col gap-4">
+        <Eyebrow>質問</Eyebrow>
+        <Subheading>知っておくと役に立つこと。</Subheading>
+        <Text class="text-pretty">
+          まだ気になることがありますか？<a
+            href={link("/docs/")}
+            class="font-medium underline underline-offset-4">ドキュメント</a
+          >には、インストール、リバースプロキシ、AnkiConnect、すべての環境変数の説明があります。
+        </Text>
+      </div>
+      <Faqs items={faqs} />
+    </Container>
+  </section>
+
+  <!-- Community -->
+  <section class="py-16">
+    <Container>
+      <div
+        class="flex flex-col items-center gap-6 rounded-2xl bg-olive-950/2.5 px-6 py-12 text-center dark:bg-white/5"
+      >
+        <Eyebrow>参加する</Eyebrow>
+        <Subheading class="max-w-2xl"
+          >ほかの読者と一緒に学びましょう。</Subheading
+        >
+        <Text class="max-w-xl text-pretty">
+          私たちのDiscordサーバーに参加してください。そこでは、教材を共有したり、進捗を比べたり、新しい言語をリクエストしたり、次に何を作ってほしいかを私たちに伝えたりできます。
+        </Text>
+        <Button href={DISCORD} variant="soft" target="_blank" rel="noopener">
+          Discordサーバーに参加する
+        </Button>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16">
+    <Container>
+      <div
+        class="flex flex-col items-center gap-8 rounded-3xl bg-olive-950 px-6 py-16 text-center dark:bg-white/5 dark:ring-1 dark:ring-white/10"
+      >
+        <Heading
+          color="light"
+          class="max-w-3xl text-4xl/[1.1] sm:text-6xl/[1.1]"
+        >
+          今日から、<span class="italic">学習言語</span>で読み始めましょう。
+        </Heading>
+        <p class="max-w-xl text-pretty text-lg/8 text-olive-300">
+          オープンソースのアプリを無料で自分でホストするか、最初の月を$1でLector Cloudを試してください。
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <Button href={signupUrl(CLOUD_CHECKOUT_URL, locale)} size="lg" color="light"
+            >Lector Cloudを$1で試す</Button
+          >
+          <Button
+            href={link("/docs/installation/")}
+            variant="plain"
+            size="lg"
+            color="light"
+          >
+            無料でセルフホスト
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Base>

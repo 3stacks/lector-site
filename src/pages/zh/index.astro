@@ -1,0 +1,629 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+//
+// The Simplified Chinese page for /. It is a translation of ../index.astro.
+// Keep the two files in step: a change to the English page needs the same
+// change here.
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+import Eyebrow from "../../components/Eyebrow.astro";
+import Heading from "../../components/Heading.astro";
+import Subheading from "../../components/Subheading.astro";
+import Text from "../../components/Text.astro";
+import Button from "../../components/Button.astro";
+import ActionLink from "../../components/ActionLink.astro";
+import Faqs from "../../components/Faqs.astro";
+import Screenshot from "../../components/Screenshot.astro";
+import { getLanguages } from "../../data/languages";
+import LanguageNotify from "../../components/LanguageNotify.astro";
+import { getLanguageGuides } from "../../data/languageGuides";
+import { localisePath, resolveLocale } from "../../i18n";
+import { GITHUB, CLOUD_CHECKOUT_URL, signupUrl, DISCORD } from "../../data/links";
+import { softwareApplicationSchema, faqPageSchema } from "../../lib/schema";
+import readerImg from "../../../public/images/reader.png";
+import youtubeImg from "../../../public/images/youtube-transcript-reader.png";
+import clozeImg from "../../../public/images/cloze.png";
+import ankiImg from "../../../public/images/anki.png";
+import chatImg from "../../../public/images/chat.png";
+import libraryImg from "../../../public/images/library-groups.png";
+
+// The data files have a locale dimension. English text fills each gap.
+const locale = resolveLocale(Astro.currentLocale);
+
+// An internal link goes to the Chinese route when Chinese serves that route.
+const link = (href: string): string => localisePath(href, locale);
+
+// Feature "moments" — each pairs a real screenshot with a capability. Rendered
+// as alternating rows; screenshots live in /public/images.
+const moments = [
+  {
+    eyebrow: "阅读",
+    title: "把任何一本书变成一堂课。",
+    body: "Lector 可以导入 EPUB 文件、你粘贴的文章，或某个 URL 的网页。它按你对每个词的熟悉程度给词上色：生词、学习中或已知。点击任意一个词，就能在你的设备上即时得到翻译。对于罕见词，由大语言模型（LLM）来翻译。",
+    img: readerImg,
+    alt: "Lector 阅读器中的一本小说，带有按颜色区分的单词状态和点击翻译",
+  },
+  {
+    eyebrow: "听",
+    title: "一边看视频、听音频，一边阅读。",
+    body: "粘贴一个 YouTube URL，然后选择一条字幕轨。Lector 会导入文字稿，每一行都保留时间戳。点击某一行，播放器就跳到那个时刻。Lector 从不下载或托管视频。你也可以上传一集播客。Whisper 模型会把它转写成文字，音频播放时，当前的句子会高亮显示。",
+    img: youtubeImg,
+    alt: "Lector 中的 YouTube 文字稿，带有嵌入的播放器和带时间戳的行",
+  },
+  {
+    eyebrow: "练习",
+    title: "先练习最重要的词。",
+    body: "Lector 内含数千组 Tatoeba 句对。它按词频给句对排序，所以你先学到最常遇到的词。你可以做选择题，也可以自己输入答案。间隔重复系统会在你快要忘记某个句子之前，把它再次交给你。",
+    img: clozeImg,
+    alt: "带有选择题选项和掌握度跟踪的填空练习",
+  },
+  {
+    eyebrow: "记忆",
+    title: "挖掘词汇。与 Anki 同步。",
+    body: "阅读时随手保存单词。Lector 会把它们加入你的词汇数据库，并记录“已知”和“学习中”两种状态。把挖掘到的单词和短语作为 Basic 或 Cloze 卡片发送到 Anki。Lector 插件还会把复习记录同步回来。该插件处于 beta 阶段。当你在 Anki 中给一张卡片评分时，Lector 会更新那个词的掌握度。",
+    img: ankiImg,
+    alt: "导出到 Anki 的对话框，带有 Basic 和 Cloze 两种卡片类型",
+  },
+  {
+    eyebrow: "理解",
+    title: "一位解答你问题的导师，一位批改你写作的编辑。",
+    body: "用平常的话向内置导师提出你的语法问题。用你的目标语言写日记。导师会在文中给出修改，并附上解释。它还会显示每处修改之前和之后的文本。导师可以使用 Claude API，也可以使用本地模型。",
+    img: chatImg,
+    alt: "导师聊天界面中的一段语法对话",
+  },
+  {
+    eyebrow: "整理",
+    title: "一座始终整洁的书库。",
+    body: "按你自己的思路给合集分组。拖动一个合集就能调整它的顺序。把新书直接拖进某个分组。Lector 会记录每个合集的阅读进度，所以你总是知道自己读到了哪里。",
+    img: libraryImg,
+    alt: "按可折叠分组整理的书库，带有拖动排序和阅读进度",
+  },
+];
+
+// The remaining capabilities, kept as a compact list so nothing's lost.
+const extras = [
+  [
+    "文字转语音",
+    "Lector 可以使用 Google Cloud 来正确朗读单词和句子。此功能是可选的。",
+  ],
+  [
+    "网页导入和粘贴导入",
+    "Lector 使用 Readability 读取任意 URL 的文章。你也可以直接粘贴文本。",
+  ],
+  [
+    "离线优先的存储",
+    "Lector 把数据存储在服务器上的 SQLite 和浏览器中的 IndexedDB 里。它不需要云账户，也不需要同步。",
+  ],
+  [
+    "统计面板",
+    "面板会显示你的词汇增长、连续阅读天数、活动热力图和填空掌握度。它还会按欧洲语言共同参考框架（CEFR）的等级评定你的流利程度。",
+  ],
+  [
+    "AI 翻译，并有离线后备",
+    "当你需要翻译时，Lector 会调用 Claude 或本地 LLM。如果两者都不可用，它会使用语言包中的设备端词典。",
+  ],
+  [
+    "任何语言",
+    "阅读器适用于任何语言。语言包会添加一个填空题库和一部词典。",
+  ],
+];
+
+const languages = getLanguages(locale);
+const languageGuides = getLanguageGuides(locale);
+
+const completeLanguages = languages
+  .filter((language) => language.status === "complete")
+  .map((language) => {
+    const hasGuide = Boolean(languageGuides[language.slug]);
+    return {
+      ...language,
+      href: hasGuide
+        ? link(`/languages/${language.slug}/`)
+        : link(`/reference-data/${language.slug}/`),
+      action: hasGuide ? `学习${language.name}` : "查看参考数据",
+    };
+  });
+
+const roadmapLanguages = languages.filter(
+  (language) => language.status === "coming-soon",
+);
+
+// Options for the interest form under the roadmap grid. `endonym` leads.
+const notifyOptions = roadmapLanguages.map((language) => ({
+  slug: language.slug,
+  name: `${language.endonym}（${language.name}）`,
+}));
+
+const faqs = [
+  {
+    question: "真的免费吗？",
+    answer:
+      "如果你自己托管，Lector 是免费且开源的。把它部署在你自己的机器上，身份验证是可选的。没有订阅，也没有任何功能限制。如果你不运行本地模型，你唯一的花费就是你自己使用 LLM API 的费用。如果你不想运行服务器，我们会在 Lector Cloud 上为你托管。第一个月的费用是 $1，之后的套餐从 $5/月起。作为比较，LingQ 的费用约为 $15/月，Clozemaster Pro 约为 $13/月。",
+  },
+  {
+    question: "自托管还是 Lector Cloud？哪个适合我？",
+    answer:
+      "如果你会运行 Docker 容器，就自己托管 Lector。它不花一分钱，你的数据永远不会离开你的硬件，你使用自己的 LLM 密钥。如果你只想阅读，把服务器交给别人处理，Lector Cloud 可以做到，$5/月起。我们还负责备份和更新。你可以随时在两者之间切换。你随时可以导出你的数据，因为数据始终归你所有。",
+  },
+  {
+    question: "我的数据存放在哪里？",
+    answer:
+      "答案取决于你如何运行 Lector。如果你自己托管，你的所有数据都留在你的硬件上的一个 Docker 卷里，备份只需复制一个文件。没有第三方数据库，没有分析，也没有遥测。为了让我们统计活跃的自托管安装数量，你可以选择加入并向我们发送一个信号。在 Lector Cloud 上，我们把你的数据托管在 AWS（us-east-1）。你可以随时导出数据，数据始终归你所有。",
+  },
+  {
+    question: "我需要 API 密钥或 GPU 吗？",
+    answer: `不需要。阅读器、填空练习和词汇跟踪都可以依靠内置词典离线工作。只有三项功能使用网络：AI 翻译、导师和写作批改。你可以把这三项功能指向本地模型，或任何兼容 OpenAI 的 API。Ollama、Llama 和 Gemma 都可以使用。如果你需要一套完全不用联网的配置，请阅读<a href='${link("/use-cases/offline/")}'>离线和偏远地区使用</a>。`,
+  },
+  {
+    question: "Lector 支持哪些语言？",
+    answer: `阅读器适用于任何语言。语言包会添加一个按词频排序的填空题库和一部设备端词典。语言包目前涵盖 ${completeLanguages
+      .map((l) => l.endonym)
+      .join(
+        "、",
+      )}。我们会逐步添加更多语言包。要添加一个新的语言对，请提交一个简单的 pull request。`,
+  },
+  {
+    question: "我怎样获得帮助？",
+    answer: `打开<a href='${link("/contact/")}'>联系页面</a>。发送一条消息。你也可以发邮件到 support@lector.dev。Discord 服务器是另一个选择。`,
+  },
+  {
+    question: "它与 LingQ、Clozemaster 或 Anki 有什么不同？",
+    answer: `Lector 在一个地方完成 LingQ 和 Clozemaster 两者的工作。它把你所有的已知词保存在一个词汇数据库里，而不是分散在不同的服务中。你在 Anki 中的卡片仍然归你所有。Lector 为你提供 LingQ 式的阅读和点击翻译、Clozemaster 式的词频填空、与 Anki 的双向同步、LLM 导师和写作日记。你在自己的服务器上运行一个应用，数据归你所有。查看完整的比较：<a href='${link("/vs/lingq/")}'>Lector 与 LingQ</a>、<a href='${link("/vs/clozemaster/")}'>Lector 与 Clozemaster</a>、<a href='${link("/vs/lute/")}'>Lector 与 Lute</a>、<a href='${link("/vs/linguacafe/")}'>Lector 与 LinguaCafe</a>，以及 <a href='${link("/vs/freelingo/")}'>Lector 与 FreeLingo</a>。`,
+  },
+];
+
+// src/lib/schema.ts holds the English text of this schema. The Chinese page
+// replaces each text field and keeps all other fields.
+const englishApplicationSchema = softwareApplicationSchema();
+const applicationSchema = {
+  ...englishApplicationSchema,
+  softwareRequirements: "网页浏览器。自托管需要 Docker。",
+  description:
+    "一款语言学习阅读器，具有 LingQ 式的阅读、Clozemaster 式的填空练习和 AnkiConnect 集成。使用 Lector Cloud，或自己托管。你的书和你的数据都归你所有。",
+  applicationSubCategory: "语言学习",
+  featureList: [
+    "点击翻译的阅读，支持 EPUB、文章、YouTube 字幕和播客",
+    "按词频排序的填空练习，带间隔重复",
+    "通过 AnkiConnect 或 Lector Sync 插件与 Anki 双向同步",
+    "主机上的 SQLite 数据库",
+    "设备端词典，另可选用 Claude API 或本地 LLM",
+    "用 Docker Compose 自托管，或使用 Lector Cloud，$5/月起",
+  ],
+  offers: {
+    ...englishApplicationSchema.offers,
+    description: "自托管免费；Lector Cloud $5/月起。",
+  },
+};
+
+const lcpImage = await getImage({
+  src: readerImg,
+  width: 640,
+  format: "avif",
+  quality: 70,
+});
+---
+
+<Base
+  title="Lector | 面向语言学习者的自托管阅读器"
+  description="一款面向语言学习者的自托管阅读器，具有 LingQ 式的阅读、Clozemaster 式的填空练习和 AnkiConnect 集成。你的书和你的数据都归你所有。"
+  schema={[applicationSchema, faqPageSchema(faqs)]}
+  lcpImage={lcpImage.src}
+>
+  <!-- Hero -->
+  <section class="pt-14 pb-20 sm:pt-20">
+    <Container class="flex flex-col items-center gap-6 text-center">
+      <Eyebrow>开源 &middot; 自托管或 Lector Cloud</Eyebrow>
+      <Heading class="max-w-4xl text-5xl/[1.05] sm:text-7xl/[1.05]">
+        通过阅读学会一门<span class="italic">新语言</span>。
+      </Heading>
+      <Text size="lg" class="max-w-2xl text-pretty">
+        Lector 是一款语言学习阅读器。它是 LingQ 和 Clozemaster 的替代品。使用
+        Lector Cloud，或在你自己的硬件上运行它。导入一本书、一篇文章、一段视频或一集播客。点击任意一个词即可翻译。阅读时挖掘词汇。用按词频排序的填空来练习。把词汇发送到
+        Anki。
+      </Text>
+      <div class="mt-2 flex flex-col items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <Button href={signupUrl(CLOUD_CHECKOUT_URL, locale)} size="lg">$1 试用 Lector Cloud</Button>
+          <Button href={link("/docs/installation/")} variant="soft" size="lg">
+            自托管，免费
+          </Button>
+        </div>
+      </div>
+    </Container>
+
+    <Container class="mt-14">
+      <div
+        class="mx-auto max-w-5xl rounded-2xl bg-olive-950/2.5 p-2 ring-1 ring-olive-950/5 dark:bg-white/5 dark:ring-white/10"
+      >
+        <Screenshot
+          src={readerImg}
+          alt="Lector 的阅读器视图，带有点击翻译和单词状态着色"
+          eager
+          sizes="(min-width: 1024px) 64rem, calc(100vw - 3rem)"
+          widths={[640, 960, 1280]}
+        />
+      </div>
+    </Container>
+  </section>
+
+  <!-- Feature moments -->
+  <section class="py-12">
+    <Container class="flex flex-col gap-6">
+      {
+        moments.map((m, i) => (
+          <div class="grid grid-cols-1 items-center gap-8 rounded-2xl bg-olive-950/2.5 p-6 sm:p-10 lg:grid-cols-2 lg:gap-14 dark:bg-white/5">
+            <div
+              class:list={["flex flex-col gap-4", i % 2 === 1 && "lg:order-2"]}
+            >
+              <Eyebrow>{m.eyebrow}</Eyebrow>
+              <Subheading class="text-3xl/9 sm:text-4xl/12">
+                {m.title}
+              </Subheading>
+              <Text class="text-pretty">{m.body}</Text>
+            </div>
+            <div class:list={[i % 2 === 1 && "lg:order-1"]}>
+              <Screenshot
+                src={m.img}
+                alt={m.alt}
+                sizes="(min-width: 1024px) 32rem, calc(100vw - 4rem)"
+                widths={[640, 960, 1280]}
+              />
+            </div>
+          </div>
+        ))
+      }
+    </Container>
+  </section>
+
+  <!-- Everything else -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>还包括</Eyebrow>
+        <Subheading>其余的一切，而且不杂乱。</Subheading>
+      </div>
+      <div
+        class="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {
+          extras.map(([title, body]) => (
+            <div class="flex flex-col gap-2 border-t border-olive-950/10 pt-4 dark:border-white/10">
+              <h3 class="text-base/7 font-semibold text-olive-950 dark:text-white">
+                {title}
+              </h3>
+              <p class="text-sm/7 text-olive-700 dark:text-olive-400">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- Languages -->
+  <section id="languages" class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>语言包</Eyebrow>
+        <Subheading>多种语言，随时可读。</Subheading>
+        <Text class="text-pretty">
+          每个语言包都包含一个按词频排序的填空题库和一部设备端词典。每个语言包的深度都相同。
+        </Text>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          completeLanguages.map((lang) => (
+            <a
+              href={lang.href}
+              class="group flex flex-col gap-3 rounded-xl bg-olive-950/2.5 p-6 transition-colors hover:bg-olive-950/5 dark:bg-white/5 dark:hover:bg-white/10"
+            >
+              <span class="text-3xl">{lang.flag}</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-2xl/7 text-olive-950 dark:text-white">
+                  {lang.name}
+                </h3>
+                <p class="text-sm/6 text-olive-600 dark:text-olive-400">
+                  {lang.endonym}
+                </p>
+              </div>
+              <span class="mt-auto inline-flex items-center gap-1 text-sm/7 font-medium text-olive-950 group-hover:text-sage-700 dark:text-white dark:group-hover:text-sage-300">
+                {lang.action}
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  class="size-4 transition-transform group-hover:translate-x-0.5"
+                >
+                  <path
+                    d="M6.5 3.5 11 8l-4.5 4.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <Subheading>在路线图上。</Subheading>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          roadmapLanguages.map((lang) => (
+            <div class="flex flex-col gap-3 rounded-xl bg-olive-950/2.5 p-6 dark:bg-white/5">
+              <span class="text-3xl opacity-60">{lang.flag}</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-2xl/7 text-olive-950 dark:text-white">
+                  {lang.name}
+                </h3>
+                <p class="text-sm/6 text-olive-600 dark:text-olive-400">
+                  {lang.endonym}
+                </p>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+                <button
+                  type="button"
+                  class="text-sm/7 font-medium text-olive-950 underline underline-offset-4 hover:text-sage-700 dark:text-white dark:hover:text-sage-300"
+                  data-notify-language={lang.slug}
+                >
+                  通知我
+                </button>
+                {/* Filled by LanguageNotify only above the public threshold. */}
+                <span
+                  class="text-sm/7 text-olive-600 dark:text-olive-400"
+                  data-language-count={lang.slug}
+                  hidden
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <LanguageNotify
+        options={notifyOptions}
+        heading="你接下来想要哪种语言？"
+        blurb="选择一种语言，我们会在它准备好的那一天给你发一封邮件，只发一次。没有新闻通讯。"
+      >
+        <p class="max-w-lg text-sm/6 text-olive-600 dark:text-olive-500">
+          添加一种新语言很简单。要自己制作语言包，请打开{" "}
+          <a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >GitHub 仓库</a
+          >。
+        </p>
+      </LanguageNotify>
+    </Container>
+  </section>
+
+  <!-- Two ways to run it -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>两种运行方式</Eyebrow>
+        <Subheading>开源。由你决定。</Subheading>
+        <Text class="text-pretty">
+          两种方式下你得到的是同一个应用。自己免费托管，或者让我们为你运行。
+        </Text>
+      </div>
+      <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
+        <div
+          class="flex flex-col gap-4 rounded-2xl bg-olive-950/2.5 p-8 dark:bg-white/5"
+        >
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-2xl/8 text-olive-950 dark:text-white">
+              自托管
+            </h3>
+            <span
+              class="inline-flex rounded-full bg-sage-600/15 px-2.5 py-0.5 text-xs font-medium text-sage-700 dark:text-sage-300"
+            >
+              免费
+            </span>
+          </div>
+          <Text class="flex-1 text-pretty">
+            在你自己的硬件上运行 Docker 镜像。你的数据永远不会离开你的服务器。你使用自己的
+            LLM 密钥，或者运行本地模型。Lector 永久免费。
+          </Text>
+          <ActionLink href={link("/docs/installation/")}
+            >阅读安装文档</ActionLink
+          >
+        </div>
+
+        <div
+          class="flex flex-col gap-4 rounded-2xl bg-olive-950 p-8 text-white dark:bg-white/10 dark:ring-1 dark:ring-white/10"
+        >
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-2xl/8 text-white">Lector Cloud</h3>
+            <span
+              class="inline-flex rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white"
+            >
+              Beta &middot; $5/月起
+            </span>
+          </div>
+          <p class="flex-1 text-pretty text-base/7 text-olive-200">
+            我们负责托管、备份和更新。你不需要 Docker，也不需要任何配置。你的第一个月费用是
+            $1。如果你不想运行服务器，就选择 Lector Cloud。
+          </p>
+          <a
+            href={signupUrl(CLOUD_CHECKOUT_URL, locale)}
+            class="group inline-flex items-center gap-2 text-sm/7 font-medium text-white"
+          >
+            $1 试用 Lector Cloud
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              class="size-4 transition-transform group-hover:translate-x-0.5"
+            >
+              <path
+                d="M6.5 3.5 11 8l-4.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Why self-host -->
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <Eyebrow>为什么自托管</Eyebrow>
+        <Subheading>你的课程不应该把你自己的进度再租给你。</Subheading>
+      </div>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          [
+            [
+              "你的数据，你的服务器",
+              "阅读历史、词汇和进度都保存在你硬件上的一个 SQLite 文件里。没有第三方，也没有遥测。",
+            ],
+            [
+              "没有订阅",
+              "部署一次 Lector。然后永远学习。没有月费，没有高级套餐，也没有功能限制。",
+            ],
+            [
+              "可离线使用",
+              "阅读、填空和词汇功能都不需要联网。只有 AI 功能需要互联网。",
+            ],
+            [
+              "备份简单",
+              "你的数据是一个 Docker 卷里的一个 SQLite 文件。用 rsync 或 borg 复制它，或者把它复制到 U 盘。",
+            ],
+          ].map(([title, body]) => (
+            <div class="flex flex-col gap-2 rounded-xl bg-olive-950/2.5 p-6 dark:bg-white/5">
+              <h3 class="text-base/7 font-semibold text-olive-950 dark:text-white">
+                {title}
+              </h3>
+              <p class="text-sm/7 text-olive-700 dark:text-olive-400">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- Quick install -->
+  <section id="install" class="py-16">
+    <Container class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="flex flex-col gap-6">
+        <Eyebrow>开始使用</Eyebrow>
+        <Subheading>大约一分钟就能就绪。</Subheading>
+        <Text class="text-pretty">
+          Lector 需要一个 Docker 容器和一个卷。把下面的内容复制到一个{" "}
+          <code
+            class="rounded bg-olive-950/10 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/10"
+            >docker-compose.yml</code
+          >{" "}
+          文件中。然后启动容器。
+        </Text>
+        <div class="flex flex-wrap gap-3">
+          <Button href={link("/docs/installation/")} size="lg"
+            >阅读文档</Button
+          >
+          <ActionLink href={link("/docs/configuration/")}
+            >配置和环境变量</ActionLink
+          >
+        </div>
+      </div>
+      <div
+        class="overflow-x-auto rounded-2xl bg-olive-950 p-6 font-mono text-sm/6 text-olive-100 ring-1 ring-black/10 dark:bg-black/40"
+      >
+        <pre><code><span class="text-olive-400"># 为 Lector 创建一个目录</span>
+mkdir lector && cd lector
+
+<span class="text-olive-400"># 创建 docker-compose.yml</span>
+cat &lt;&lt;EOF &gt; docker-compose.yml
+services:
+  lector:
+    image: ghcr.io/heuwels/lector:latest
+    container_name: lector
+    restart: unless-stopped
+    ports:
+      - "3400:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+EOF
+
+<span class="text-olive-400"># 启动它</span>
+docker compose up -d</code></pre>
+      </div>
+    </Container>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16">
+    <Container class="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
+      <div class="flex max-w-md flex-col gap-4">
+        <Eyebrow>常见问题</Eyebrow>
+        <Subheading>值得了解。</Subheading>
+        <Text class="text-pretty">
+          还想了解更多？<a
+            href={link("/docs/")}
+            class="font-medium underline underline-offset-4">文档</a
+          >涵盖了安装、反向代理、AnkiConnect 和每一个环境变量。
+        </Text>
+      </div>
+      <Faqs items={faqs} />
+    </Container>
+  </section>
+
+  <!-- Community -->
+  <section class="py-16">
+    <Container>
+      <div
+        class="flex flex-col items-center gap-6 rounded-2xl bg-olive-950/2.5 px-6 py-12 text-center dark:bg-white/5"
+      >
+        <Eyebrow>参与进来</Eyebrow>
+        <Subheading class="max-w-2xl">与其他读者一起学习。</Subheading>
+        <Text class="max-w-xl text-pretty">
+          加入我们的 Discord 服务器。在那里你可以分享资源、比较进度、请求新的语言，并告诉我们接下来该做什么。
+        </Text>
+        <Button href={DISCORD} variant="soft" target="_blank" rel="noopener">
+          加入 Discord 服务器
+        </Button>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16">
+    <Container>
+      <div
+        class="flex flex-col items-center gap-8 rounded-3xl bg-olive-950 px-6 py-16 text-center dark:bg-white/5 dark:ring-1 dark:ring-white/10"
+      >
+        <Heading
+          color="light"
+          class="max-w-3xl text-4xl/[1.1] sm:text-6xl/[1.1]"
+        >
+          今天就开始用你的<span class="italic">目标语言</span>阅读。
+        </Heading>
+        <p class="max-w-xl text-pretty text-lg/8 text-olive-300">
+          自己免费托管这款开源应用，或者以 $1 试用 Lector Cloud 的第一个月。
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <Button href={signupUrl(CLOUD_CHECKOUT_URL, locale)} size="lg" color="light"
+            >$1 试用 Lector Cloud</Button
+          >
+          <Button
+            href={link("/docs/installation/")}
+            variant="plain"
+            size="lg"
+            color="light"
+          >
+            自托管，免费
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Base>

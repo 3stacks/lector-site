@@ -1,0 +1,95 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "zh";
+const SUPPORT = "support@lector.dev";
+const LICENSE = "https://github.com/heuwels/lector/blob/master/LICENSE";
+---
+
+<Base
+  title="服务条款 | Lector"
+  description="适用于 Lector 软件、本网站和托管云服务的条款。"
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / 条款</p>
+      <h1>服务条款</h1>
+      <p class="post-meta">最后更新：2026年8月20日</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          本译文仅供参考。如有差异，以<a href="/terms/">英文版本</a>为准。
+        </p>
+      </div>
+
+      <p>
+        Lector 是两样东西：一是你可以自己运行的开源软件，二是替你运行它的托管云服务（即将推出）。本条款涵盖这两者，也涵盖本网站。使用 Lector 即表示你同意本条款。
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>简短版本。</strong>自托管软件是免费且开源的，按原样提供，不附带任何保证。云服务在推出后是通过 Paddle 销售的付费订阅；你的数据仍然属于你，你可以随时取消。请参阅<a href={localisePath("/refunds/", locale)}>退款政策</a>和<a href={localisePath("/privacy/", locale)}>隐私政策</a>。
+        </p>
+      </div>
+
+      <h2>1. 自托管软件</h2>
+      <p>
+        Lector 依据 GNU Affero General Public License v3.0 (AGPL-3.0-only) 授权。你使用、修改和再分发本软件的权利受该许可证约束。请在<a href={LICENSE} target="_blank" rel="noopener noreferrer">这里</a>阅读许可证全文。
+      </p>
+      <p>
+        本软件<strong>按“原样”提供，不附带任何形式的保证</strong>，无论明示或默示，包括但不限于适销性、特定用途适用性和不侵权的保证。当你自托管时，你要对自己的部署、你的数据和备份，以及你接入的任何第三方服务或 API 密钥（及其费用）负责。在法律允许的最大范围内，作者不对因本软件或其使用而产生的任何索赔、损害或其他责任承担责任。
+      </p>
+
+      <h2>2. 本网站</h2>
+      <p>
+        本网站用于提供有关 Lector 的信息。我们可以随时更改或更新其内容。指向第三方网站（GitHub、AnkiWeb、Discord 等）的链接是为方便而提供的；我们不对这些网站的内容负责。
+      </p>
+
+      <h2>3. 云服务</h2>
+      <p>
+        托管云服务尚未推出。推出后，除上述条款外，以下内容也将适用。
+      </p>
+      <ul>
+        <li>
+          <strong>计费。</strong>订阅由 Paddle.com Market Ltd 销售和处理，该公司是你这笔购买的记录商户（merchant of record）。Paddle 自己的<a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">买家条款</a>也适用于这笔交易。退款和取消由我们的<a href={localisePath("/refunds/", locale)}>退款政策</a>规定。
+        </li>
+        <li>
+          <strong>你的数据。</strong>你导入、创建或翻译的内容仍然属于你。你只授予我们为你运营服务所需的有限权利：存储你的数据，以及通过翻译服务提供商处理文本以返回结果。我们不出售你的数据。
+        </li>
+        <li>
+          <strong>可接受的使用。</strong>不要使用本服务违反法律、侵犯他人权利、滥用基础设施或转售访问权限。不要上传你不拥有相应权利的材料。我们可以暂停或终止有这些行为的账户。版权持有人可以通过我们的<a href={localisePath("/complaints/", locale)}>投诉页面</a>举报侵权材料并提交移除请求。
+        </li>
+        <li>
+          <strong>社区书库。</strong>如果你向社区目录提交一个合集，你即授予该实例上每一位已登录的用户一项许可，允许其将冻结的文本复制到自己的书库中。Lector 可以随时移除任何条目。
+        </li>
+        <li>
+          <strong>可用性。</strong>我们力求提供可靠的服务，但不保证服务不中断。功能和套餐可能在合理通知后变更。
+        </li>
+      </ul>
+
+      <h2>4. 责任限制</h2>
+      <p>
+        在法律允许的最大范围内，Lector 及其作者不对因你使用本软件、本网站或云服务而产生的间接损害、附带损害或后果性损害，或任何数据或利润损失承担责任。本条款中的任何内容均不排除依据适用法律不能排除的责任，包括你依据《澳大利亚消费者法》（Australian Consumer Law）享有的权利。
+      </p>
+
+      <h2>5. 本条款的变更</h2>
+      <p>
+        随着项目和云服务的发展，我们可以更新本条款。重大变更将通过上方的“最后更新”日期反映。变更后继续使用即表示你接受更新后的条款。
+      </p>
+
+      <h2>6. 联系方式</h2>
+      <p>
+        对本条款有疑问？请发邮件至 <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>，或者在 <a href="https://github.com/heuwels/lector" target="_blank" rel="noopener noreferrer">GitHub</a> 或 <a href="https://discord.gg/XBEnx2ZWd5" target="_blank" rel="noopener noreferrer">Discord</a> 上联系我们。你也可以使用<a href={localisePath("/contact/", locale)}>联系页面</a>。
+      </p>
+      <p class="muted" style="font-size: 0.85rem; color: var(--text-muted);">
+        Lector 由 Luke Boyle 运营。本条款受澳大利亚法律管辖。
+      </p>
+    </div>
+  </div>
+</Base>
