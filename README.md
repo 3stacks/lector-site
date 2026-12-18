@@ -72,9 +72,7 @@ All other routes have an English URL only. The blog, the comparison pages and
 the docs serve a reader of English, so they have no Spanish route.
 
 Each route in the list has a Spanish page in `src/pages/es/`. The Spanish text
-is a machine translation, and no native speaker reviewed it. For this reason
-`es` has `listed: false`, and the locale switch does not show Spanish on an
-English page.
+is a machine translation, and no native speaker reviewed it.
 
 A route with an empty locale list is a fallback page. Its file in
 `src/pages/es/` renders the English page. `Base.astro` then adds a notice, and
@@ -112,10 +110,12 @@ The Spanish catalogue is a machine translation. No native speaker reviewed it.
 
 ### Locale switch
 
-The locale switch is in the footer. The header has no space for it. When `listed`
-is `true` in `LOCALES`, the switch shows that locale. Spanish has `listed: false`,
-so no English page shows a link to `/es/`. Set it to `true` after the review of
-the Spanish copy.
+The locale switch is in the header. `Navbar.astro` shows it as a menu in the
+desktop row and as a list in the mobile menu. When `listed` is `true` in
+`LOCALES`, the switch shows that locale.
+
+The desktop row has little space. The menu button shows the flag, and it adds
+the name of the language from the `xl` width.
 
 ### Checks
 

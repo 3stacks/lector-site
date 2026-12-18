@@ -9,19 +9,21 @@ export const DEFAULT_LOCALE = "en";
 export interface LocaleInfo {
   /** The name of the language, in that language. The locale switch shows it. */
   label: string;
+  /** The flag that the locale switch shows beside the label. */
+  flag: string;
   /** The value of the `lang` attribute and of the `hreflang` attribute. */
   htmlLang: string;
   /**
    * `true` shows the locale in the locale switch on every page. `false` keeps
-   * the routes of the locale, but no English page links to them.
+   * the routes of the locale, but no page of a different locale links to them.
    */
   listed: boolean;
 }
 
 export const LOCALES = {
-  en: { label: "English", htmlLang: "en", listed: true },
-  // heuwels/lector#595 sets `listed` to `true` after the review of the copy.
-  es: { label: "Español", htmlLang: "es", listed: false },
+  en: { label: "English", flag: "🇺🇸", htmlLang: "en", listed: true },
+  // The Spanish text is a machine translation. heuwels/lector#595 owns its review.
+  es: { label: "Español", flag: "🇪🇸", htmlLang: "es", listed: true },
 } as const satisfies Record<string, LocaleInfo>;
 
 export type Locale = keyof typeof LOCALES;
