@@ -111,9 +111,6 @@ const extras = [
 const languages = getLanguages(locale);
 const languageGuides = getLanguageGuides(locale);
 
-// The Spanish overlay gives each `name` the form `<language> → inglés`.
-const NAME_SUFFIX = " → inglés";
-
 // A language name in running text has a lower-case first letter in Spanish.
 const lowerFirst = (text: string): string =>
   text.charAt(0).toLocaleLowerCase("es") + text.slice(1);
@@ -128,7 +125,7 @@ const completeLanguages = languages
         ? link(`/languages/${language.slug}/`)
         : link(`/reference-data/${language.slug}/`),
       action: hasGuide
-        ? `Aprende ${lowerFirst(language.name.split("→")[0].trim())}`
+        ? `Aprende ${lowerFirst(language.name)}`
         : "Ver los datos de referencia",
     };
   });
@@ -137,11 +134,10 @@ const roadmapLanguages = languages.filter(
   (language) => language.status === "coming-soon",
 );
 
-// Options for the interest form under the roadmap grid. `endonym` leads,
-// because `name` carries the "→ inglés" direction that the label does not need.
+// Options for the interest form under the roadmap grid. `endonym` leads.
 const notifyOptions = roadmapLanguages.map((language) => ({
   slug: language.slug,
-  name: `${language.endonym} (${language.name.replace(NAME_SUFFIX, "")})`,
+  name: `${language.endonym} (${language.name})`,
 }));
 
 const faqs = [
