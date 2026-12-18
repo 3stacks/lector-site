@@ -1,8 +1,7 @@
 // The Spanish catalogue of the shared chrome.
 //
 // MACHINE TRANSLATED. No native speaker reviewed these strings.
-// heuwels/lector#595 owns the review. Do not set `listed` to `true` for `es`
-// in ../routes.ts before that review.
+// heuwels/lector#595 owns the review.
 //
 // A key that is absent here shows the English string. `header.signup` names
 // a price. Keep its figure the same as the figure in the English catalogue.

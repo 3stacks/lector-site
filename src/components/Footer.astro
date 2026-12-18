@@ -1,6 +1,5 @@
 ---
 import Container from "./Container.astro";
-import LocaleSwitch from "./LocaleSwitch.astro";
 import { GITHUB, DISCORD } from "../data/links";
 import { localisePath, resolveLocale, useTranslations, type MessageKey } from "../i18n";
 
@@ -125,7 +124,6 @@ const labelOf = (link: FooterLink) => (link.label ? t(link.label) : link.text);
               ))
             }
           </nav>
-          <LocaleSwitch />
         </div>
         <div
           class="flex flex-col gap-2 text-sm/7 text-olive-600 sm:flex-row sm:items-center sm:justify-between dark:text-olive-500"
