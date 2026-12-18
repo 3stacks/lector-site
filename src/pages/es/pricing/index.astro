@@ -6,7 +6,7 @@ import Subheading from "../../../components/Subheading.astro";
 import Button from "../../../components/Button.astro";
 
 import {
-  CLOUD_CHECKOUT_URL,
+  CLOUD_CHECKOUT_URL, signupUrl,
   CLOUD_PLUS_CHECKOUT_URL,
   GITHUB,
 } from "../../../data/links";
@@ -40,7 +40,7 @@ const tiers = [
       "Copias de seguridad y actualizaciones automáticas, y soporte por correo electrónico",
     ],
     note: "Tu primer mes cuesta $1. O paga $50/año: dos meses gratis",
-    cta: { label: "Empieza Cloud por $1", href: CLOUD_CHECKOUT_URL },
+    cta: { label: "Empieza Cloud por $1", href: signupUrl(CLOUD_CHECKOUT_URL, locale) },
     featured: true,
   },
   {
@@ -59,7 +59,7 @@ const tiers = [
       "Acceso anticipado a los nuevos paquetes de idioma",
     ],
     note: "Tu primer mes cuesta $1. O paga $120/año: dos meses gratis",
-    cta: { label: "Empieza Cloud Plus por $1", href: CLOUD_PLUS_CHECKOUT_URL },
+    cta: { label: "Empieza Cloud Plus por $1", href: signupUrl(CLOUD_PLUS_CHECKOUT_URL, locale) },
     featured: false,
   },
   {

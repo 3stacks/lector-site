@@ -38,6 +38,20 @@ function paidCheckoutUrl(plan: "cloud" | "plus"): string {
   return `${SIGNUP_URL}?next=${encodeURIComponent(`/subscribe?${params}`)}`;
 }
 
+/**
+ * Add the locale of the page to a sign-up link. The app reads `lang`, opens in
+ * that language, and gives the new account that language for its meanings
+ * (heuwels/lector#737). The app ignores a language that its interface does not
+ * have. An English page adds nothing.
+ *
+ * Use this for a sign-up link only. On a login link, `lang` can change the
+ * meanings of an account that exists.
+ */
+export function signupUrl(url: string, locale: string): string {
+  if (locale === "en") return url;
+  return `${url}${url.includes("?") ? "&" : "?"}lang=${locale}`;
+}
+
 export const CLOUD_CHECKOUT_URL = paidCheckoutUrl("cloud");
 export const CLOUD_PLUS_CHECKOUT_URL = paidCheckoutUrl("plus");
 
