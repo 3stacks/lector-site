@@ -1,0 +1,444 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import Container from "../../../components/Container.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import Subheading from "../../../components/Subheading.astro";
+import Button from "../../../components/Button.astro";
+
+import {
+  CLOUD_CHECKOUT_URL, signupUrl,
+  CLOUD_PLUS_CHECKOUT_URL,
+  GITHUB,
+} from "../../../data/links";
+import { localisePath } from "../../../i18n";
+
+const locale = "zh";
+
+// Lector Cloud has no Free plan for a new account. The first month of a
+// monthly plan costs $1, and the app applies that price at checkout. Paid
+// links carry the selected plan through account creation into the app's
+// server-created Paddle checkout. Self-hosted remains free, open source, and
+// unlimited. The per-plan numbers
+// below mirror the API's DEFAULT_PLAN_LIMITS (api/src/lib/entitlements.ts) —
+// keep them in sync when the entitlements engine changes.
+const tiers = [
+  {
+    name: "Cloud",
+    price: "$5",
+    period: "/月",
+    badge: "首月 $1",
+    tagline:
+      "我们替你托管：不用 Docker，不用配置。适合只想专心阅读的时候。",
+    features: [
+      "完整的阅读器、填空练习、词汇挖掘和 Anki 同步",
+      "完全托管：无需安装任何东西",
+      "每月 5,000 次托管 AI 请求：点击翻译、聊天导师和日记批改",
+      "每月 10,000 条 AI 词典释义",
+      "每月 300,000 个字符的高质量托管语音",
+      "导入播客：每月转写 5 小时音频，配有跟听和影子跟读播放器",
+      "可存放 1,000 篇文本，每月可写 5,000 词日记",
+      "自动备份和更新，以及电子邮件支持",
+    ],
+    note: "你的第一个月收费 $1。或者支付 $50/年：两个月免费",
+    cta: { label: "$1 开始使用 Cloud", href: signupUrl(CLOUD_CHECKOUT_URL, locale) },
+    featured: true,
+  },
+  {
+    name: "Cloud Plus",
+    price: "$12",
+    period: "/月",
+    badge: "首月 $1",
+    tagline: "适合阅读量大、希望一切都由我们打理的读者。",
+    features: [
+      "包含 Cloud 的全部内容",
+      "每月 20,000 次托管 AI 请求和 50,000 条 AI 释义",
+      "每月 1,500,000 个字符的托管语音",
+      "每月 15 小时播客转写",
+      "日记写作、书库和短语长度均不限",
+      "优先支持",
+      "抢先使用新的语言包",
+    ],
+    note: "你的第一个月收费 $1。或者支付 $120/年：两个月免费",
+    cta: { label: "$1 开始使用 Cloud Plus", href: signupUrl(CLOUD_PLUS_CHECKOUT_URL, locale) },
+    featured: false,
+  },
+  {
+    name: "自托管",
+    price: "$0",
+    period: "永久",
+    badge: "免费且开源",
+    tagline: "自己运行。你的服务器，你的数据，无需账户。",
+    features: [
+      "全部功能：阅读器、填空、词汇挖掘、日记、导师",
+      "一切不限，没有上限",
+      "你的数据绝不离开你的硬件",
+      "使用你自己的 LLM 密钥，或运行完全本地的模型",
+      "GitHub 和 Discord 上的社区支持",
+    ],
+    cta: { label: "查看安装指南", href: localisePath("/docs/installation/", locale) },
+    featured: false,
+  },
+];
+
+// Full per-plan entitlements. A cell is `true` (included), `false` (not
+// included), or a string. Columns are Cloud · Cloud Plus · Self-hosted.
+type Cell = boolean | string;
+interface CompareRow {
+  label: string;
+  cloud: Cell;
+  plus: Cell;
+  self: Cell;
+}
+interface CompareGroup {
+  title: string;
+  rows: CompareRow[];
+}
+const planCols = ["Cloud", "Cloud Plus", "自托管"];
+const comparison: CompareGroup[] = [
+  {
+    title: "阅读与书库",
+    rows: [
+      { label: "可导入的文本数", cloud: "1,000", plus: "不限", self: "不限" },
+      { label: "合集", cloud: "50", plus: "不限", self: "不限" },
+      { label: "每次短语查询的词数", cloud: "9", plus: "不限", self: "不限" },
+    ],
+  },
+  {
+    title: "翻译与词典",
+    rows: [
+      { label: "设备端词典", cloud: true, plus: true, self: true },
+      { label: "点击翻译", cloud: "包含", plus: "包含", self: "不限" },
+      { label: "AI 词典释义", cloud: "10,000 / 月", plus: "50,000 / 月", self: "不限" },
+    ],
+  },
+  {
+    title: "AI 功能：聊天导师、日记批改、详细翻译",
+    rows: [
+      { label: "托管 AI 请求", cloud: "5,000 / 月", plus: "20,000 / 月", self: "不限" },
+      { label: "使用你自己的 AI 密钥（可选）", cloud: true, plus: true, self: true },
+    ],
+  },
+  {
+    title: "语音",
+    rows: [
+      { label: "免费的浏览器语音", cloud: true, plus: true, self: true },
+      { label: "托管的高级语音", cloud: "300,000 字符 / 月", plus: "1,500,000 字符 / 月", self: "你自己的密钥" },
+    ],
+  },
+  {
+    title: "播客与听力",
+    rows: [
+      { label: "YouTube 文字稿导入", cloud: true, plus: true, self: true },
+      { label: "播客导入，配有跟听和影子跟读播放器", cloud: true, plus: true, self: true },
+      { label: "音频转写", cloud: "5 小时 / 月", plus: "15 小时 / 月", self: "你自己的 Whisper" },
+      { label: "音频存储", cloud: "2 GB", plus: "10 GB", self: "不限" },
+    ],
+  },
+  {
+    title: "写作",
+    rows: [
+      { label: "日记写作", cloud: "5,000 词 / 月", plus: "不限", self: "不限" },
+    ],
+  },
+  {
+    title: "词汇与数据",
+    rows: [
+      { label: "已保存的词汇和进度", cloud: "不限", plus: "不限", self: "不限" },
+      { label: "Anki 同步", cloud: true, plus: true, self: true },
+      { label: "随时导出你的数据", cloud: true, plus: true, self: true },
+    ],
+  },
+  {
+    title: "云端运维",
+    rows: [
+      { label: "自动备份和更新", cloud: true, plus: true, self: "由你管理" },
+      { label: "支持", cloud: "电子邮件", plus: "优先", self: "社区" },
+    ],
+  },
+];
+---
+
+<Base
+  title="定价 | Lector"
+  description="第一个月花 $1 试用 Lector Cloud，或者免费自托管这款开源应用。"
+>
+  <PageHeader
+    title="定价"
+    description="你的第一个月花 $1 试用 Lector Cloud，或者永久免费自托管这款开源应用。"
+  >
+    <Fragment slot="breadcrumb">
+      <a href={localisePath("/", locale)} class="hover:text-olive-950 dark:hover:text-white">lector</a> /
+      定价
+    </Fragment>
+  </PageHeader>
+
+  <section class="py-16">
+    <Container class="flex flex-col gap-10">
+      <div class="grid grid-cols-1 gap-2 md:grid-cols-3">
+        {
+          tiers.map((tier) => (
+            <div
+              class:list={[
+                "flex flex-col gap-6 rounded-2xl p-6 sm:p-8",
+                tier.featured
+                  ? "bg-olive-950 text-white dark:bg-white/10 dark:ring-1 dark:ring-white/10"
+                  : "bg-olive-950/2.5 dark:bg-white/5",
+              ]}
+            >
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h2
+                    class:list={[
+                      "font-display text-2xl/8 tracking-tight",
+                      tier.featured
+                        ? "text-white"
+                        : "text-olive-950 dark:text-white",
+                    ]}
+                  >
+                    {tier.name}
+                  </h2>
+                  {tier.badge && (
+                    <span
+                      class:list={[
+                        "inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium",
+                        tier.featured
+                          ? "bg-white/15 text-white"
+                          : "bg-olive-950/10 text-olive-700 dark:bg-white/10 dark:text-olive-300",
+                      ]}
+                    >
+                      {tier.badge}
+                    </span>
+                  )}
+                </div>
+
+                <p class="flex items-baseline gap-1">
+                  <span
+                    class:list={[
+                      "font-display text-4xl tracking-tight",
+                      tier.featured
+                        ? "text-white"
+                        : "text-olive-950 dark:text-white",
+                    ]}
+                  >
+                    {tier.price}
+                  </span>
+                  <span
+                    class:list={[
+                      "text-sm/7",
+                      tier.featured ? "text-olive-300" : "text-olive-500",
+                    ]}
+                  >
+                    {tier.period}
+                  </span>
+                </p>
+
+                <p
+                  class:list={[
+                    "text-sm/6 text-pretty",
+                    tier.featured
+                      ? "text-olive-200"
+                      : "text-olive-700 dark:text-olive-400",
+                  ]}
+                >
+                  {tier.tagline}
+                </p>
+
+                <ul class="mt-2 flex flex-col gap-3">
+                  {tier.features.map((f) => (
+                    <li class="flex gap-3">
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        class:list={[
+                          "mt-1 size-4 shrink-0",
+                          tier.featured
+                            ? "text-white"
+                            : "text-olive-950 dark:text-white",
+                        ]}
+                      >
+                        <path
+                          d="M13 4.5 6.5 11 3.5 8"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span
+                        class:list={[
+                          "text-sm/6",
+                          tier.featured
+                            ? "text-olive-100"
+                            : "text-olive-700 dark:text-olive-400",
+                        ]}
+                      >
+                        {f}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-auto flex flex-col gap-2">
+                {tier.note && (
+                  <p
+                    class:list={[
+                      "text-center text-xs",
+                      tier.featured ? "text-olive-400" : "text-olive-500",
+                    ]}
+                  >
+                    {tier.note}
+                  </p>
+                )}
+                {tier.cta.href ? (
+                  <Button
+                    href={tier.cta.href}
+                    size="lg"
+                    color={tier.featured ? "light" : "dark/light"}
+                    class="w-full"
+                  >
+                    {tier.cta.label}
+                  </Button>
+                ) : (
+                  <span class="inline-flex w-full cursor-default items-center justify-center rounded-full bg-olive-950/10 px-4 py-2 text-sm/7 font-medium text-olive-500 dark:bg-white/10 dark:text-olive-400">
+                    {tier.cta.label}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <Subheading>套餐对比</Subheading>
+        <p class="max-w-3xl text-base/7 text-olive-700 dark:text-olive-400">
+          每个套餐都包含完整的阅读器、填空练习、词汇挖掘和 Anki
+          同步。云端套餐增加了托管 AI 和高级语音，所以不需要任何配置。自托管取消所有上限。
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[48rem] border-collapse text-left">
+            <thead>
+              <tr class="border-b border-olive-950/15 dark:border-white/15">
+                <th
+                  scope="col"
+                  class="py-3 pr-4 text-sm font-medium text-olive-600 dark:text-olive-400"
+                >
+                  功能
+                </th>
+                {
+                  planCols.map((name) => (
+                    <th
+                      scope="col"
+                      class="px-4 py-3 text-center font-display text-lg/6 tracking-tight text-olive-950 dark:text-white"
+                    >
+                      {name}
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody>
+              {
+                comparison.map((group) => (
+                  <Fragment>
+                    <tr>
+                      <th
+                        scope="colgroup"
+                        colspan={4}
+                        class="pt-8 pb-2 text-xs font-semibold tracking-wide text-olive-500 uppercase dark:text-olive-400"
+                      >
+                        {group.title}
+                      </th>
+                    </tr>
+                    {group.rows.map((row) => (
+                      <tr class="border-t border-olive-950/10 dark:border-white/10">
+                        <th
+                          scope="row"
+                          class="py-3 pr-4 text-sm/6 font-normal text-olive-700 dark:text-olive-300"
+                        >
+                          {row.label}
+                        </th>
+                        {[row.cloud, row.plus, row.self].map((cell) => (
+                          <td class="px-4 py-3 text-center text-sm/6 text-olive-700 tabular-nums dark:text-olive-400">
+                            {cell === true ? (
+                              <Fragment>
+                                <svg
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                  aria-hidden="true"
+                                  class="mx-auto size-4 text-sage-600 dark:text-sage-400"
+                                >
+                                  <path
+                                    d="M13 4.5 6.5 11 3.5 8"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                  />
+                                </svg>
+                                <span class="sr-only">包含</span>
+                              </Fragment>
+                            ) : cell === false ? (
+                              <Fragment>
+                                <span
+                                  aria-hidden="true"
+                                  class="text-olive-300 dark:text-olive-600"
+                                >
+                                  &ndash;
+                                </span>
+                                <span class="sr-only">不包含</span>
+                              </Fragment>
+                            ) : (
+                              cell
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </Fragment>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="max-w-3xl text-sm/6 text-olive-600 dark:text-olive-500">
+          在付费套餐中，点击翻译、聊天导师和日记批改共用一份每月的托管 AI
+          请求额度。词典释义有单独的额度。这些限制是宽松的合理使用上限：普通学习者不会达到。
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col gap-3 rounded-xl border border-olive-950/10 p-6 text-sm/7 text-olive-700 sm:p-8 dark:border-white/10 dark:text-olive-400"
+      >
+        <p>
+          <span class="font-semibold text-olive-950 dark:text-white"
+            >自托管是免费的，而且永远免费。</span
+          >云端套餐适合不想运行 Docker 的人，它们也为今后的开发提供资金。月付套餐的第一个月收费
+          $1。之后，套餐按正常价格续订，你可以随时取消。如果你自托管并且想支持这个项目，请前往<a
+            href={localisePath("/support/", locale)}>支持页面</a
+          >。
+        </p>
+        <p>
+          没有锁定：你可以随时导出你的数据。想在云端套餐中使用你自己的 LLM
+          密钥？打开“使用自己的密钥”开关：价格不变，用量上限取消。
+        </p>
+        <p>
+          对某个套餐有疑问？<a
+            href={localisePath("/docs/", locale)}
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >阅读文档</a
+          >或<a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
+            >在 GitHub 上提问</a
+          >。
+        </p>
+      </div>
+    </Container>
+  </section>
+</Base>

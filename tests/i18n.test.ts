@@ -14,10 +14,13 @@ import {
 import { applyOverlay, applyOverlayToList, applyOverlayToRecord } from '../src/i18n/overlay.ts';
 import { en } from '../src/i18n/catalogue/en.ts';
 import { es } from '../src/i18n/catalogue/es.ts';
+import { ja } from '../src/i18n/catalogue/ja.ts';
+import { pt } from '../src/i18n/catalogue/pt.ts';
+import { zh } from '../src/i18n/catalogue/zh.ts';
 
-test('English is the default locale and Spanish is the second locale', () => {
+test('English is the default locale and each other locale has a prefix', () => {
   assert.equal(DEFAULT_LOCALE, 'en');
-  assert.deepEqual(Object.keys(LOCALES), ['en', 'es']);
+  assert.deepEqual(Object.keys(LOCALES), ['en', 'es', 'pt', 'zh', 'ja']);
 });
 
 test('each localised route is an English path with both slashes', () => {
@@ -65,6 +68,9 @@ test('the alternates list each locale that serves the route, then x-default', ()
   assert.deepEqual(alternatesOf('/es/pricing/'), [
     { hreflang: 'en', path: '/pricing/' },
     { hreflang: 'es', path: '/es/pricing/' },
+    { hreflang: 'pt-BR', path: '/pt/pricing/' },
+    { hreflang: 'zh-Hans', path: '/zh/pricing/' },
+    { hreflang: 'ja', path: '/ja/pricing/' },
     { hreflang: 'x-default', path: '/pricing/' },
   ]);
   assert.deepEqual(alternatesOf('/blog/'), [
@@ -73,9 +79,18 @@ test('the alternates list each locale that serves the route, then x-default', ()
   ]);
 });
 
-test('the Spanish catalogue holds only keys of the English catalogue', () => {
-  for (const key of Object.keys(es)) {
-    assert.ok(Object.hasOwn(en, key), `${key} is not a key of the English catalogue`);
+test('each catalogue holds each key of the English catalogue, and no others', () => {
+  for (const [locale, catalogue] of Object.entries({ es, pt, zh, ja })) {
+    for (const key of Object.keys(catalogue)) {
+      assert.ok(Object.hasOwn(en, key), `${locale}: ${key} is not a key of the English catalogue`);
+    }
+  }
+  // Spanish uses the English punctuation. The three later locales hold each key.
+  for (const [locale, catalogue] of Object.entries({ pt, zh, ja })) {
+    for (const key of Object.keys(en)) {
+      if (key.startsWith('punct.') && locale === 'pt') continue;
+      assert.ok(Object.hasOwn(catalogue, key), `${locale}: ${key} has no translation`);
+    }
   }
 });
 

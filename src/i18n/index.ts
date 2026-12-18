@@ -2,12 +2,15 @@
 
 import { en, type MessageKey } from "./catalogue/en";
 import { es } from "./catalogue/es";
+import { ja } from "./catalogue/ja";
+import { pt } from "./catalogue/pt";
+import { zh } from "./catalogue/zh";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "./routes";
 
 export * from "./routes";
 export type { MessageKey };
 
-const catalogues: Record<Locale, Partial<Record<MessageKey, string>>> = { en, es };
+const catalogues: Record<Locale, Partial<Record<MessageKey, string>>> = { en, es, pt, zh, ja };
 
 /** Give the locale of the current page. Pass `Astro.currentLocale`. */
 export function resolveLocale(current: string | undefined): Locale {

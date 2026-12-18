@@ -14,6 +14,9 @@
 import { applyOverlayToList, type Overlay } from "../i18n/overlay";
 import type { Locale } from "../i18n/routes";
 import { languages as esLanguages } from "./locales/es/languages";
+import { languages as jaLanguages } from "./locales/ja/languages";
+import { languages as ptLanguages } from "./locales/pt/languages";
+import { languages as zhLanguages } from "./locales/zh/languages";
 
 export interface Download {
   label: string;
@@ -1100,6 +1103,9 @@ export const languages: Language[] = [
 // holds a sparse overlay in ./locales/<locale>/languages.ts.
 const languageOverlays: Partial<Record<Locale, Record<string, Overlay<Language>>>> = {
   es: esLanguages,
+  pt: ptLanguages,
+  zh: zhLanguages,
+  ja: jaLanguages,
 };
 
 /** The language list for one locale. English text fills each gap. */

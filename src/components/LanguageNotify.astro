@@ -67,14 +67,14 @@ const messages = {
         {blurb}
       </p>
       <p class="max-w-lg text-sm/6 text-olive-600 dark:text-olive-500">
-        {t("notify.buildOrder")}{" "}
+        {t("notify.buildOrder")}{t("punct.space")}
         <a
           href={DISCORD}
           target="_blank"
           rel="noopener"
           class="font-medium text-olive-950 underline underline-offset-4 dark:text-white"
           >Discord</a
-        >.
+        >{t("punct.fullStop")}
       </p>
       <slot />
     </div>
@@ -157,11 +157,11 @@ const messages = {
       </p>
 
       <p class="text-xs/5 text-olive-600 dark:text-olive-500">
-        {t("notify.keep")}{" "}
+        {t("notify.keep")}{t("punct.space")}
         <a
           href={localisePath("/privacy/", locale)}
           class="underline underline-offset-4">{t("notify.privacyPolicy")}</a
-        >.
+        >{t("punct.fullStop")}
       </p>
     </form>
   </div>

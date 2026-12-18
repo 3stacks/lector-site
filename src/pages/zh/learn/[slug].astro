@@ -1,0 +1,20 @@
+---
+// The Chinese routes for the /learn/ articles. Each one renders the English
+// page with the Chinese entry, or with the English entry when no translation
+// exists. To translate an article, add src/content/learn/zh/<slug>.md, then add
+// `zh` to the route in src/i18n/routes.ts.
+import EnglishPage from "../../learn/[slug].astro";
+import { getLearnArticles } from "../../../i18n/content";
+import { hasRoute } from "../../../i18n";
+
+export async function getStaticPaths() {
+  const articles = await getLearnArticles("zh");
+  return articles
+    .filter(({ slug }) => hasRoute(`/learn/${slug}/`, "zh"))
+    .map(({ slug, entry }) => ({ params: { slug }, props: { slug, entry } }));
+}
+
+const { slug, entry } = Astro.props;
+---
+
+<EnglishPage slug={slug} entry={entry} />

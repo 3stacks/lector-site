@@ -1,0 +1,102 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "pt";
+const SUPPORT = "support@lector.dev";
+---
+
+<Base
+  title="Política de reembolso | Lector"
+  description="Uma garantia de devolução do dinheiro de 14 dias nos planos na nuvem, cancelamento a qualquer momento e um reembolso integral se você mudar para a versão gratuita auto-hospedada no meio do ciclo."
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / reembolsos</p>
+      <h1>Política de reembolso</h1>
+      <p class="post-meta">Última atualização: 8 de julho de 2026</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          Esta tradução é informativa. Se houver alguma diferença, prevalece a <a href="/refunds/">versão em inglês</a>.
+        </p>
+      </div>
+
+      <p>
+        Esta política cobre os planos gerenciados na nuvem. A versão
+        auto-hospedada do Lector é gratuita e de código aberto. Não há nada a
+        pagar e nada a reembolsar.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Versão curta.</strong> Garantia de devolução do dinheiro de 14
+          dias no seu primeiro pagamento, cancelamento a qualquer momento e, se
+          você decidir mudar para a versão gratuita auto-hospedada no meio de um
+          ciclo, reembolsaremos o restante dele. Sem ressentimentos.
+        </p>
+      </div>
+
+      <h2>Garantia de devolução do dinheiro de 14 dias</h2>
+      <p>
+        Se você não estiver satisfeito com um plano na nuvem, envie um e-mail
+        para nós em até{" "}
+        <strong>14 dias</strong> após o seu primeiro pagamento e nós o
+        reembolsaremos integralmente, sem fazer perguntas.
+      </p>
+
+      <h2>Cancele a qualquer momento</h2>
+      <p>
+        Você pode cancelar quando quiser. O cancelamento interrompe qualquer
+        cobrança futura, e você mantém o acesso até o fim do período que já
+        pagou. Fora das situações abaixo, normalmente não reembolsamos a parte
+        não utilizada de um período de cobrança em curso.
+      </p>
+
+      <h2>Mudar para a auto-hospedagem</h2>
+      <p>
+        O Lector pode ser auto-hospedado e é gratuito, e nunca iríamos querer
+        que a assinatura prendesse você. <strong>Se você cancelar no meio do
+        ciclo para passar para a versão auto-hospedada, envie um e-mail para nós
+        e reembolsaremos o restante não utilizado do seu período em
+        curso.</strong>
+        {" "}Também teremos prazer em indicar a{" "}
+        <a href={localisePath("/docs/installation/", locale)}>documentação de instalação</a>.
+      </p>
+
+      <h2>Planos anuais</h2>
+      <p>
+        Cancelou um plano anual antes do fim? Mediante solicitação,
+        reembolsaremos os meses inteiros não utilizados que restarem do seu
+        prazo.
+      </p>
+
+      <h2>Como os reembolsos são processados</h2>
+      <p>
+        Os pagamentos e os reembolsos são tratados pela{" "}
+        <a href="https://www.paddle.com/" target="_blank" rel="noopener noreferrer">Paddle</a>,
+        nosso comerciante registrado (merchant of record). Os reembolsos
+        aprovados são devolvidos ao seu método de pagamento original por meio da
+        Paddle, e normalmente levam alguns dias úteis para aparecer. Esta
+        política não afeta nenhum direito legal que você tenha, como as
+        garantias do consumidor nos termos da Australian Consumer Law (a lei
+        australiana do consumidor) ou o direito de arrependimento da UE (EU
+        right of withdrawal).
+      </p>
+
+      <h2>Solicitar um reembolso</h2>
+      <p>
+        Envie um e-mail para <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a> a
+        partir do endereço da sua conta, ou use o link do portal do cliente que
+        está no seu recibo da Paddle. Você também pode usar a{" "}
+        <a href={localisePath("/contact/", locale)}>página de contato</a>. O Lector é operado
+        por Luke Boyle.
+      </p>
+    </div>
+  </div>
+</Base>

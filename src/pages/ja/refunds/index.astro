@@ -1,0 +1,76 @@
+---
+// MACHINE TRANSLATED. No native speaker reviewed this text.
+import Base from "../../../layouts/Base.astro";
+import { localisePath } from "../../../i18n";
+
+const locale = "ja";
+const SUPPORT = "support@lector.dev";
+---
+
+<Base
+  title="返金ポリシー | Lector"
+  description="クラウドプランの 14 日間の返金保証、いつでも解約可能、そしてサイクルの途中で無料のセルフホスト版に切り替える場合の全額返金。"
+>
+  <header class="docs-header">
+    <div class="container">
+      <p class="breadcrumb"><a href={localisePath("/", locale)}>lector</a> / 返金</p>
+      <h1>返金ポリシー</h1>
+      <p class="post-meta">最終更新日: 2026年7月8日</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-body">
+      <div class="callout">
+        <p>
+          この翻訳は参考のためのものです。相違がある場合は、<a href="/refunds/">英語版</a>が優先されます。
+        </p>
+      </div>
+
+      <p>
+        このポリシーは、マネージドのクラウドプランを対象とします。Lector のセルフホスト版は、無料のオープンソースです。支払うものはなく、返金するものもありません。
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>要約。</strong> 最初の支払いに 14 日間の返金保証があります。いつでも解約できます。そして、サイクルの途中で無料のセルフホスト版に切り替えると決めた場合、私たちはそのサイクルの残りを返金します。わだかまりはありません。
+        </p>
+      </div>
+
+      <h2>14 日間の返金保証</h2>
+      <p>
+        クラウドプランに満足できない場合は、最初の支払いから{" "}
+        <strong>14 日</strong>以内に私たちにメールを送ってください。私たちは、理由を尋ねずに、その支払いを全額返金します。
+      </p>
+
+      <h2>いつでも解約</h2>
+      <p>
+        あなたは、好きなときにいつでも解約できます。解約は、将来のすべての請求を止めます。そして、あなたは、すでに支払った期間の終わりまで、アクセスを保ちます。以下の場合を除き、私たちは通常、現在の請求期間の未使用分を返金しません。
+      </p>
+
+      <h2>セルフホストへの切り替え</h2>
+      <p>
+        Lector はセルフホストが可能で、無料です。私たちは、サブスクリプションがあなたを閉じ込めることを決して望みません。<strong>セルフホスト版に移るためにサイクルの途中で解約する場合は、私たちにメールを送ってください。私たちは、あなたの現在の期間の未使用の残りを返金します。</strong>
+        {" "}<a href={localisePath("/docs/installation/", locale)}>セットアップのドキュメント</a>も喜んでご案内します。
+      </p>
+
+      <h2>年額プラン</h2>
+      <p>
+        年額プランを早めに解約しましたか？ 請求があれば、私たちは、あなたの契約期間に残る、未使用の完全な月の分を返金します。
+      </p>
+
+      <h2>返金の処理方法</h2>
+      <p>
+        支払いと返金は、私たちの販売事業者 (merchant of record) である{" "}
+        <a href="https://www.paddle.com/" target="_blank" rel="noopener noreferrer">Paddle</a>
+        {" "}が扱います。承認された返金は、Paddle を通じて、あなたの元の支払い方法に戻されます。反映されるまでには、通常、数営業日かかります。このポリシーは、あなたが持つ法定の権利に影響しません。その例は、オーストラリア消費者法 (Australian Consumer Law) に基づく消費者保証や、EU の撤回権 (right of withdrawal) です。
+      </p>
+
+      <h2>返金の請求</h2>
+      <p>
+        あなたのアカウントのアドレスから <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a> にメールを送るか、Paddle の領収書にあるカスタマーポータルのリンクを使ってください。{" "}
+        <a href={localisePath("/contact/", locale)}>お問い合わせページ</a>を使うこともできます。Lector は Luke Boyle が運営しています。
+      </p>
+    </div>
+  </div>
+</Base>

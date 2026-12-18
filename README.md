@@ -53,8 +53,25 @@ list. The page needs no JavaScript.
 
 ## Locales
 
-The site has two locales. English is the default locale, and its URLs have no
-prefix. Spanish lives under `/es/`.
+The site has five locales. English is the default locale, and its URLs have no
+prefix. Each other locale has a prefix.
+
+| Locale | Prefix | `lang` |
+| --- | --- | --- |
+| Spanish | `/es/` | `es` |
+| Brazilian Portuguese | `/pt/` | `pt-BR` |
+| Simplified Chinese | `/zh/` | `zh-Hans` |
+| Japanese | `/ja/` | `ja` |
+
+The sections below use Spanish as the example. The same rules apply to each
+other locale.
+
+### Punctuation of Chinese and Japanese
+
+Chinese and Japanese put no space before a link, and their full stop is `。`.
+A component that puts a link after a phrase gets both from the catalogue keys
+`punct.space` and `punct.fullStop`. In a Chinese page or a Japanese page, keep
+each paragraph on one source line, because a line break shows as a space.
 
 | Part | Location |
 | --- | --- |
@@ -106,7 +123,7 @@ text.
 navigation and the shared components. Each other catalogue uses the same keys. A key that a catalogue
 does not hold shows the English string.
 
-The Spanish catalogue is a machine translation. No native speaker reviewed it.
+The text of each locale is a machine translation. No native speaker reviewed it.
 
 ### Locale switch
 
