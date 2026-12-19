@@ -1,0 +1,66 @@
+---
+import DocsPage from "../../layouts/DocsPage.astro";
+
+const file = "https://github.com/heuwels/lector/blob/master/deploy/AGENT-SETUP.md";
+const raw = "https://raw.githubusercontent.com/heuwels/lector/master/deploy/AGENT-SETUP.md";
+const skill = "https://raw.githubusercontent.com/heuwels/lector/master/plugins/lector/skills/lector-setup/SKILL.md";
+---
+<DocsPage
+  title="Set up with an AI agent | Lector Docs"
+  description="Let an AI coding agent install Lector. The agent asks you about each setting, writes the files, starts Lector, and checks it."
+  heading="Set up with an AI agent"
+>
+  <p>An AI coding agent can install Lector for you. Examples are Claude Code, Codex, Grok Build, and Cursor. The agent follows <a href={file}><code>deploy/AGENT-SETUP.md</code></a> in the Lector repository. It asks you about each setting before it writes a file.</p>
+
+  <h2 id="start">Start the agent</h2>
+  <p>Run the agent in a terminal on the server that will run Lector. Claude Code, Codex, and Grok Build can install the <code>lector-setup</code> skill. Each other agent can use a prompt.</p>
+
+  <h3 id="claude-code">Claude Code</h3>
+  <p>Install the plugin:</p>
+  <pre><code>/plugin marketplace add heuwels/lector
+/plugin install lector@lector</code></pre>
+  <p>Then run <code>/lector:lector-setup</code>. On Claude Code 2.1.275 or later, one line also installs it: <code>/plugin install lector --marketplace heuwels/lector</code>.</p>
+
+  <h3 id="codex-grok">Codex and Grok Build</h3>
+  <p>Install the skill:</p>
+  <pre><code>mkdir -p ~/.agents/skills/lector-setup
+curl -fsSL -o ~/.agents/skills/lector-setup/SKILL.md \
+  {skill}</code></pre>
+  <p>Then run <code>$lector-setup</code> in Codex, or <code>/lector-setup</code> in Grok Build.</p>
+
+  <h3 id="prompt">A different agent</h3>
+  <p>Paste this prompt:</p>
+  <pre><code>Read {raw}
+and follow it to install Lector on this computer. Interview me before you write any file.</code></pre>
+  <p>The skill and the prompt use the same procedure.</p>
+
+  <h2 id="questions">The questions</h2>
+  <p>First, the agent shows the defaults. Accept all of them, or answer each question. The agent asks one question at a time. To accept the remaining defaults at any time, say "defaults".</p>
+  <ul>
+    <li><strong>Folder.</strong> Where to keep the files. The default is <code>~/lector</code>.</li>
+    <li><strong>Access.</strong> Which devices open Lector. The answer sets <code>API_URL</code>.</li>
+    <li><strong>Port.</strong> The port of the web interface. The default is 3400.</li>
+    <li><strong>Image address.</strong> <code>registry.lector.dev</code>, or <code>ghcr.io</code> with no download count.</li>
+    <li><strong>Version.</strong> <code>latest</code>, or one fixed release. The agent also asks whether the server has an internet connection after the install. With no connection, it uses the <code>full</code> image, which holds every dictionary.</li>
+    <li><strong>Accounts.</strong> One person with no login, or accounts for each person.</li>
+    <li><strong>AI translation.</strong> No AI, an Anthropic key, a Claude plan, Ollama in Docker, or an OpenAI-compatible server such as OpenRouter, OpenAI, LM Studio, Ollama on the host, vLLM, or llama.cpp. For Ollama in Docker, the agent also asks about the GPU.</li>
+    <li><strong>Languages.</strong> Dictionaries to download at the first start.</li>
+    <li><strong>Speech.</strong> The browser voice, Google Cloud, or a speech server that you have.</li>
+  </ul>
+
+  <h2 id="result">What the agent does</h2>
+  <ol>
+    <li>It checks Docker, the free ports, and the free disk.</li>
+    <li>It downloads <code>docker-compose.yml</code> and <code>.env.example</code> from the <code>deploy/</code> folder.</li>
+    <li>It writes your answers into <code>.env</code>.</li>
+    <li>It starts Lector.</li>
+    <li>It checks the web interface and the API.</li>
+    <li>It tells you the address to open, the update commands, and the Lector Sync add-on for Anki.</li>
+  </ol>
+
+  <div class="callout">
+    <p><strong>Keep control.</strong> The agent runs commands on your server. Read each command before you approve it. The instructions tell the agent not to use <code>sudo</code> without your permission. They also tell it not to open a port to the internet, and not to show your keys.</p>
+  </div>
+
+  <p>To do the same steps yourself, see <a href="/docs/installation/">Installation</a>.</p>
+</DocsPage>

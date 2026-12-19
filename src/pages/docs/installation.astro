@@ -1,51 +1,100 @@
 ---
 import DocsPage from "../../layouts/DocsPage.astro";
+
+const raw = "https://raw.githubusercontent.com/heuwels/lector/master/deploy";
 ---
 <DocsPage
   title="Installation | Lector Docs"
-  description="Install Lector with Docker Compose — quickstart, ports, and updating."
+  description="Install Lector with Docker Compose: the Compose file, ports, API_URL, image addresses, version pins, Ollama, and updates."
   heading="Installation"
 >
-  <p>Lector is distributed as a Docker image. The recommended way to run it is with Docker Compose.</p>
-
-  <h2 id="docker-compose">Docker Compose</h2>
-  <p>Create a <code>docker-compose.yml</code> file:</p>
-  <pre><code>services:
-  lector:
-    image: ghcr.io/heuwels/lector:latest
-    container_name: lector
-    restart: unless-stopped
-    ports:
-      - "3400:3000"   <span class="comment"># web UI</span>
-      - "3457:3457"   <span class="comment"># API (the browser talks to it directly)</span>
-    volumes:
-      - ./data:/app/data
-    environment:
-      - NODE_ENV=production
-      - API_URL=http://your-server:3457</code></pre>
-
-  <p>Then start it:</p>
-  <pre><code>docker compose up -d</code></pre>
-
-  <p>Lector will be available at <code>http://your-server:3400</code>. All data is stored in a SQLite database inside the <code>data</code> directory.</p>
+  <p>Lector runs in one Docker container. The <a href="https://github.com/heuwels/lector/tree/master/deploy"><code>deploy/</code> folder</a> of the repository holds the Compose file and the example settings. These two files are the source of truth for this page.</p>
 
   <div class="callout">
-    <p><strong>The UI and the API are separate.</strong> Lector's web app runs in your browser and calls its API (Hono, on port <code>3457</code>) <strong>directly</strong> &mdash; there's no server-side proxy. So you must publish port <code>3457</code> alongside the UI, and set <code>API_URL</code> to the address <em>your browser</em> uses to reach the API: the same host you open Lector on, port <code>3457</code> (e.g. <code>http://your-server:3457</code>). Don't use <code>127.0.0.1</code>/<code>localhost</code> here unless you only ever open Lector on the server itself &mdash; it resolves on the browser's machine, not the server. Behind a reverse proxy, set it to your HTTPS origin instead (see <a href="/docs/self-hosting/#reverse-proxy">Reverse proxy</a>).</p>
+    <p><strong>Use an AI agent.</strong> An AI coding agent can do this procedure for you. It asks you about each setting. See <a href="/docs/agent-setup/">Set up with an AI agent</a>.</p>
   </div>
 
-  <h2 id="updating">Updating</h2>
-  <pre><code><span class="comment"># Pull the latest image</span>
-docker compose pull
+  <h2 id="requirements">Requirements</h2>
+  <ul>
+    <li>Docker with Compose 2.24 or later</li>
+    <li>Free host ports 3400 and 3457</li>
+    <li>About 2 GB of disk for the image, and more for each dictionary that you add</li>
+  </ul>
 
-<span class="comment"># Restart with the new version</span>
+  <h2 id="docker-compose">Install</h2>
+  <ol>
+    <li>Create a folder for Lector, and go into it.</li>
+    <li>Download the Compose file and the example settings.</li>
+    <li>Start Lector.</li>
+  </ol>
+  <pre><code>mkdir lector &amp;&amp; cd lector
+curl -fsSLO {raw}/docker-compose.yml
+curl -fsSL -o .env {raw}/.env.example
 docker compose up -d</code></pre>
-  <p>Your data is stored in a bind mount and will persist across updates. Releases are tagged &mdash; pin a version instead of <code>latest</code> if you prefer explicit upgrades (see <a href="/docs/compose-env-vars/">Compose + env vars</a>).</p>
+  <p>Open <code>http://localhost:3400</code>. Lector keeps its SQLite database in the <code>data</code> folder. It keeps the dictionaries in the <code>lector-dict</code> volume.</p>
+
+  <h2 id="ports">Ports and API_URL</h2>
+  <p>The Compose file publishes two ports:</p>
+  <table class="env-table">
+    <thead>
+      <tr><th>Host port</th><th>Service</th><th>Setting</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>3400</code></td><td>Web interface</td><td><code>WEB_PORT</code></td></tr>
+      <tr><td><code>3457</code></td><td>API</td><td>Fixed in the Compose file</td></tr>
+    </tbody>
+  </table>
+  <p>The browser calls the API directly. Lector has no proxy between the web interface and the API. So the browser must reach port 3457 too.</p>
+  <p><code>API_URL</code> tells the browser the address of the API. Set it in <code>.env</code> to the address that the browser uses:</p>
+  <table class="env-table">
+    <thead>
+      <tr><th>You open Lector from</th><th><code>API_URL</code></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>The server only</td><td><code>http://localhost:3457</code> (the default)</td></tr>
+      <tr><td>A different device on your network</td><td>The address of the server, for example <code>http://192.168.1.10:3457</code></td></tr>
+      <tr><td>A Tailscale network</td><td>The Tailscale name of the server, for example <code>http://homeserver:3457</code></td></tr>
+      <tr><td>An HTTPS reverse proxy</td><td>The origin of the proxy, for example <code>https://lector.example.com</code></td></tr>
+    </tbody>
+  </table>
+  <p>Do not use <code>localhost</code> for a different device. The browser reads <code>localhost</code> as its own device, not as the server. For a reverse proxy, see <a href="/docs/self-hosting/#reverse-proxy">Tailscale &amp; HTTPS</a>.</p>
+  <p>After you change <code>.env</code>, run <code>docker compose up -d</code>.</p>
+
+  <h2 id="image">Image address</h2>
+  <p>The Compose file pulls <code>registry.lector.dev/lector</code>. This address counts image downloads, so that we know about how many installs exist. It keeps no IP address. See the <a href="/privacy/">privacy policy</a>.</p>
+  <p><code>ghcr.io/heuwels/lector</code> gives the same image with no count. To use it, open <code>docker-compose.yml</code>. Put a <code>#</code> before the <code>registry.lector.dev</code> image line. Remove the <code>#</code> from the <code>ghcr.io</code> image line.</p>
+
+  <h2 id="version">Pin a version</h2>
+  <p>The default tag is <code>latest</code>. To control when you upgrade, set <code>LECTOR_VERSION</code> in <code>.env</code> to a release number:</p>
+  <pre><code>LECTOR_VERSION=3.18.0</code></pre>
+  <p>Write the number with no <code>v</code>. The Git tag on GitHub is <code>v3.18.0</code>, but the image tag is <code>3.18.0</code>. The value <code>v3.18.0</code> does not resolve. The <a href="https://github.com/heuwels/lector/releases">releases page</a> lists each version.</p>
+  <p>The <code>full</code> tag holds every dictionary. It is about 2.6 GB larger. Use it for a server with no internet connection, and set <code>DICT_FETCH=0</code>.</p>
+
+  <h2 id="ollama">Local models with Ollama</h2>
+  <p>Lector does not need an AI model. The local dictionary covers common words. A model adds translations for rare words and phrases, the tutor, and journal corrections. See <a href="/docs/configuration/#llm-env">AI translation</a> for each provider.</p>
+  <p>The Compose file has an optional <code>ollama</code> service. It does not start by default. The Ollama image and one model need 5 GB to 10 GB of disk. To use it, do these steps:</p>
+  <ol>
+    <li>In <code>.env</code>, set <code>COMPOSE_PROFILES=ollama</code>.</li>
+    <li>In <code>.env</code>, set <code>LLM_PROVIDER=openai</code>.</li>
+    <li>Run <code>docker compose up -d</code>.</li>
+    <li>Pull a model: <code>docker compose exec ollama ollama pull llama3.1:8b</code>.</li>
+  </ol>
+  <p>If you use a model name that is not <code>llama3.1:8b</code>, set <code>OPENAI_COMPAT_MODEL</code> to it.</p>
+
+  <h2 id="anki">Anki</h2>
+  <p>Use the <a href="https://ankiweb.net/shared/info/1098736891">Lector Sync add-on</a> for Anki. Its code is <code>1098736891</code>. See <a href="/docs/anki/">Anki</a>.</p>
+
+  <h2 id="updating">Update</h2>
+  <pre><code>docker compose pull
+docker compose up -d</code></pre>
+  <p>The <code>data</code> folder and the <code>lector-dict</code> volume stay after an update. To get a new version of the Compose file, download it again. Compare it with your copy before you replace your copy.</p>
 
   <h2 id="next-steps">Next steps</h2>
   <ul>
-    <li><a href="/docs/configuration/">Configuration</a> &mdash; the full environment-variable reference</li>
-    <li><a href="/docs/self-hosting/">Tailscale &amp; HTTPS</a> &mdash; private network access and a reverse proxy</li>
-    <li><a href="/docs/backups/">Backups</a> &mdash; protect the data directory</li>
-    <li><a href="/docs/multi-user-oidc/">Multi-user &amp; OIDC</a> &mdash; give each household member their own library</li>
+    <li><a href="/docs/configuration/">Configuration</a>: every environment variable</li>
+    <li><a href="/docs/compose-env-vars/">Compose + env vars</a>: keep secrets in <code>.env</code></li>
+    <li><a href="/docs/self-hosting/">Tailscale &amp; HTTPS</a>: private network access and a reverse proxy</li>
+    <li><a href="/docs/backups/">Backups</a>: protect the <code>data</code> folder</li>
+    <li><a href="/docs/multi-user-oidc/">Multi-user &amp; OIDC</a>: give each person a separate library</li>
   </ul>
 </DocsPage>

@@ -18,6 +18,13 @@ const appIssue = (issue: number) =>
 >
   <p>Lector's reader works with any language, but language packs provide on-device dictionaries and frequency-banded sentence banks for cloze practice.</p>
 
+  <h2 id="dictionaries">Dictionary downloads</h2>
+  <p>The image holds no dictionaries. Lector downloads the dictionary for a language when you add that language. The download runs in the background. The language works at once, because a word with no dictionary entry yet goes to the AI lookup.</p>
+  <p>Lector keeps the files in the <code>lector-dict</code> volume, so an image update does not remove them. To download dictionaries at the first start, set <code>DICT_LANGS</code>, for example <code>DICT_LANGS=es,fr</code>, or <code>all</code>.</p>
+  <p>For a server with no internet connection, set <code>LECTOR_VERSION=full</code> and <code>DICT_FETCH=0</code>. The <code>full</code> image holds every dictionary. It is about 2.6 GB larger. See <a href="/docs/configuration/#dictionaries-env">Dictionaries</a>.</p>
+
+  <h2 id="packs">Packs</h2>
+
   <table class="env-table">
     <thead>
       <tr>

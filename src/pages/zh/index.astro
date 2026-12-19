@@ -515,14 +515,9 @@ const lcpImage = await getImage({
     <Container class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
       <div class="flex flex-col gap-6">
         <Eyebrow>开始使用</Eyebrow>
-        <Subheading>大约一分钟就能就绪。</Subheading>
+        <Subheading>几分钟就能就绪。</Subheading>
         <Text class="text-pretty">
-          Lector 需要一个 Docker 容器和一个卷。把下面的内容复制到一个{" "}
-          <code
-            class="rounded bg-olive-950/10 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/10"
-            >docker-compose.yml</code
-          >{" "}
-          文件中。然后启动容器。
+          Lector 运行在一个 Docker 容器中。下载 Compose 文件和配置文件，然后启动容器。
         </Text>
         <div class="flex flex-wrap gap-3">
           <Button href={link("/docs/installation/")} size="lg"
@@ -539,23 +534,14 @@ const lcpImage = await getImage({
         <pre><code><span class="text-olive-400"># 为 Lector 创建一个目录</span>
 mkdir lector && cd lector
 
-<span class="text-olive-400"># 创建 docker-compose.yml</span>
-cat &lt;&lt;EOF &gt; docker-compose.yml
-services:
-  lector:
-    image: ghcr.io/heuwels/lector:latest
-    container_name: lector
-    restart: unless-stopped
-    ports:
-      - "3400:3000"
-    environment:
-      - NODE_ENV=production
-    volumes:
-      - ./data:/app/data
-EOF
+<span class="text-olive-400"># 下载 Compose 文件和配置文件</span>
+curl -fsSLO https://raw.githubusercontent.com/heuwels/lector/master/deploy/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/heuwels/lector/master/deploy/.env.example
 
 <span class="text-olive-400"># 启动它</span>
-docker compose up -d</code></pre>
+docker compose up -d
+
+<span class="text-olive-400"># 打开 http://localhost:3400</span></code></pre>
       </div>
     </Container>
   </section>

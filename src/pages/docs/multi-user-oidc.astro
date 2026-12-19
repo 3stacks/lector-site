@@ -60,9 +60,35 @@ import DocsPage from "../../layouts/DocsPage.astro";
 
   <h2 id="notes">Notes</h2>
   <ul>
-    <li><strong>Existing single-user data:</strong> flipping an established instance to cloud mode doesn't delete anything, but data created before the flip belongs to the internal single-user tenant and isn't visible to any account. Back up first, and treat the flip as a fresh start &mdash; or migrate the old rows to your new user in the database (open a <a href="https://github.com/heuwels/lector/discussions">discussion</a> if you want a hand).</li>
+    <li><strong>Existing single-user data:</strong> flipping an established instance to cloud mode doesn't delete anything, but data created before the flip isn't visible to any account until you move it. See <a href="#move-data">Move self-host data to an account</a>.</li>
     <li><strong>Per-user API tokens:</strong> in cloud mode each signed-in user can mint scoped API tokens in Settings for CLI/script access &mdash; the same tokens single-user mode has, tenanted per account.</li>
     <li><strong>GitHub login</strong> is also available as a dedicated provider via <code>GITHUB_CLIENT_ID</code>/<code>GITHUB_CLIENT_SECRET</code>, and both can coexist with OIDC.</li>
     <li><strong>Bot protection:</strong> internet-exposed instances can put Cloudflare Turnstile on the auth forms with <code>TURNSTILE_SITE_KEY</code>/<code>TURNSTILE_SECRET_KEY</code>. Pointless on a tailnet; useful on the open web.</li>
   </ul>
+
+  <h2 id="move-data">Move self-host data to an account</h2>
+  <p>In self-host mode, every row belongs to the implicit <code>local</code> user. Cloud mode shows only the rows that the signed-in account owns. An empty library after the switch is not data loss.</p>
+  <p>The <code>adopt-local-data</code> script moves every row from <code>local</code> to one new account. If the target account already owns rows, the script stops. The default run does not write data.</p>
+  <div class="callout">
+    <p><strong>CAUTION:</strong> Make a backup of the <code>data</code> folder before you change <code>LECTOR_MODE</code>. See <a href="/docs/backups/">Backups</a>.</p>
+  </div>
+  <ol>
+    <li>Stop Lector.</li>
+    <li>Copy the <code>data</code> folder to a backup.</li>
+    <li>Set <code>LECTOR_MODE=cloud</code> and the auth variables in <code>.env</code>.</li>
+    <li>Start Lector.</li>
+    <li>Create the target account in the browser, and confirm its mail link.</li>
+    <li>List the accounts:
+      <pre><code>docker compose exec lector sh -c \
+  'cd /app/api &amp;&amp; DATA_DIR=/app/data bun run src/scripts/adopt-local-data.ts --list'</code></pre>
+    </li>
+    <li>Do a run with no write. The command shows the count for each table:
+      <pre><code>docker compose exec lector sh -c \
+  'cd /app/api &amp;&amp; DATA_DIR=/app/data bun run src/scripts/adopt-local-data.ts --to you@example.com'</code></pre>
+    </li>
+    <li>Run the same command with <code>--commit</code> to move the rows.</li>
+    <li>Sign in. Check the library, the vocabulary, and the stats.</li>
+    <li>Keep the backup.</li>
+  </ol>
+  <p>To go back, stop Lector, restore the <code>data</code> folder, and remove <code>LECTOR_MODE</code> from <code>.env</code>.</p>
 </DocsPage>

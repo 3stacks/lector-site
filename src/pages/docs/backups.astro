@@ -6,14 +6,18 @@ import DocsPage from "../../layouts/DocsPage.astro";
   description="Back up Lector's data directory — from a one-line copy to the nightly staged-and-offsite system we run ourselves."
   heading="Backups"
 >
-  <p>Everything Lector knows lives in one directory: the bind mount at <code>./data</code> &mdash; a SQLite database (your vocabulary, progress, settings, accounts) plus your imported books. Back that directory up and you can rebuild the whole instance; lose it and it's gone. Dictionaries are re-downloadable and don't need backing up, but they live in the same directory and are small enough that it isn't worth excluding them.</p>
+  <p>Everything Lector knows lives in one directory: the bind mount at <code>./data</code> &mdash; a SQLite database (your vocabulary, progress, settings, accounts) plus your imported books. Back that directory up and you can rebuild the whole instance; lose it and it's gone. Dictionaries live in the separate <code>lector-dict</code> volume. Lector downloads them again when they are missing, so they do not need a backup.</p>
+
+  <h2 id="export">In-app export</h2>
+  <p>Open <strong>Settings &rarr; Learning data &rarr; Export all learning data</strong>. The JSON export holds the library, the vocabulary, the SRS state, the journal, and the stats. Restore it with the matching import. The export does not hold uploaded audio files.</p>
 
   <h2 id="one-liner">Level 0: the one-liner</h2>
   <pre><code>tar -czf lector-$(date +%Y%m%d).tar.gz -C ./data .</code></pre>
   <p>That's a restorable backup. Everything below is about doing it on a schedule, keeping history, and getting it off the machine.</p>
 
   <div class="callout">
-    <p><strong>SQLite consistency:</strong> copy the <em>whole</em> directory &mdash; alongside <code>lector.db</code> there may be <code>-wal</code> and <code>-shm</code> files holding recent writes, and a <code>tar</code> of the directory picks them up automatically. A backup taken while Lector is running is crash-consistent (SQLite recovers it like a power loss). For belt and braces, wrap the tar in <code>docker compose stop lector</code> / <code>docker compose start lector</code> &mdash; at 3am nobody notices the ten seconds.</p>
+    <p><strong>SQLite consistency:</strong> copy the <em>whole</em> directory &mdash; alongside <code>lector.db</code> there may be <code>-wal</code> and <code>-shm</code> files holding recent writes, and a <code>tar</code> of the directory picks them up automatically. A backup taken while Lector is running is crash-consistent (SQLite recovers it like a power loss). For belt and braces, wrap the tar in <code>docker compose stop lector</code> / <code>docker compose start lector</code> &mdash; at 3am nobody notices the ten seconds. To copy the folder while Lector runs, do a SQLite checkpoint first:</p>
+    <pre><code>sqlite3 ./data/lector.db "PRAGMA wal_checkpoint(TRUNCATE)" &amp;&amp; cp -a ./data /path/to/backups/</code></pre>
   </div>
 
   <h2 id="the-system">The system we actually run</h2>

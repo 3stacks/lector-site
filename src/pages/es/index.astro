@@ -530,14 +530,9 @@ const lcpImage = await getImage({
     <Container class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
       <div class="flex flex-col gap-6">
         <Eyebrow>Primeros pasos</Eyebrow>
-        <Subheading>Listo en un minuto, más o menos.</Subheading>
+        <Subheading>Listo en unos minutos.</Subheading>
         <Text class="text-pretty">
-          Lector necesita un contenedor de Docker y un volumen. Copia esto en un
-          archivo{" "}
-          <code
-            class="rounded bg-olive-950/10 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/10"
-            >docker-compose.yml</code
-          >. Después, inicia el contenedor.
+          Lector se ejecuta en un contenedor de Docker. Descarga el archivo de Compose y el archivo de configuración. Después, inicia el contenedor.
         </Text>
         <div class="flex flex-wrap gap-3">
           <Button href={link("/docs/installation/")} size="lg"
@@ -554,23 +549,14 @@ const lcpImage = await getImage({
         <pre><code><span class="text-olive-400"># Crea un directorio para Lector</span>
 mkdir lector && cd lector
 
-<span class="text-olive-400"># Crea un docker-compose.yml</span>
-cat &lt;&lt;EOF &gt; docker-compose.yml
-services:
-  lector:
-    image: ghcr.io/heuwels/lector:latest
-    container_name: lector
-    restart: unless-stopped
-    ports:
-      - "3400:3000"
-    environment:
-      - NODE_ENV=production
-    volumes:
-      - ./data:/app/data
-EOF
+<span class="text-olive-400"># Descarga el archivo de Compose y la configuración</span>
+curl -fsSLO https://raw.githubusercontent.com/heuwels/lector/master/deploy/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/heuwels/lector/master/deploy/.env.example
 
 <span class="text-olive-400"># Inícialo</span>
-docker compose up -d</code></pre>
+docker compose up -d
+
+<span class="text-olive-400"># Abre http://localhost:3400</span></code></pre>
       </div>
     </Container>
   </section>
